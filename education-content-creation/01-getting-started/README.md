@@ -198,7 +198,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 | Education Content Generator — Project Overview | [Link] |
 | Starter Repository — Guided Practice | [GitHub URL] |
 | Reference Repository — Challenge | [GitHub URL] |
-| System Demo | [Link] |
+| System Demo | [https://youtu.be/kYv3UFDADmo](https://youtu.be/kYv3UFDADmo) |
 | Submission Instructions | [Page 06 link] |
 | Support / Mentor Contact | [Link or communication channel] |
 

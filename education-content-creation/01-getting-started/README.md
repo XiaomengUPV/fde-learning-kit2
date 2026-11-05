@@ -103,7 +103,7 @@ By the end of the learning experience, you should be able to:
 | GitHub | Access repositories and save work | Required |
 | Git | Version control | Required |
 | VS Code or equivalent | Code editing | Recommended |
-| Claude code/codex or equivalent subscription |  |  |
+| Claude code/codex or equivalent subscription | AI coding assistant for exploring, running and modifying the project; the reference pipeline runs inside Claude Code | TBD |
 | Python | Project development | Version TBD |
 | AI API / service | AI functionality, if applicable | TBD |
 | Other project dependencies | Running the reference implementation | See Page 04 |

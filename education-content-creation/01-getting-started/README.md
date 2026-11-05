@@ -1,3 +1,328 @@
 # 01 Getting started
 
-_To be written._ Who this project is for, prerequisites, and how to work through the kit.
+**Project:** Education Content Generator
+
+**Learning Track:** AI / ML Engineer
+
+**Program:** Project-Based Learning (PBL)
+
+**Learning Format:** Self-paced, with guided and challenge-based practice
+
+## 1. Welcome & Project Overview
+
+### 1.1 What Is This Project?
+
+The Education Content Generator (Course Factory Lite in the `education_content_creation_lite` repo) is an agent pipeline that turns one request such as “Intro to SQL, level: high school” into a complete, reviewed course package: a viability brief, a syllabus, lecture decks, quizzes with answer keys, hands-on labs and a QA report, each as markdown plus PDF. It addresses the problem that building a traceable course by hand is slow and inconsistent, while fully automated generation produces unsourced claims and unreviewed material, so the system keeps eight specialised agents inside a fixed order with three human approval gates and a source-pack discipline where every factual claim cites an ID. Its primary users are course producers and instructors who want to commission and sign off a course in plain language, and after publishing, students who ask a grounded TA agent questions that it answers only from approved files. Learners working through the FDE Learning Kit explore the system from an engineering perspective. Those who choose hands-on practice use course requests, gate replies, agent briefs, the checker and QA output to work on the existing pipeline. The guided and challenge briefs use the lite repo as the reference project, and the finished example in Page 06 shows what a completed set of outputs and supporting evidence can look like. Students may study this example directly or attempt their own task for deeper practice.
+
+### 1.2 What Will You Do?
+
+You will explore an existing AI education project, understand its workflow, and learn from a finished example. You may also complete hands-on exercises involving AI-assisted development, evaluation, testing, and documentation.
+
+The goal is to understand how a real application is structured and how engineering work is evaluated. Completing your own task is optional but recommended for deeper learning and more direct hands-on experience.
+
+### 1.3 What Will You Produce?
+
+If you choose to complete a hands-on task, your outputs may include:
+
+- A working implementation or modification.
+- Test results and quality evaluation evidence.
+- A short technical report explaining your decisions.
+- A demonstration of your work.
+- A portfolio-ready project explanation.
+
+You can also go directly to the **finished example in Page 06**, which uses the same file structure as a student submission. See **Page 06** for optional submission requirements and **Page 07** for portfolio preparation.
+
+---
+
+## 2. Who This Learning Kit Is For
+
+**Intended audience:** Students preparing for AI Engineer, Machine Learning Engineer, or related applied AI engineering roles.
+
+### 2.1 Required Prerequisites
+
+[Engineering team to confirm the minimum level required.]
+
+Proposed prerequisites:
+
+- Basic Python programming.
+- Familiarity with Git and GitHub.
+- Ability to use a terminal and code editor.
+- Basic understanding of APIs, JSON, and application workflows.
+- Willingness to debug, test, and document your own work.
+
+### 2.2 Helpful but Not Required
+
+- Experience using LLM APIs.
+- Familiarity with AI agents or content generation.
+- Experience working with Markdown and CSV.
+- Prior exposure to software testing.
+
+### 2.3 Prerequisite Self-Check
+
+Before starting, you should be comfortable performing basic development tasks independently.
+
+- [ ] I can read and modify a simple Python project.
+- [ ] I can clone a GitHub repository and commit changes.
+- [ ] I can follow setup instructions and run a test command.
+- [ ] I can interpret error messages and document issues.
+
+[If a prerequisite is missing, provide a short preparation resource or prerequisite exercise.]
+
+---
+
+## 3. Learning Objectives
+
+By the end of the learning experience, you should be able to:
+
+1. **Explain** the educational problem, intended users, and major components of the Education Content Generator.
+2. **Trace** the main system workflow from input to output.
+3. **Set up and explore** the provided project environment.
+4. **Understand** how an assigned component is implemented or evaluated using appropriate tools and engineering practices; optionally carry out the work yourself.
+5. **Interpret** tests, sample results, and documented evidence, and validate your own work if you complete a task.
+6. **Communicate** technical decisions, limitations, and the difference between reference work and your own contributions, if applicable.
+
+---
+
+## 4. Tools, Hardware, Accounts & Costs
+
+### 4.1 Hardware and System Requirements
+
+| Requirement | Minimum / Details |
+| --- | --- |
+| Computer | Windows, macOS, or Linux — supported versions TBD |
+| RAM | Minimum requirement TBD |
+| Disk space | Minimum free space TBD |
+| Internet | Required for repository and service access |
+| GPU | Confirm whether needed; do not assume |
+| Development environment | Version and installation details in Page 04 |
+
+### 4.2 Software and Accounts
+
+| Tool / Account | Purpose | Requirement |
+| --- | --- | --- |
+| GitHub | Access repositories and save work | Required |
+| Git | Version control | Required |
+| VS Code or equivalent | Code editing | Recommended |
+| Claude code/codex or equivalent subscription |  |  |
+| Python | Project development | Version TBD |
+| AI API / service | AI functionality, if applicable | TBD |
+| Other project dependencies | Running the reference implementation | See Page 04 |
+
+### 4.3 Costs and Access
+
+Document:
+
+- Which tools and accounts are free.
+- Whether any paid AI APIs or cloud services are required.
+- Estimated usage costs for completing the exercises.
+- Whether students receive organization-provided credentials or credits.
+- What students should do before incurring any charges.
+
+**Important:** Start from a $20 subscription.
+
+---
+
+## 5. How to Use the Learning Kit
+
+Follow the seven pages in the recommended sequence.
+
+| Page | Topic | What You Will Do |
+| --- | --- | --- |
+| **01** | **Getting Started: Overview, Requirements & Learning Path** | Objectives, prerequisites, hardware, accounts and cost; checklist + project links. |
+| **02** | Business Problem, Architecture & Core Concepts | Business context, data flow, diagrams, key concepts + Handbook references. |
+| **03** | System Demo & Walkthrough | Complete workflow, example inputs/outputs; short demo + screenshots. |
+| **04** | Environment Setup & Reference Project Walkthrough | Install, run and explore complete reference; code walkthrough + setup docs. |
+| **05** | Hands-On Practice: Guided Task & Challenge Task | Optional guided practice using starter code or challenge practice using the reference project; links to the finished example in Page 06. |
+| **06** | Evaluation, Testing & Evidence | Evaluation guidance, optional submission requirements, and a finished example in `sample-submission/`. |
+| **07** | Portfolio & Interview Preparation | Portfolio narrative, resume guidance and interview prompts. |
+
+### Recommended Learning Path
+
+The program is designed as a **four-week, self-paced learning experience**. The weekly milestones below provide a suggested progression, not a mandatory weekly schedule.
+
+**Week 1 · Understand**
+
+Explore the existing AI reference project, understand its architecture, and run the provided demo or relevant sample workflow.
+
+**Week 2 · Practice (Optional)**
+
+Study the finished example in Page 06. If you want deeper hands-on experience, choose a role-relevant task from Page 05, apply AI development and testing skills, and document your results.
+
+**Week 3 · Review (If You Submit Work)**
+
+If you completed an optional task and submitted it within the published deadline, receive mentor review and incorporate feedback. Otherwise, use the finished example to study the engineering decisions, results, and supporting evidence.
+
+**Week 4 · Present**
+
+Prepare a project explanation, portfolio or resume materials appropriate to what you actually studied or completed, and practice explaining the work in interviews. If you completed a task, finalize your own project evidence.
+
+---
+
+## 6. Choose Your Hands-on Learning Path
+
+Page 05 contains two optional hands-on practice options. At the top of Page 05, you will find a link to the **finished example in Page 06 (`sample-submission/`)**. The example uses the same files students put in their own submission folders, so you can study it as a completed example or use its structure as a template. You may go straight to the example if you do not have time to complete an independent task.
+
+Independent hands-on practice is **not required**. We recommend attempting a task if your schedule allows because doing the work yourself can deepen your understanding. Students who complete a task may submit their work for mentor review within the published submission deadline.
+
+### 5a — Guided Practice
+
+**Purpose:** Learn the project structure and implementation workflow with additional scaffolding.
+
+- Begin with the provided starter repository.
+- Follow a focused task brief.
+- Implement the missing or incomplete functionality.
+- Test your solution and document the results.
+
+**Starting point:** `education-content-generator-starter`
+
+### 5b — Challenge Project
+
+**Purpose:** Apply your skills to a broader, more independent engineering challenge.
+
+- Begin with the assigned reference project version.
+- Understand the task requirements and expected behavior.
+- Plan and execute the required work.
+- Test your results and explain your engineering decisions.
+
+**Starting point:** `education-content-generator-reference`
+
+**Task selection:** You may study the finished example without completing 5a or 5b. If you want deeper hands-on practice, choose an available task and follow its brief. The specific scope and instructions for each task are provided in Page 05.
+
+---
+
+## 7. Project Links & Resources
+
+| Resource | Link |
+| --- | --- |
+| Learning Kit — Pages 01–07 | [GitHub URL] |
+| Education Content Generator — Project Overview | [Link] |
+| Starter Repository — Guided Practice | [GitHub URL] |
+| Reference Repository — Challenge | [GitHub URL] |
+| System Demo | [Link] |
+| Submission Instructions | [Page 06 link] |
+| Support / Mentor Contact | [Link or communication channel] |
+
+Full source files, instructor answer keys, and restricted materials are maintained separately and are not part of the student-facing learning kit.
+
+---
+
+## 8. Getting Started Checklist
+
+Before moving to Page 02, confirm that you have:
+
+- [ ] Read the project overview and learning objectives.
+- [ ] Reviewed the prerequisites and required tools.
+- [ ] Confirmed your computer meets the system requirements.
+- [ ] Created or verified your GitHub account.
+- [ ] Obtained access to the assigned project repositories.
+- [ ] Reviewed the seven-page learning path.
+- [ ] Located the finished example in Page 06 and decided whether to attempt an optional practice task.
+- [ ] Located the optional submission instructions and support channel.
+
+**Next Step:** Continue to **02 — Business Problem & Architecture**.
+
+---
+
+## 9. Getting Help & Support
+
+### 9.1 Support Channels
+
+Students have access to the following channels during the four-week learning period.
+
+| Channel | Purpose |
+| --- | --- |
+| **WeChat Group** | General Q&A, cohort announcements, and peer discussions |
+| **Support Email** | Primary contact for individual support requests, technical questions requiring follow-up, and administrative matters |
+| **GitHub** | Project repositories, code, applicable Issues / Pull Requests, submissions, and technical evidence |
+| **Calendly** | Scheduling approved mentor sessions, review discussions, and interview preparation |
+
+**Support Links**
+
+- Support Email: [Email Address]
+- GitHub: current repo
+- Calendly: upon request
+
+### 9.2 Mentor Contact & Support Routing
+
+**Primary Support Contact:** Program Coordinator
+
+**Support Email:** [Email Address]
+
+Students should send individual support requests to the designated Support Email. The Program Coordinator will review each request and route it to the appropriate team member based on the topic and required expertise.
+
+You do not need to identify or contact a specific engineer yourself.
+
+For technical issues, please include:
+
+- The relevant Learning Kit page or task.
+- A description of the problem.
+- Error messages, screenshots, or relevant GitHub links.
+- Troubleshooting steps you have already attempted.
+
+The team may request additional information or arrange a mentor discussion when necessary.
+
+### 9.3 Response Expectations
+
+Mentor support is available on an as-needed basis during the four-week program.
+
+- **Initial response:** Within 1–2 business days, excluding weekends and public holidays, through the designated support process.
+- **Self-paced learning:** Students are expected to use the Learning Kit, troubleshooting resources, and AI-assisted tools before requesting help.
+- **Technical support:** The team will help clarify issues and provide guidance within the agreed support scope. The initial response target does not guarantee issue resolution within that timeframe.
+- **Review and feedback:** Students who choose to submit their hands-on work within the applicable deadline may receive one consolidated human review. Follow-up verification is provided according to the agreed program arrangements.
+- **Support boundaries:** Continuous progress monitoring, unlimited debugging, routine line-by-line code review, and unlimited individual coaching are not included.
+- **Program deadlines:** Students are responsible for meeting the published submission and booking deadlines. Eligible support requests and submissions made within the applicable deadlines will be honored.
+
+### 9.4 Project Timeline & Optional Submission Deadline
+
+**Program Duration:** 4 weeks (28 calendar days)
+
+**Optional Project Submission Deadline (for Mentor Review):** End of Week 2 (Day 14)
+
+**Mentor Review & Revision (for submitted work):** Week 3
+
+**Portfolio & Interview Preparation:** Week 4
+
+The program follows a recommended weekly learning path, but students may organize their learning activities independently within the published deadlines.
+
+Independent hands-on work is optional. If you choose to submit your own task for mentor review, submit it by the end of Week 2 (Day 14) to participate in the scheduled review and revision process.
+
+Students who choose hands-on practice are encouraged to submit earlier when ready. Students who prefer the worked example can continue learning from the finished sample without submitting an independent project.
+
+The remaining two weeks are intended for mentor feedback and revisions where applicable, and for project explanation, evidence preparation, and career preparation.
+
+**Important Dates**
+
+| Milestone | Deadline |
+| --- | --- |
+| Cohort Start | [Date] |
+| Optional Project Submission (for Mentor Review) | [Date — Day 14] |
+| Mentor Review & Revision (if submitted) | [Dates — Week 3] |
+| Portfolio & Interview Preparation | [Dates — Week 4] |
+| Cohort End | [Date — Day 28] |
+
+Exact dates, time zones, and submission instructions will be communicated in the Welcome Pack.
+
+The four-week service period does not automatically extend because of late participation or missed deadlines. Exceptions require separate approval.
+
+### 9.5 Before Requesting Support
+
+1. Review the relevant Learning Kit instructions.
+2. Attempt to diagnose the issue using available documentation and AI-assisted tools.
+3. Record the steps you tried and the results.
+4. Send a concise support request to the designated Support Email, including the relevant evidence.
+5. Follow the instructions provided by the Program Coordinator or assigned mentor.
+
+**Next Step:** Continue to **02 — Business Problem & Architecture**.
+
+---
+
+## 10. Ready to Continue?
+
+You are ready for Page 02 when you can explain:
+
+- What the project is and why it exists.
+- What you will learn, where to find the finished example, and what you may optionally produce.
+- Which resources and tools you need.
+- How to navigate the kit and where to get help.
+
+**Next: 02 — Business Problem & Architecture**

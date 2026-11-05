@@ -1,3 +1,35 @@
 # 05 Hands-on practice
 
-Two briefs: the [guided brief](5a-guided-brief.md) walks through a change step by step; the [challenge brief](5b-challenge-brief.md) sets a goal and leaves the approach to you.
+**Before you start:** see what a finished submission looks like in
+[06 / sample-submission](../06-evaluation-testing-evidence/sample-submission/README.md), and read
+[Page 06](../06-evaluation-testing-evidence/README.md) so you know how your work is judged. Short
+on time? Studying the finished example is a valid way through this page.
+
+## Pick one task
+
+| | [5a Guided: rebuild the quiz agent](5a-guided-brief.md) | [5b Challenge: find and fix depth loss](5b-challenge-brief.md) |
+| --- | --- | --- |
+| Level | Easier, step by step | Harder, you choose the approach |
+| Time | 4 to 6 hours | 6 to 10 hours |
+| Repo | `education-content-generator-starter` (one agent removed) | `education-content-generator-reference` (the full project) |
+| You build | The assessment designer agent, from a spec | A fix to the agent where depth is lost |
+| You prove it with | Agent tests and the checker: free | Slide depth scores, the checker and a QA run |
+| AI runs needed | A few runs of one agent | One deck writer run and one QA run, at least |
+
+Both tasks use the same sample course, `intro-python-lists-hs`, so you never need to run the full
+pipeline from the start.
+
+## How to start
+
+1. Open the repo for your task on GitHub and click **Use this template** to make your own private
+   copy.
+2. Clone your copy and set it up as Page 04 describes.
+3. Follow the brief. Commit often, and commit your "before" evidence before you change anything.
+4. Put your evidence in the `submission/` folder and submit as Page 06 describes.
+
+## Rules for both tasks
+
+- Use AI tools as much as you like, and record how in `ai-usage.md`.
+- Never edit an agent's output by hand. Change the agent, then rerun it.
+- Run the free checks often. Run AI agents only when you have changed something, because each run
+  costs tokens.

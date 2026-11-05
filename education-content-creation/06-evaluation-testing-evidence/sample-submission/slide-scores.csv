@@ -1,1 +1,11 @@
-slide,score,notes
+concept,before_slide,before_score,after_slide,after_score,note
+One list replaces four variables,2,2,2,2,"Loop is now defined at first use (QA-9). Clearer, not deeper"
+Index counts from zero,4,3,4,3,"Unchanged. Example songs[0] and the common wrong answer songs[1]"
+append changes the list in place and returns None,7,4,7,4,"Citation fixed (QA-8). Already named the failure case x = songs.append(...)"
+remove deletes by value; no match raises ValueError,9,4,9,4,"Unchanged. States the failure case on the slide"
+The starter's remove line fails the spec,10,2,10,3,"Requirement and its source now on the slide (QA-2). Before, the verdict rested on the notes only"
+Diagnosing the ValueError,11,3,11,3,"Spec added, but the three candidate causes moved off the slide into the notes. QA counts it fixed; depth on the slide is the same"
+Correcting the name reaches the end,12,2,12,3,"Requirement now on the slide, so the passing run is judged against it"
+Where the counter starts decides the numbers,17,4,17,4,"Unchanged. Shows two wrong designs that still run without an error"
+Removing inside a loop skips items,18,4,18,4,"Unchanged. A trap slide: says when the code fails"
+Finished file checked against expected output,20,3,20,4,"Verdict changed from passes to predicted to match; the lab run confirms (QA-3). Now states the limit of a hand trace"

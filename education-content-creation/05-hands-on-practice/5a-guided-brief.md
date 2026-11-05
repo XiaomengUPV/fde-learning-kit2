@@ -1,7 +1,7 @@
 # 5a Guided brief: rebuild the quiz agent
 
 **Time:** 4 to 6 hours
-**Repo:** `education-content-generator-starter` (use "Use this template" to make your own private copy)
+**Repo:** [`education-content-generator-starter`](https://github.com/AzurePartnersOrg/education-content-generator-starter) (use "Use this template" to make your own private copy)
 **Before you start:** look at the finished example in [Page 06](../06-evaluation-testing-evidence/sample-submission/README.md) so you know what done looks like.
 
 ## 1. The task

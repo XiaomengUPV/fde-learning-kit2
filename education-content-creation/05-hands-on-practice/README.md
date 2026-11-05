@@ -11,7 +11,7 @@ on time? Studying the finished example is a valid way through this page.
 | --- | --- | --- |
 | Level | Easier, step by step | Harder, you choose the approach |
 | Time | 4 to 6 hours | 6 to 10 hours |
-| Repo | `education-content-generator-starter` (one agent removed) | `education-content-generator-reference` (the full project) |
+| Repo | [`education-content-generator-starter`](https://github.com/AzurePartnersOrg/education-content-generator-starter) (one agent removed) | `education-content-generator-reference` (the full project) |
 | You build | The assessment designer agent, from a spec | A fix to the agent where depth is lost |
 | You prove it with | Agent tests and the checker: free | Slide depth scores, the checker and a QA run |
 | AI runs needed | A few runs of one agent | One deck writer run and one QA run, at least |

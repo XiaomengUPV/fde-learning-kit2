@@ -1,3 +1,6 @@
 # 03 System demo
 
-_To be written._ A walkthrough of the finished system end to end.
+
+This video ill walk you through the complete project.
+
+https://drive.google.com/file/d/1tqJrTlZVLYdolSz7Qu3-rl7poePwA2BA/view?usp=sharing

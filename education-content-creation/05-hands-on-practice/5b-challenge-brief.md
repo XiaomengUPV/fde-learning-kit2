@@ -76,6 +76,8 @@ report is your "before". You do not need to run the full pipeline.
    python scripts/check_package.py intro-python-lists-hs --through package --no-pdf
    ```
 
+   One minor `HEADING-CASE` finding on the deck is a known false positive: ignore it.
+
 7. **Compare and explain.** Write `submission/report.md`: your trace table, the cause, the change,
    your prediction, what happened, and where your scores and the QA reviewer disagree.
 

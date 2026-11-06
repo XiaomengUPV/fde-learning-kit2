@@ -209,6 +209,8 @@ One distinction to keep: the briefs and hooks are **guardrails**, not security c
 
 Each concept gets its meaning in this project, a place to see it, and the Handbook page that teaches it in general. Read the Handbook page when the example is not enough.
 
+The Handbook lives at [fde-handbook-nine.vercel.app](https://fde-handbook-nine.vercel.app/). The site asks for a login the first time you open it. Username `azurepartners`, password `azurepartners`.
+
 | Concept | In Course Factory Lite | Where to see it | Handbook |
 | --- | --- | --- | --- |
 | **AI agent** | An LLM given a role, a brief, a small tool set and one folder it may write, working towards a defined output and a fixed report block | [`.claude/agents/deck-writer.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/.claude/agents/deck-writer.md) | [AI Agents][hb-agents] (M3-L1.1) |
@@ -339,35 +341,35 @@ A worked example whose verdict contradicts the requirement it states. The checke
 [sc-ta-log]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/maintenance/ta-log.md
 [sc-ta-digest]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/maintenance/ta-digest-2026-11-03.md
 
-[hb-agents]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/13-agent-profiles/01-ai-agents.md
-[hb-profiles]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/13-agent-profiles/02-agent-profiles.md
-[hb-prohibited]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/13-agent-profiles/04-responsibilities-and-prohibited-actions.md
-[hb-io]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/13-agent-profiles/05-agent-inputs-outputs-escalation.md
-[hb-skills]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/14-agent-skills/01-agent-skills.md
-[hb-wf-vs-agents]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/15-agent-architectures/01-workflows-vs-agents.md
-[hb-wf-patterns]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/15-agent-architectures/02-workflow-patterns.md
-[hb-multi]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/15-agent-architectures/04-multi-agent-systems.md
-[hb-choosing]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/15-agent-architectures/05-choosing-an-agent-architecture.md
-[hb-splitting]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/15-agent-architectures/06-splitting-work-across-agents.md
-[hb-handoffs]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/15-agent-architectures/07-handoffs-and-agent-contracts.md
-[hb-critic]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/15-agent-architectures/08-review-and-critic-patterns.md
-[hb-task-state]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/16-agent-state-memory/04-task-state.md
-[hb-durable]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/17-persistent-agents/02-durable-execution.md
-[hb-pause]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/17-persistent-agents/07-durable-human-approval.md
-[hb-concurrency]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/17-persistent-agents/06-concurrency-and-stale-state.md
-[hb-hitl]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/12-safety-guardrails-hitl/06-human-in-the-loop-approval.md
-[hb-escalation]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/12-safety-guardrails-hitl/08-escalation-and-human-takeover.md
-[hb-injection]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/12-safety-guardrails-hitl/04-prompt-injection.md
-[hb-rbac]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m4/02-authentication-authorization-rbac-and-secrets/02-rbac-least-privilege-and-read-write-permissions.md
-[hb-model-vs-code]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/10-tool-calling-deterministic-logic/03-model-vs-code.md
-[hb-evals]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/11-ai-evaluation/01-ai-evaluation.md
-[hb-judge]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/11-ai-evaluation/07-llm-as-judge.md
-[hb-human-eval]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/11-ai-evaluation/06-human-evaluation.md
-[hb-regression]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/11-ai-evaluation/08-regression-testing.md
-[hb-agent-eval]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/18-agent-evaluation-debugging/01-agent-evaluation.md
-[hb-attribution]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m3/18-agent-evaluation-debugging/03-failure-attribution.md
-[hb-grounding]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/09-rag-knowledge-bases/07-grounding-and-citations.md
-[hb-provenance]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m4/03-real-world-data-quality-freshness-provenance-and-entity/02-freshness-gates-provenance-and-data-lineage.md
-[hb-cost]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m4/04-reliability-cost-latency-and-scale/02-cost-model-tokens-model-choice-and-when-to-use-code.md
-[hb-limits]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m2/12-safety-guardrails-hitl/09-known-limitations.md
-[hb-m6-case]: https://github.com/AzurePartners/FDE_Handbook/blob/main/src/content/docs/m6/02-content-operations/01-case-overview.md
+[hb-agents]: https://fde-handbook-nine.vercel.app/m3/13-agent-profiles/01-ai-agents/
+[hb-profiles]: https://fde-handbook-nine.vercel.app/m3/13-agent-profiles/02-agent-profiles/
+[hb-prohibited]: https://fde-handbook-nine.vercel.app/m3/13-agent-profiles/04-responsibilities-and-prohibited-actions/
+[hb-io]: https://fde-handbook-nine.vercel.app/m3/13-agent-profiles/05-agent-inputs-outputs-escalation/
+[hb-skills]: https://fde-handbook-nine.vercel.app/m3/14-agent-skills/01-agent-skills/
+[hb-wf-vs-agents]: https://fde-handbook-nine.vercel.app/m3/15-agent-architectures/01-workflows-vs-agents/
+[hb-wf-patterns]: https://fde-handbook-nine.vercel.app/m3/15-agent-architectures/02-workflow-patterns/
+[hb-multi]: https://fde-handbook-nine.vercel.app/m3/15-agent-architectures/04-multi-agent-systems/
+[hb-choosing]: https://fde-handbook-nine.vercel.app/m3/15-agent-architectures/05-choosing-an-agent-architecture/
+[hb-splitting]: https://fde-handbook-nine.vercel.app/m3/15-agent-architectures/06-splitting-work-across-agents/
+[hb-handoffs]: https://fde-handbook-nine.vercel.app/m3/15-agent-architectures/07-handoffs-and-agent-contracts/
+[hb-critic]: https://fde-handbook-nine.vercel.app/m3/15-agent-architectures/08-review-and-critic-patterns/
+[hb-task-state]: https://fde-handbook-nine.vercel.app/m3/16-agent-state-memory/04-task-state/
+[hb-durable]: https://fde-handbook-nine.vercel.app/m3/17-persistent-agents/02-durable-execution/
+[hb-pause]: https://fde-handbook-nine.vercel.app/m3/17-persistent-agents/07-durable-human-approval/
+[hb-concurrency]: https://fde-handbook-nine.vercel.app/m3/17-persistent-agents/06-concurrency-and-stale-state/
+[hb-hitl]: https://fde-handbook-nine.vercel.app/m2/12-safety-guardrails-hitl/06-human-in-the-loop-approval/
+[hb-escalation]: https://fde-handbook-nine.vercel.app/m2/12-safety-guardrails-hitl/08-escalation-and-human-takeover/
+[hb-injection]: https://fde-handbook-nine.vercel.app/m2/12-safety-guardrails-hitl/04-prompt-injection/
+[hb-rbac]: https://fde-handbook-nine.vercel.app/m4/02-authentication-authorization-rbac-and-secrets/02-rbac-least-privilege-and-read-write-permissions/
+[hb-model-vs-code]: https://fde-handbook-nine.vercel.app/m2/10-tool-calling-deterministic-logic/03-model-vs-code/
+[hb-evals]: https://fde-handbook-nine.vercel.app/m2/11-ai-evaluation/01-ai-evaluation/
+[hb-judge]: https://fde-handbook-nine.vercel.app/m2/11-ai-evaluation/07-llm-as-judge/
+[hb-human-eval]: https://fde-handbook-nine.vercel.app/m2/11-ai-evaluation/06-human-evaluation/
+[hb-regression]: https://fde-handbook-nine.vercel.app/m2/11-ai-evaluation/08-regression-testing/
+[hb-agent-eval]: https://fde-handbook-nine.vercel.app/m3/18-agent-evaluation-debugging/01-agent-evaluation/
+[hb-attribution]: https://fde-handbook-nine.vercel.app/m3/18-agent-evaluation-debugging/03-failure-attribution/
+[hb-grounding]: https://fde-handbook-nine.vercel.app/m2/09-rag-knowledge-bases/07-grounding-and-citations/
+[hb-provenance]: https://fde-handbook-nine.vercel.app/m4/03-real-world-data-quality-freshness-provenance-and-entity/02-freshness-gates-provenance-and-data-lineage/
+[hb-cost]: https://fde-handbook-nine.vercel.app/m4/04-reliability-cost-latency-and-scale/02-cost-model-tokens-model-choice-and-when-to-use-code/
+[hb-limits]: https://fde-handbook-nine.vercel.app/m2/12-safety-guardrails-hitl/09-known-limitations/
+[hb-m6-case]: https://fde-handbook-nine.vercel.app/m6/02-content-operations/01-case-overview/

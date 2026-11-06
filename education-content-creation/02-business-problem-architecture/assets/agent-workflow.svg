@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" role="img" aria-label="The main Claude Code session runs a gated pipeline: research-analyst to Gate 0, curriculum-architect and the syllabus to Gate 1, deck-writer, assessment-designer and lab-engineer in parallel, the check_package script, qa-reviewer and Gate 2, then publication, the TA grounding manifest, ta-agent answering students, and a digest back to the producer.">
+<title>Agent workflow</title>
+<style>
+svg{--bg:#f7f5f0; --fg:#1f2a2e; --muted:#5d6b70; --line:#2a3a40; --panel:#ffffff; --rule:#d9d4c8;
+  --gate-bg:#fbe8c8; --gate-bd:#b86b12;
+  --art-bg:#eef0ee; --art-bd:#8a9a97;
+  --large-bg:#e3e6f7; --large-bd:#4552b0;
+  --mid-bg:#dcefe9; --mid-bd:#1f7a63;
+  --code-bg:#e0f2f7; --code-bd:#0b7285;
+  --fast-bg:#fdf0d5; --fast-bd:#b7791f;
+  --human-bg:#f3e9f6; --human-bd:#7b3f9e;
+  --wall:#b3261e;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  font-family:"IBM Plex Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--fg)}
+@media (prefers-color-scheme: dark){svg{
+  --bg:#171a1c; --fg:#e8e6e0; --muted:#a0a8ab; --line:#cfd6d8; --panel:#1f2326; --rule:#343a3e;
+  --gate-bg:#4a3414; --gate-bd:#e9a44a;
+  --art-bg:#262b2c; --art-bd:#8a9a97;
+  --large-bg:#262b4a; --large-bd:#8c97e8;
+  --mid-bg:#1c3a33; --mid-bd:#5fc4a6;
+  --code-bg:#10343c; --code-bd:#5cc8de;
+  --fast-bg:#43351a; --fast-bd:#e6b35a;
+  --human-bg:#34243c; --human-bd:#c38ad9;
+  --wall:#ff7b6e}}
+.bg{fill:var(--panel)}
+text{fill:var(--fg);font-size:11.2px}
+.t{font-size:12.5px;font-weight:600}
+.s{font-size:10.2px;fill:var(--muted)}
+.m{font-family:var(--font-mono);font-size:9.6px}
+.lab{font-size:10px;fill:var(--muted)}
+.edge{stroke:var(--line);stroke-width:1.4;fill:none}
+.opt{stroke-dasharray:5 4}
+.rej{stroke:var(--gate-bd);stroke-dasharray:3 4;stroke-width:1.3;fill:none}
+.wall{stroke:var(--wall);stroke-width:2.2;stroke-dasharray:7 4;fill:none}
+.box{stroke-width:1.5}
+.large{fill:var(--large-bg);stroke:var(--large-bd)}
+.mid{fill:var(--mid-bg);stroke:var(--mid-bd)}
+.code{fill:var(--code-bg);stroke:var(--code-bd)}
+.fast{fill:var(--fast-bg);stroke:var(--fast-bd)}
+.human{fill:var(--human-bg);stroke:var(--human-bd)}
+.art{fill:var(--art-bg);stroke:var(--art-bd);stroke-width:1.2}
+.gate{fill:var(--gate-bg);stroke:var(--gate-bd);stroke-width:1.6}
+.state{fill:var(--panel);stroke:var(--rule)}
+.state.g{fill:var(--gate-bg);stroke:var(--gate-bd)}
+.bus{stroke:var(--line);stroke-width:1.2;fill:none}
+.rule{stroke:var(--rule)}
+</style>
+<rect class="bg" x="0" y="0" width="1400" height="1000"/>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--line)"/></marker>
+  <marker id="arrow-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--gate-bd)"/></marker>
+</defs>
+
+<!-- ===== Top band: the human, the producer session, the scripts ===== -->
+<rect class="box human" x="40" y="28" width="190" height="74" rx="4"/>
+<text class="t" x="135" y="52" text-anchor="middle">You (the human)</text>
+<text class="s" x="135" y="70" text-anchor="middle">read the PDFs at each gate,</text>
+<text class="s" x="135" y="86" text-anchor="middle">reply in plain words</text>
+
+<rect class="box mid" x="310" y="28" width="790" height="74" rx="4"/>
+<text class="t" x="705" y="50" text-anchor="middle">Main Claude Code session · the producer</text>
+<text class="s" x="705" y="68" text-anchor="middle">Runs the state machine, spawns one agent per stage, renders PDFs, runs the checker, logs your reply. Never writes content, never approves.</text>
+<text class="m" x="705" y="88" text-anchor="middle">course-producer agent (bookkeeping only): STATUS.md · scripts/approve.py: APPROVALS.md, your words verbatim</text>
+
+<rect class="box code" x="1170" y="28" width="190" height="74" rx="4"/>
+<text class="t" x="1265" y="50" text-anchor="middle">Scripts and hooks</text>
+<text class="s" x="1265" y="67" text-anchor="middle">stage_guard hook: gate order</text>
+<text class="m" x="1265" y="84" text-anchor="middle">check_package.py · approve.py</text>
+<text class="m" x="1265" y="96" text-anchor="middle">render.py · course_status.py</text>
+
+<path class="edge" d="M310,52 L230,52" marker-end="url(#arrow)"/>
+<text class="lab" x="270" y="44" text-anchor="middle">gate request</text>
+<text class="lab" x="270" y="66" text-anchor="middle">PDF paths</text>
+<path class="edge" d="M230,86 L310,86" marker-end="url(#arrow)"/>
+<text class="lab" x="270" y="98" text-anchor="middle">"yes" · notes</text>
+<path class="edge" d="M1100,65 L1170,65" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+<!-- state ribbon -->
+<path class="edge" d="M705,102 L705,128" marker-end="url(#arrow)"/>
+<text class="lab" x="713" y="120">owns the state machine · STATUS.md is the memory between sessions</text>
+<g font-size="11">
+  <rect class="state" x="40" y="136" width="112" height="26" rx="13"/><text x="96" y="153" text-anchor="middle">proposed</text>
+  <rect class="state" x="172" y="136" width="112" height="26" rx="13"/><text x="228" y="153" text-anchor="middle">viability-review</text>
+  <rect class="state g" x="304" y="136" width="112" height="26" rx="13"/><text x="360" y="153" text-anchor="middle">GATE 0</text>
+  <rect class="state" x="436" y="136" width="112" height="26" rx="13"/><text x="492" y="153" text-anchor="middle">syllabus-draft</text>
+  <rect class="state g" x="568" y="136" width="112" height="26" rx="13"/><text x="624" y="153" text-anchor="middle">GATE 1</text>
+  <rect class="state" x="700" y="136" width="112" height="26" rx="13"/><text x="756" y="153" text-anchor="middle">in-production</text>
+  <rect class="state" x="832" y="136" width="112" height="26" rx="13"/><text x="888" y="153" text-anchor="middle">qa-review</text>
+  <rect class="state g" x="964" y="136" width="112" height="26" rx="13"/><text x="1020" y="153" text-anchor="middle">GATE 2</text>
+  <rect class="state" x="1096" y="136" width="112" height="26" rx="13"/><text x="1152" y="153" text-anchor="middle">published</text>
+  <rect class="state" x="1228" y="136" width="132" height="26" rx="13"/><text x="1294" y="153" text-anchor="middle">maintenance</text>
+</g>
+<g class="edge" stroke-width="1.1">
+  <line x1="152" y1="149" x2="170" y2="149" marker-end="url(#arrow)"/><line x1="284" y1="149" x2="302" y2="149" marker-end="url(#arrow)"/>
+  <line x1="416" y1="149" x2="434" y2="149" marker-end="url(#arrow)"/><line x1="548" y1="149" x2="566" y2="149" marker-end="url(#arrow)"/>
+  <line x1="680" y1="149" x2="698" y2="149" marker-end="url(#arrow)"/><line x1="812" y1="149" x2="830" y2="149" marker-end="url(#arrow)"/>
+  <line x1="944" y1="149" x2="962" y2="149" marker-end="url(#arrow)"/><line x1="1076" y1="149" x2="1094" y2="149" marker-end="url(#arrow)"/>
+  <line x1="1208" y1="149" x2="1226" y2="149" marker-end="url(#arrow)"/>
+</g>
+
+<!-- ===== Row 1: research and contract ===== -->
+<text class="s" x="40" y="212">ROW 1 · RESEARCH AND CONTRACT</text>
+<line class="rule" x1="230" y1="208" x2="1360" y2="208"/>
+
+<rect class="box large" x="40" y="240" width="190" height="110" rx="4"/>
+<text class="t" x="135" y="264" text-anchor="middle">research-analyst</text>
+<text class="s" x="135" y="281" text-anchor="middle">Opus · WebSearch, WebFetch</text>
+<text x="135" y="302" text-anchor="middle">pass 1: is it worth building?</text>
+<text x="135" y="318" text-anchor="middle">pass 2, after Gate 0: what is</text>
+<text x="135" y="334" text-anchor="middle">true about the topic, with sources</text>
+
+<path class="edge" d="M230,295 L292,295" marker-end="url(#arrow)"/>
+<text class="m" x="261" y="364" text-anchor="middle">viability-brief.md</text>
+
+<polygon class="gate" points="340,250 390,295 340,340 290,295"/>
+<text class="t" x="340" y="291" text-anchor="middle">GATE 0</text>
+<text class="s" x="340" y="306" text-anchor="middle">you: go / no-go</text>
+
+<path class="edge" d="M390,295 L420,295" marker-end="url(#arrow)"/>
+
+<rect class="box art" x="422" y="236" width="220" height="118" rx="3"/>
+<text class="t" x="532" y="256" text-anchor="middle">00-viability/</text>
+<text class="s" x="532" y="270" text-anchor="middle">the evidence every later stage cites</text>
+<text class="m" x="432" y="289">viability-brief.md  GO / NO-GO / DEFER</text>
+<text class="m" x="432" y="304">source-pack.md  claims SP-&lt;module&gt;.&lt;n&gt;</text>
+<text class="m" x="432" y="319">  mechanism · URL · date opened</text>
+<text class="m" x="432" y="334">  SP-U: unsourced, kept visible</text>
+<text class="s" x="532" y="348" text-anchor="middle">IDs never reused; withdrawn = [RETIRED]</text>
+
+<path class="edge" d="M642,295 L668,295" marker-end="url(#arrow)"/>
+
+<rect class="box large" x="670" y="240" width="190" height="110" rx="4"/>
+<text class="t" x="765" y="264" text-anchor="middle">curriculum-architect</text>
+<text class="s" x="765" y="281" text-anchor="middle">Opus</text>
+<text x="765" y="302" text-anchor="middle">outcomes LO-n, one capstone,</text>
+<text x="765" y="318" text-anchor="middle">depth marks (mention, explain,</text>
+<text x="765" y="334" text-anchor="middle">practise), minutes per topic</text>
+
+<path class="edge" d="M860,295 L888,295" marker-end="url(#arrow)"/>
+
+<rect class="box art" x="890" y="248" width="190" height="94" rx="3"/>
+<text class="t" x="985" y="270" text-anchor="middle">01-syllabus/syllabus.md</text>
+<text class="s" x="985" y="288" text-anchor="middle">the contract every downstream</text>
+<text class="s" x="985" y="302" text-anchor="middle">agent builds and is checked against</text>
+<text class="m" x="985" y="326" text-anchor="middle">dist/01-syllabus/syllabus.pdf</text>
+
+<path class="edge" d="M1080,295 L1128,295" marker-end="url(#arrow)"/>
+
+<polygon class="gate" points="1180,250 1230,295 1180,340 1130,295"/>
+<text class="t" x="1180" y="291" text-anchor="middle">GATE 1</text>
+<text class="s" x="1180" y="306" text-anchor="middle">you: sign it</text>
+
+<!-- rejections row 1 -->
+<path class="rej" d="M340,250 C340,232 200,228 135,238" marker-end="url(#arrow-g)"/>
+<text class="lab" x="236" y="224" text-anchor="middle">notes: back to research-analyst, verbatim</text>
+<path class="rej" d="M1180,250 C1180,232 870,228 765,238" marker-end="url(#arrow-g)"/>
+<text class="lab" x="975" y="224" text-anchor="middle">notes: revise the syllabus, open Gate 1 again</text>
+
+<!-- Gate 1 to row 2 -->
+<path class="edge" d="M1230,295 L1360,295 L1360,415 L135,415" />
+<path class="edge" d="M135,415 L135,448" marker-end="url(#arrow)"/>
+<path class="edge" d="M400,415 L400,448" marker-end="url(#arrow)"/>
+<path class="edge" d="M665,415 L665,448" marker-end="url(#arrow)"/>
+<text class="lab" x="1356" y="286" text-anchor="end">approved: in-production</text>
+<path class="edge opt" d="M985,342 L985,415"/>
+<text class="lab" x="560" y="409" text-anchor="middle">three agents run in parallel · all read the syllabus and the source pack · depth marks cap what each may claim, test or practise</text>
+
+<!-- ===== Row 2: production, checker, QA ===== -->
+<text class="s" x="40" y="440">ROW 2 · PRODUCTION IN PARALLEL, THEN THE CHECKER, THEN QA</text>
+
+<rect class="box mid" x="40" y="450" width="190" height="98" rx="4"/>
+<text class="t" x="135" y="474" text-anchor="middle">deck-writer</text>
+<text class="s" x="135" y="491" text-anchor="middle">Sonnet</text>
+<text x="135" y="512" text-anchor="middle">one deck per module, drawn SVGs</text>
+<text x="135" y="528" text-anchor="middle">spoken notes, SP- citations</text>
+
+<rect class="box mid" x="305" y="450" width="190" height="98" rx="4"/>
+<text class="t" x="400" y="474" text-anchor="middle">assessment-designer</text>
+<text class="s" x="400" y="491" text-anchor="middle">Sonnet</text>
+<text x="400" y="512" text-anchor="middle">quiz of 8 to 12 items, key with</text>
+<text x="400" y="528" text-anchor="middle">distractor reasons, TA feedback pack</text>
+
+<rect class="box mid" x="570" y="450" width="190" height="98" rx="4"/>
+<text class="t" x="665" y="474" text-anchor="middle">lab-engineer</text>
+<text class="s" x="665" y="491" text-anchor="middle">Sonnet · runs nothing</text>
+<text x="665" y="512" text-anchor="middle">lab guide per module, written</text>
+<text x="665" y="528" text-anchor="middle">not executed, one planted defect</text>
+
+<rect class="box code" x="800" y="450" width="190" height="98" rx="4"/>
+<text class="t" x="895" y="474" text-anchor="middle">check_package.py</text>
+<text class="s" x="895" y="491" text-anchor="middle">script · no tokens, never drifts</text>
+<text x="895" y="512" text-anchor="middle">PDFs, style, keys, SP- IDs, wall;</text>
+<text x="895" y="528" text-anchor="middle">every finding names an owner</text>
+
+<rect class="box large" x="1040" y="450" width="190" height="98" rx="4"/>
+<text class="t" x="1135" y="474" text-anchor="middle">qa-reviewer</text>
+<text class="s" x="1135" y="491" text-anchor="middle">Opus · judgment checks</text>
+<text x="1135" y="512" text-anchor="middle">alignment matrix, claim spot check,</text>
+<text x="1135" y="528" text-anchor="middle">worked examples, level fit, wall</text>
+
+<path class="edge" d="M990,499 L1038,499" marker-end="url(#arrow)"/>
+<text class="lab" x="1014" y="444" text-anchor="middle">0 blocking</text>
+
+<!-- artifacts row 2 -->
+<path class="edge" d="M135,548 L135,578" marker-end="url(#arrow)"/>
+<path class="edge" d="M400,548 L400,578" marker-end="url(#arrow)"/>
+<path class="edge" d="M665,548 L665,578" marker-end="url(#arrow)"/>
+
+<rect class="box art" x="40" y="580" width="190" height="84" rx="3"/>
+<text class="t" x="135" y="600" text-anchor="middle">02-deck/</text>
+<text class="m" x="50" y="620">deck-mNN.md</text>
+<text class="m" x="50" y="635">dist/ deck-mNN.pdf  (students)</text>
+<text class="m" x="50" y="650">dist/ deck-mNN-instructor.pdf</text>
+
+<rect class="box art" x="305" y="580" width="190" height="84" rx="3"/>
+<text class="t" x="400" y="600" text-anchor="middle">03-assessments/</text>
+<text class="m" x="315" y="620">student/  quiz-mNN.md</text>
+<text class="m" x="315" y="635">instructor/  quiz-mNN-key.md</text>
+<text class="m" x="315" y="650">  ta-feedback-pack-mNN.md</text>
+<line class="wall" x1="305" y1="624" x2="495" y2="624"/>
+
+<rect class="box art" x="570" y="580" width="190" height="84" rx="3"/>
+<text class="t" x="665" y="600" text-anchor="middle">04-labs/</text>
+<text class="m" x="580" y="620">lab-mNN.md</text>
+<text class="s" x="580" y="636">"Unexecuted teaching sample" on</text>
+<text class="s" x="580" y="650">every step nobody has run</text>
+
+<!-- collection bus into the checker -->
+<path class="bus" d="M135,664 L135,700 L895,700 L895,550"/>
+<path class="bus" d="M400,664 L400,700"/>
+<path class="bus" d="M665,664 L665,700"/>
+<text class="lab" x="480" y="716" text-anchor="middle">the producer renders each stage to PDF, then runs the checker on the whole package</text>
+
+<rect class="box art" x="1040" y="580" width="190" height="84" rx="3"/>
+<text class="t" x="1135" y="600" text-anchor="middle">qa/</text>
+<text class="m" x="1050" y="620">alignment-matrix.md</text>
+<text class="m" x="1050" y="635">qa-report.md  PASS · PASS WITH</text>
+<text class="m" x="1050" y="650">  FIXES · FAIL, issues QA-n</text>
+<path class="edge" d="M1135,548 L1135,578" marker-end="url(#arrow)"/>
+
+<path class="edge" d="M1230,622 L1272,622" marker-end="url(#arrow)"/>
+<polygon class="gate" points="1320,577 1370,622 1320,667 1270,622"/>
+<text class="t" x="1320" y="618" text-anchor="middle">GATE 2</text>
+<text class="s" x="1320" y="633" text-anchor="middle">you: package</text>
+<path class="rej" d="M1320,667 L1320,735 L905,735" marker-end="url(#arrow-g)"/>
+<path class="rej" d="M895,735 L895,715" marker-end="url(#arrow-g)"/>
+<text class="lab" x="1110" y="752" text-anchor="middle">fix loop: every finding names its owning agent, goes back verbatim, at most three rounds, then the human decides</text>
+
+<!-- Instructor wall -->
+<path class="wall" d="M400,664 L400,700"/>
+<text class="lab" x="412" y="680" style="fill:var(--wall)">instructor tree: never in anything a student or ta-agent sees</text>
+
+<!-- ===== Row 3: published course and the TA loop ===== -->
+<text class="s" x="40" y="790">ROW 3 · PUBLISHED COURSE AND THE TA LOOP</text>
+<line class="rule" x1="300" y1="786" x2="1360" y2="786"/>
+
+<path class="edge" d="M1370,622 L1388,622 L1388,835 L1372,835" marker-end="url(#arrow)"/>
+<rect class="box state" x="1190" y="812" width="180" height="46" rx="4"/>
+<text class="t" x="1280" y="831" text-anchor="middle">published</text>
+<text class="s" x="1280" y="847" text-anchor="middle">git tag {slug}-v1.0</text>
+
+<path class="edge" d="M1190,835 L1152,835" marker-end="url(#arrow)"/>
+<rect class="box art" x="920" y="800" width="230" height="70" rx="3"/>
+<text class="t" x="1035" y="820" text-anchor="middle">qa/ta-grounding-manifest.md</text>
+<text class="s" x="1035" y="836" text-anchor="middle">qa-reviewer writes it after Gate 2: syllabus,</text>
+<text class="s" x="1035" y="850" text-anchor="middle">decks, labs, student quizzes, TA packs</text>
+<text class="s" x="1035" y="864" text-anchor="middle" style="fill:var(--wall)">answer keys are never listed</text>
+
+<path class="edge" d="M920,835 L862,835" marker-end="url(#arrow)"/>
+<rect class="box fast" x="670" y="800" width="190" height="70" rx="4"/>
+<text class="t" x="765" y="820" text-anchor="middle">ta-agent</text>
+<text class="s" x="765" y="836" text-anchor="middle">Haiku · reads the manifest files only</text>
+<text x="765" y="856" text-anchor="middle">answers, never grades, escalates</text>
+
+<path class="edge" d="M612,835 L670,835" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<rect class="box human" x="430" y="800" width="180" height="70" rx="4"/>
+<text class="t" x="520" y="820" text-anchor="middle">Students + human TA</text>
+<text class="s" x="520" y="836" text-anchor="middle">/ask-ta &lt;slug&gt; &lt;question&gt;</text>
+<text class="s" x="520" y="852" text-anchor="middle">grades, integrity and anything</text>
+<text class="s" x="520" y="866" text-anchor="middle">off the pack go to the human TA</text>
+
+<!-- digest back to the producer -->
+<path class="edge opt" d="M765,870 L765,882 L360,882 L360,968 L18,968 L18,14 L500,14 L500,26" marker-end="url(#arrow)"/>
+<text class="lab" x="510" y="22">/ta-digest: themes and suspected defects, no names</text>
+<text class="lab" x="720" y="984" text-anchor="middle">maintenance/ta-log.md (one writer, atomic appends) · ta-digest-&lt;date&gt;.md · a content fix goes back through in-production and Gate 2</text>
+
+<!-- enforced-by-code strip -->
+<rect class="box code" x="40" y="890" width="300" height="70" rx="4"/>
+<text class="t" x="52" y="908">Enforced by code, not only by briefs</text>
+<text class="s" x="52" y="924">stage_guard hook: no write to a folder before its gate</text>
+<text class="s" x="52" y="938">approve.py: refuses a hedged "yes", quotes you verbatim</text>
+<text class="s" x="52" y="952">check_package.py: about 65 rules, every finding names an owner</text>
+
+<!-- legend -->
+<g>
+  <rect class="box large" x="380" y="896" width="14" height="14"/><text x="400" y="907">Opus · where judgment concentrates</text>
+  <rect class="box mid" x="380" y="918" width="14" height="14"/><text x="400" y="929">Sonnet · execution against the syllabus</text>
+  <rect class="box code" x="380" y="940" width="14" height="14"/><text x="400" y="951">script or hook · deterministic</text>
+  <rect class="box fast" x="700" y="896" width="14" height="14"/><text x="720" y="907">Haiku · ta-agent</text>
+  <rect class="box human" x="700" y="918" width="14" height="14"/><text x="720" y="929">humans</text>
+  <rect class="box art" x="700" y="940" width="14" height="14"/><text x="720" y="951">artifact folder under courses/{slug}/</text>
+  <line class="edge" x1="1000" y1="903" x2="1040" y2="903"/><text x="1048" y="907">default flow</text>
+  <line class="edge opt" x1="1000" y1="925" x2="1040" y2="925"/><text x="1048" y="929">read-only input or feedback</text>
+  <line class="rej" x1="1000" y1="947" x2="1040" y2="947"/><text x="1048" y="951">rejection or fix loop</text>
+</g>
+</svg>

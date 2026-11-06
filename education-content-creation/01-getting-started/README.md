@@ -1,6 +1,6 @@
 # 01 Getting started
 
-**Project:** Education Content Generator
+**Project:** Course Factory Lite
 
 **Learning Track:** AI / ML Engineer
 
@@ -12,7 +12,7 @@
 
 ### 1.1 What Is This Project?
 
-The Education Content Generator (Course Factory Lite in the `education_content_creation_lite` repo) is an agent pipeline that turns one request such as “Intro to SQL, level: high school” into a complete, reviewed course package: a viability brief, a syllabus, lecture decks, quizzes with answer keys, hands-on labs and a QA report, each as markdown plus PDF. It addresses the problem that building a traceable course by hand is slow and inconsistent, while fully automated generation produces unsourced claims and unreviewed material, so the system keeps eight specialised agents inside a fixed order with three human approval gates and a source-pack discipline where every factual claim cites an ID. Its primary users are course producers and instructors who want to commission and sign off a course in plain language, and after publishing, students who ask a grounded TA agent questions that it answers only from approved files. Learners working through the FDE Learning Kit explore the system from an engineering perspective. Those who choose hands-on practice use course requests, gate replies, agent briefs, the checker and QA output to work on the existing pipeline. The guided and challenge briefs use the lite repo as the reference project, and the finished example in Page 06 shows what a completed set of outputs and supporting evidence can look like. Students may study this example directly or attempt their own task for deeper practice.
+Course Factory Lite (in the `education_content_creation_lite` repo) is an agent pipeline that turns one request such as “Intro to SQL, level: high school” into a complete, reviewed course package: a viability brief, a syllabus, lecture decks, quizzes with answer keys, hands-on labs and a QA report, each as markdown plus PDF. It addresses the problem that building a traceable course by hand is slow and inconsistent, while fully automated generation produces unsourced claims and unreviewed material, so the system keeps eight specialised agents inside a fixed order with three human approval gates and a source-pack discipline where every factual claim cites an ID. Its primary users are course producers and instructors who want to commission and sign off a course in plain language, and after publishing, students who ask a grounded TA agent questions that it answers only from approved files. Learners working through the FDE Learning Kit explore the system from an engineering perspective. Those who choose hands-on practice use course requests, gate replies, agent briefs, the checker and QA output to work on the existing pipeline. The guided and challenge briefs use the lite repo as the reference project, and the finished example in Page 06 shows what a completed set of outputs and supporting evidence can look like. Students may study this example directly or attempt their own task for deeper practice.
 
 ### 1.2 What Will You Do?
 
@@ -74,7 +74,7 @@ Before starting, you should be comfortable performing basic development tasks in
 
 By the end of the learning experience, you should be able to:
 
-1. **Explain** the educational problem, intended users, and major components of the Education Content Generator.
+1. **Explain** the educational problem, intended users, and major components of Course Factory Lite.
 2. **Trace** the main system workflow from input to output.
 3. **Set up and explore** the provided project environment.
 4. **Understand** how an assigned component is implemented or evaluated using appropriate tools and engineering practices; optionally carry out the work yourself.
@@ -195,7 +195,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 | Resource | Link |
 | --- | --- |
 | Learning Kit — Pages 01–07 | [GitHub URL] |
-| Education Content Generator — Project Overview | [Link] |
+| Course Factory Lite — Project Overview | [Link] |
 | Starter Repository — Guided Practice | [GitHub URL] |
 | Reference Repository — Challenge | [GitHub URL] |
 | System Demo | [https://youtu.be/kYv3UFDADmo](https://youtu.be/kYv3UFDADmo) |

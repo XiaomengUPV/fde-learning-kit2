@@ -80,7 +80,7 @@ The build plan also wrote the first question down as a checklist that a fresh co
 - **Agents never approve anything.** Only a person's reply to a pending gate counts, and silence is not a yes.
 - **It writes lab instructions but does not execute them.** Each step that nobody has run says so in the guide. Instructors must test the labs before using them in class.
 - **The TA agent never grades** and never sees the answer key.
-- **It does not make videos.** The earlier version of this project had a video-producer agent; this one does not. (The demo video linked above is about the pipeline, not made by it.)
+- **It does not make videos.** (The demo video linked above is about the pipeline, not made by it.)
 - **It is a working reference project, not a production-ready system.** Section 6 lists its real limits.
 
 ---
@@ -241,15 +241,7 @@ Optional, for a second pass through the project.
 
 ## 5. Key design decisions
 
-The project is a deliberate rebuild of a heavier pipeline that ran as a fleet of chat agents: nine agents, briefs of about 190 KB in total, three production lanes. The rebuild kept the discipline and dropped the machinery. The cut list is the clearest statement of what the designers believe matters:
-
-| Kept | Cut | Why |
-| --- | --- | --- |
-| Three gates, in the same places | The exact `APPROVE <stage> <slug> - Name` string | A plain "yes" is easier for the human; a script still refuses hedged replies |
-| `SP-` claim IDs cited on slides | A claim ledger, coverage matrix, misconception map and UI captures | Traceability is the core discipline; the extra files were weight |
-| The student and instructor wall | | A hard rule that costs nothing to keep |
-| The TA agent, now a real pipeline stage | The video-producer agent | No video in this version |
-| One written lab guide per module | Labs as branches of a repo, executed in a sandbox | Written labs with a disclosure are cheaper, and honest about what was not run |
+The project is a deliberate simplification of an earlier, heavier version of itself; [`PLAN.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/PLAN.md) in the repository records what was kept and what was cut.
 
 The decisions below are the ones to be able to explain in an interview. Most come with a real cost.
 
@@ -258,6 +250,8 @@ The decisions below are the ones to be able to explain in an interview. Most com
 | **Specialised agents, not one general agent** | One large prompt that writes the whole course | Separation: the author is never its own reviewer; the TA cannot see the key; each brief stays short enough to maintain | More hand-offs, and every hand-off can lose detail: a mechanism explained in the source pack can become one line in the syllabus and then a slide that only names it |
 | **Files, not messages, between agents** | Agents passing content to each other in conversation | Every hand-off can be opened, diffed and replayed from Git; the system survives a platform change | A file on disk does not mean the agent is finished. In the first run a gate was opened on a brief the agent was still editing, so the producer now waits for the report block |
 | **Deterministic checks before model QA** | One model review of everything | The script is free, never drifts, and finds the mechanical defects; QA then spends tokens only on judgment | The script sees form, not meaning. A worked example with a wrong verdict passes it and waits for QA |
+| **Written labs, not executed ones** | An agent that runs every lab step in a sandbox and captures the real output | No agent in the system runs code, so nothing can present a guessed output as real, and the pipeline needs no sandbox | Nothing in a lab is verified until a person runs it, and every unrun step carries a disclosure |
+| **One source pack with `SP-` IDs** | Several evidence files per course: a claim ledger, a coverage table, a list of misconceptions, interface captures | One file is enough for traceability, and every agent reads it in full | Less evidence per topic. Depth the researcher did not write down cannot reappear in a later stage |
 | **QA finds, never fixes** | A reviewer that corrects what it sees | A reviewer that edits becomes an author, and then nobody reviews its edits | A fix loop of up to three rounds, each costing a render, a check and often a QA run |
 | **Human gates after automated QA** | Publish on PASS | In the first run QA found two blocking defects the script could not see, and the human then waived a third finding QA had raised. Automated layers inform the decision; they do not make it | Speed. Nothing moves past a gate until a person reads the PDFs |
 | **State in one short file** | A log of everything that happened | `STATUS.md` is capped at 60 lines so a new session can read it and resume; history lives in `APPROVALS.md` and Git | No narrative. If you want to know why a decision was made, read the approval log and the commits |
@@ -266,7 +260,7 @@ The decisions below are the ones to be able to explain in an interview. Most com
 | **The checker, not the agent, is the source of truth for counts** | Trust the agent's report | An agent reported 920 words and had written 1,402 | One more script to maintain |
 | **One writer for the TA log** | Each TA run appends to the log | Four parallel TA agents overwrote each other, and two of four lines survived | A script sits between the agent and the file |
 
-The last five rows come from the first end-to-end run ([`docs/dry-run-1.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/docs/dry-run-1.md) in the reference repo), which found 13 defects in a day. Several were in the checker itself. That document is the single best thing to read to understand how the system behaves under load.
+Four rows (files, not messages; human gates after automated QA; the checker as the source of truth; one writer for the TA log) rest on the first end-to-end run ([`docs/dry-run-1.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/docs/dry-run-1.md) in the reference repo), which found 13 defects in a day. Several were in the checker itself. That document is the single best thing to read to understand how the system behaves under load.
 
 ---
 

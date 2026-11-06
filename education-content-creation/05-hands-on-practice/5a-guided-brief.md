@@ -28,7 +28,7 @@ Read the other agents first, especially `deck-writer.md` and `lab-engineer.md`. 
 ## 3. Steps
 
 1. **Run the free checks before you change anything** and save the output in
-   `submission/qa-report-before.md`. This is your "before":
+   `submission/qa-report-before.md`. This is your "before". Run them in a terminal, not inside Claude:
 
    ```
    python -m unittest scripts/test_agents.py -v

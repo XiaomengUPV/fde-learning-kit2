@@ -1,9 +1,10 @@
 # Video
 
-**Status:** not recorded yet. To be recorded by the kit team before release.
+This example has no video. Your submission does: record 3 minutes that show your checks passing
+and you explaining one decision, then put the link in this file. Use a link the mentor can open,
+such as an unlisted YouTube video or a Drive file that anyone with the link can view.
 
-A student's video is 3 minutes. The example video will follow this outline, and it is a good
-outline for yours:
+For this example, a 3-minute video would follow this outline. Use it as a model for yours:
 
 | Time | What to show |
 | --- | --- |
@@ -11,5 +12,3 @@ outline for yours:
 | 0:30 to 1:30 | The two QA reports side by side: verdict, blocking count, the Numbers table |
 | 1:30 to 2:30 | Slides 10 and 20, before and after, and why their depth scores went up |
 | 2:30 to 3:00 | The limits: one course, one reader, and no rerun on unchanged files |
-
-Link: _add the video link here once recorded._

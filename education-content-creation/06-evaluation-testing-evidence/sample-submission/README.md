@@ -25,7 +25,7 @@ follows the same path your submission follows: before, change, after, hand check
 | [qa-report-after.md](qa-report-after.md) | QA run 3, copied unchanged |
 | [slide-scores.csv](slide-scores.csv) | 10 slides scored for depth, before and after |
 | [report.md](report.md) | One-page write-up |
-| [video-link.md](video-link.md) | 3-minute video |
+| [video-link.md](video-link.md) | What the 3-minute video should cover (this example has no video) |
 | [ai-usage.md](ai-usage.md) | How AI was used |
 
 ## Read it in this order

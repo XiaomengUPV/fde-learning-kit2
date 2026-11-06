@@ -37,13 +37,14 @@ Read the other agents first, especially `deck-writer.md` and `lab-engineer.md`. 
 
    `test_exactly_the_expected_agents` fails, because your agent is missing, and the checker
    reports `MANIFEST-MISSING` for the three quiz files. `--no-pdf` skips the PDF check, because a
-   fresh copy has no PDFs yet. Commit.
+   fresh copy has no PDFs yet. One minor `HEADING-CASE` finding on the deck is a known false
+   positive: ignore it. Commit.
 
 2. **Read the spec and the three templates.** List the rules the quiz must follow. The checker enforces most of them, so read the quiz part of `scripts/check_package.py` (`check_quizzes` and `check_key`) to see exactly what it tests.
 
 3. **Write `.claude/agents/assessment-designer.md`.** Use AI to help, but you decide what goes in. It must have:
    - front matter with `name`, a `description` over 40 characters, `tools`, and `model`
-   - what it may write, and that it never writes `APPROVALS.md`
+   - a `## What you may write` section, and that it never writes `APPROVALS.md`
    - an instruction to read `STYLE.md` and the templates first
    - the rules for the quiz, the key, and the TA feedback pack
    - the report block at the end: `DONE:`, `PATHS:`, `COUNTS:`, `GAPS:`, `NEEDS A HUMAN:`

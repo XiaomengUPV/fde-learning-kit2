@@ -1,6 +1,8 @@
 # 02 Business problem, architecture and core concepts
 
-Course Factory Lite turns one request into a reviewed course package. You type the request, eight AI agents do the work in a fixed order, and you approve at three points by replying in plain words.
+Course Factory Lite is an AI-powered system that helps educators create course materials. Starting from one request, specialized AI agents research a topic, plan the lessons, create teaching materials, and check their quality. A human reviews the results at three key checkpoints before the course is published.
+
+This page calls the whole sequence of stages the **pipeline**, and each of the three checkpoints a **gate** (a point where the pipeline stops and waits for a person to decide whether it continues).
 
 **Input**, one line in the terminal:
 
@@ -8,18 +10,18 @@ Course Factory Lite turns one request into a reviewed course package. You type t
 /new-course Intro to Python lists, level: high school, modules: 1
 ```
 
-**Output**, after the agents run and you reply "yes" three times:
+**Output**, after the agents run and a person has approved at the three gates:
 
 | Artifact | What it is |
 | --- | --- |
-| Viability brief | Is this course worth building? GO, NO-GO or DEFER, with every fact traced to a source |
-| Syllabus | Learning outcomes, one capstone the learner builds, a module plan with time budgets |
-| Lecture deck | One per module, as a student PDF and an instructor PDF with speaker notes |
-| Quiz and answer key | The quiz for students; the key and a TA feedback pack for instructors only |
-| Lab guide | One per module, building one step of the capstone |
+| Viability brief | A short report on whether the course is worth building (GO, NO-GO or DEFER), with the facts it relies on and where each one came from |
+| Syllabus | A teaching plan that defines what students should learn, what final project they will build (the *capstone*), and how much time each topic needs |
+| Lecture deck | The slides for one module, as a student PDF and an instructor PDF that adds *speaker notes*, the words the instructor says for each slide |
+| Quiz and answer key | The quiz for students; for instructors only, the answer key and a *TA feedback pack*, notes that help a teaching assistant explain common mistakes without giving away answers |
+| Lab guide | Step-by-step instructions for one module's hands-on work, building one piece of the capstone |
 | QA report | What was checked, what failed, and the verdict |
 
-Each is a Markdown file rendered to PDF. This page explains why the system has the shape it has; the demo video below shows it running.
+The system stores course materials as Markdown files and generates PDFs for review and teaching. This page explains why the system has the shape it has; the demo video below shows it running.
 
 > **Watch first (optional, about 3.5 minutes):** the [system demo video](https://youtu.be/kYv3UFDADmo) shows one course going through the pipeline.
 
@@ -27,7 +29,7 @@ By the end of this page you should be able to:
 
 1. State the business problem in two sentences, and say who uses the system and what counts as success.
 2. Describe the pipeline from memory: the eight agents, the files they hand off through, and the three gates.
-3. Follow one claim from a web source, through its `SP-` ID, into a slide, and on to the checks that verify it.
+3. Follow one fact from a web source, through its `SP-` ID, into a slide, and on to the checks that verify it.
 4. Explain each core concept in section 4 with an example from this project.
 5. Name three things the project cannot yet guarantee, and say why each one matters.
 
@@ -39,44 +41,47 @@ This page says "Course Factory Lite" or "the pipeline" for the same system. The 
 
 ### 1.1 Who this is for
 
-An education organization runs AI courses and teaching cohorts. Four kinds of people come into contact with the pipeline:
+An education organization runs AI courses and teaching cohorts. Four kinds of people use the pipeline:
 
-| Who | What they need | How they meet the system |
+| Who | What they need | How they use the system |
 | --- | --- | --- |
-| **The operator** (runs the course programme) | A complete course package without writing every page by hand | Types one command, then reads PDFs and replies "yes" or gives notes at three gates |
-| **The instructor** | Material to teach from with no extra preparation, and confidence that nothing wrong reaches students | Gets the student deck, the instructor deck with notes, the quiz with its key, and the lab guide |
+| **The operator** (runs the course programme) | A complete course package without writing every page by hand | Types one command, then reads PDFs and replies "yes" or gives notes at the three gates |
+| **The instructor** | Teaching materials that reduce preparation time and can be reviewed before students use them | Gets the student deck, the instructor deck with notes, the quiz with its key, and the lab guide |
 | **Students** | Answers outside class hours that agree with what they were taught | Ask the TA agent; it answers only from the published course files |
-| **The human TA** | Fewer repeated questions, and still the only one who grades | Receives every escalation: grades, integrity, anything the course files do not cover |
+| **The human TA** | Fewer repeated questions, and still the only one who grades | Receives every **escalation** (a question the TA agent hands to a person instead of answering): grades, integrity, anything the course files do not cover |
 
 ### 1.2 The pain, before the pipeline
 
-Making a course by hand is a long chain of dependent steps: decide whether the topic is worth teaching, research it, write a syllabus, write slides and speaker notes, write a quiz with an answer key, write a lab a student can follow, then check that everything still matches the syllabus. Each step needs a senior person. Each hand-off is a chance for a claim to drift from its source, or for an answer key to slip into a student file. After launch, the human TA's hours grow with every cohort.
+**Making a course by hand is slow.** Deciding whether a topic is worth teaching, researching it, planning the lessons, writing the slides, the quiz and the lab, and then checking that everything still matches the plan takes weeks. Many steps require human expertise, especially planning and quality review, so the work queues behind a few experienced people. Every hand-off between steps is a chance for a fact to drift from its source, or for an answer key to slip into a student file. After launch, the human TA's hours grow with every cohort.
 
-Fully automated generation has the opposite problem: it is fast, and it produces facts with no source and material nobody has reviewed.
+**Fully automated generation is fast but not reliable.** A model asked to write a course produces facts with no source and material nobody has reviewed. The trade-off is between efficiency and quality, and neither extreme is acceptable for teaching.
 
 ### 1.3 Why a coordinated workflow
 
-The pipeline sits between the two. Agents do the writing, so a course takes one command instead of weeks. Three rules keep the output trustworthy:
+Course Factory Lite combines automated content creation with human review. Agents do the writing, so a course takes one command instead of weeks. Three rules keep the output trustworthy:
 
-- **Fixed order, separate roles.** Eight agents, each with one job and one folder it may write. The agent that writes a quiz is never the one that reviews it.
-- **Every claim has a source.** A claim is a statement of fact the course makes, such as "list positions start at 0". Each one that a student would repeat carries a source pack ID (`SP-1.3`, for example) that points to a line in the research file naming the web page the researcher opened and the date. Where no source was found, the claim is marked as unsourced and stays visible, rather than being filled in from memory.
-- **A person approves at three gates.** Nothing student-facing is published until you have read it and said yes. The operating rule of the programme, that juniors build and seniors review, becomes mechanical: here the juniors are agents.
+- **Specialized responsibilities.** Eight agents, each with one job and one folder it may write, working through a defined workflow. The agent that writes a quiz is never the one that reviews it.
+- **Traceable sources.** A **claim** is a statement of fact the course makes, such as "list positions start at 0". Each important claim gets an ID, such as `SP-1.3`. This ID connects the claim to its original research source, including the web page and when it was accessed. If a claim cannot be verified, the system marks it as unsourced instead of hiding the gap.
+- **Human approval.** Nothing student-facing is published until a person has read it and said yes. Agents produce the materials, while humans retain responsibility for approval.
 
-For student support after launch, the TA agent is deliberately the smallest model in the system. It is useful because it is bounded: it answers only from approved course files, says when they do not cover a question, and escalates. Grounding reduces unsupported answers; it does not make the answers correct, which is why the human TA still exists.
+For student support after launch, the TA agent is deliberately the smallest model in the system. It is useful because it is bounded: it answers only from approved course files, says when they do not cover a question, and escalates the rest. Using only approved course materials reduces answers the course does not support; this is called **grounding**. It does not make the answers correct, which is why the human TA still exists.
 
 ### 1.4 What counts as success
 
-The build plan set an acceptance test: from a fresh clone, `/new-course ...` reaches Gate 0 with a PDF; after three plain "yes" replies the whole package exists as Markdown and PDF; the checker passes; every line in the approval log quotes the human's own words; and `/ask-ta` answers from the grounding files and refuses a request for the answer key. The first full run, on 2026-11-03, reached that result on a one-module course.
+Success asks two plain questions:
 
-For the programme, the measure is **human TA hours per cohort, before and after**.
+1. **Does the system create a usable course package?** Yes, once so far. The first full run, on 2026-11-03, produced a complete one-module course with every file as Markdown and PDF, three approvals logged in the human's own words, and a TA agent that answered from the course files and refused to give out the answer key.
+2. **Does it reduce manual work while keeping the important decisions under human control?** The design puts every publishing decision at a gate. Whether it reduces work is measured by **human TA hours per cohort, before and after**, and that number has not been collected yet.
+
+The build plan also wrote the first question down as a checklist that a fresh copy of the repository must pass, from the first command to the TA's refusal; this kind of checklist is called an **acceptance test**. The first run passed its content conditions. The slash commands and the write-order hook have so far been tested only as scripts, not in a live session; section 6 has the full list of what is and is not verified.
 
 ### 1.5 What it deliberately does not do
 
-- **Agents never approve anything.** Only your reply to a pending gate counts, and silence is not a yes.
-- **It never runs the labs.** Lab guides are written, not executed. Every step nobody ran says so, and you run the lab yourself before you teach it.
+- **Agents never approve anything.** Only a person's reply to a pending gate counts, and silence is not a yes.
+- **It writes lab instructions but does not execute them.** Each step that nobody has run says so in the guide. Instructors must test the labs before using them in class.
 - **The TA agent never grades** and never sees the answer key.
 - **It does not make videos.** The earlier version of this project had a video-producer agent; this one does not. (The demo video linked above is about the pipeline, not made by it.)
-- **It is a reference project at customer-demo stage,** not an enterprise production system. Section 6 lists its real limits.
+- **It is a working reference project, not a production-ready system.** Section 6 lists its real limits.
 
 ---
 

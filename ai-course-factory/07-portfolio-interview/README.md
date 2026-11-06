@@ -29,9 +29,10 @@ apart in everything you write, and you will never be caught out.
 
 **Lines not to cross.**
 
-- Do not describe the reference architecture as your design. The gates, the stage hook, the
-  answer wall and the checker were there before you arrived. One question about why a design
-  choice was made will show whether you built it or read it.
+- Describe the whole system as the project you worked on, in as much depth as you understand
+  it. But do not describe the reference architecture as your design. The gates, the stage hook,
+  the answer wall and the checker were there before you arrived, and the commit history says so.
+  "I worked on a pipeline that..." is yours to say. "I designed the gates" is not.
 - Do not quote a result you did not produce. The finished example's numbers belong to the
   reference project's own run. If you only studied it, say so.
 - Do not round up a partial result. If your change moved two slides up and one down, say that.
@@ -51,53 +52,89 @@ apart in everything you write, and you will never be caught out.
 
 ## 2. Portfolio narrative
 
-A portfolio entry is not a copy of your `report.md`. It is a page a stranger can read in two
-minutes and come away knowing what the problem was, what you did, and why they should believe
-you. Use five short parts, in this order, one or two sentences each.
+Write this the way you would describe a job, not a course. You worked on a system. Say what the
+system does, say what you did on it, and give the numbers. Nobody describes their last role as
+"an exercise", and this is not one either: the pipeline is real, the checks are real, and the
+evidence you produced is yours.
+
+**The voice.** Describe the whole system in the first person as the project you worked on: "I
+worked on a pipeline that turns a course request into a reviewed package." Then name your part
+with a different verb: "I rebuilt the assessment agent" or "I owned the fix for depth loss in the
+deck stage." Understanding the system in full earns you the right to explain all of it, its gates,
+its answer wall, its checker, and why each is there. It does not earn the verbs "designed" or
+"built" for the parts that were there before you. Keep "worked on" for the system and "built",
+"rebuilt", "traced", "changed" for your contribution, and the distinction takes care of itself.
+
+**Five parts, one or two sentences each.**
 
 | Part | What it answers | Where it comes from |
 | --- | --- | --- |
-| **Problem** | What was broken or missing, and for whom | Page 02 for the context, the brief for the task |
-| **Constraints** | What you could not do, and what it cost | Rules on Page 05: no hand edits, one change, token cost, a committed baseline |
-| **What you did** | The change, in one sentence, and how you got there | Your `README.md` and the diff between the two commit IDs |
-| **Evidence** | The numbers before and after, and the hand check | `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, three hand-checked items |
-| **Limits** | What the evidence does not prove | The limits section of `report.md` |
+| **The system** | What it does, for whom, and how it is structured | Page 02: the pipeline, the gates, the files between stages, the checks |
+| **My part** | What you owned, in one sentence | Your `README.md`: the task and the two commit IDs |
+| **How I did it** | The method, including the constraints you worked under | The brief: no hand edits, one change at a time, a committed baseline, a usage budget |
+| **Evidence** | The numbers before and after, and what you checked by hand | `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, the hand-checked items |
+| **Limits** | What the evidence does not prove, and what you would do next | The limits section of `report.md` and your reflection |
 
-**Template for 5a.** Fill the brackets from your own files.
+**Example, 5a.** Fill the brackets from your own files.
 
-> A reference pipeline turns a course request into a reviewed package through eight agents and
-> three human gates. One agent was removed: the one that writes each module's quiz, answer key and
-> TA feedback pack. I rebuilt it from its spec as a set of instructions for the model, under the
-> rule that the agent, not I, had to produce the output. Before my change, [N] structural tests
-> failed and the checker reported the three quiz files missing. After it, all 11 tests pass and the
-> checker shows no blocking finding, including no answer leak to students. I hand-checked questions
-> [a, b, c] and found [what you found]. It took [N] rounds of changing the instructions; the
-> checker does not judge whether a question is well written, so [N] of the 7 items are unverified
-> by a human.
+> I worked on Course Factory Lite, a pipeline of eight instruction-driven agents that turns a
+> one-line course request into a syllabus, lecture decks, quizzes, labs and a QA report, with a
+> human approving at three gates. Agents hand work to each other through files, every factual
+> claim cites a source ID, and a rule checker plus an AI reviewer gate each stage.
+>
+> I owned the assessment agent: the one that writes each module's student quiz, the instructor
+> answer key and the TA feedback pack, with a hard wall so nothing from the instructor side can
+> reach a student. I wrote it from the spec as instructions to the model, under the rule that the
+> agent, not I, had to produce every output file.
+>
+> I started from a failing baseline: [N] structural tests red and the checker reporting the three
+> quiz files missing. It took [N] rounds of changing the instructions and rerunning the agent.
+> After the last round, all 11 agent tests pass and the checker shows no blocking finding,
+> including no answer leak. I hand-checked questions [a, b, c] and found [what you found].
+>
+> The checker enforces structure, not whether a question is well written, so [N] of the 7 items
+> have not been read by a person. With another day I would [your reflection].
 
-**Template for 5b.**
+**Example, 5b.**
 
-> A reference pipeline hands work from a researcher to a curriculum architect to a deck writer to a
-> QA reviewer, and detail is lost at each hand-off. I traced the concept [X] through all four
-> stages and found the drop at [stage], caused by [the rule or template gap]. I changed one thing
-> in [agent or template], predicted [what would change], reran the stage and the QA review, and
-> scored ten concepts before and after. The concept's slides went from [n] to [m] on a four-point
-> depth scale; [k] other concepts moved, [explain]. QA's verdict stayed [verdict] and none of its
-> four numbers got worse. The baseline was committed before the change. One run on one course does
-> not show the change is reliable, and I scored the slides myself, not blind; where QA and I
-> disagreed, on [slide], I think [who] is right because [why].
+> I worked on Course Factory Lite, a pipeline of eight instruction-driven agents that turns a
+> course request into a reviewed course package with three human approval gates. Each stage hands
+> files to the next: research to syllabus to decks to assessments and labs to QA. The design
+> keeps the writer and the reviewer apart, logs every human decision through a script, and runs
+> free rule checks before the expensive AI review.
+>
+> I owned a quality problem in that hand-off chain: detail that the research stage captured was
+> arriving at the slides as a name without an explanation. I traced the concept [X] through all
+> four stages and found the drop at [stage], caused by [the rule or template gap]. I changed one
+> thing in [agent or template], wrote down what I expected to change, reran the stage and the QA
+> review, and scored ten concepts before and after against a baseline committed before the
+> change.
+>
+> The concept's slides went from [n] to [m] on a four-point depth scale; [k] other concepts
+> moved, [explain]. QA's verdict stayed [verdict] and none of its four numbers got worse, with the
+> narration budget held at [words] against [budget].
+>
+> One run on one course does not show the change is reliable, and I scored the slides myself, not
+> blind. Where QA and I disagreed, on [slide], I think [who] is right because [why]. Next I would
+> [your reflection].
+
+**If you studied the example only**, the same voice still works, with one honest change of verb:
+"I studied Course Factory Lite, a pipeline that..." followed by the system described in full and
+the reference run's before-and-after explained as a case you can teach. Do not fill in a "my
+part" paragraph you do not have.
 
 **What to link.**
 
-- The repository, with a `README.md` on the first screen that says which task, the two commit
-  IDs, and where the evidence is. A reader should reach `submission/` in one click.
+- The repository, with a `README.md` on the first screen that says what the system is, what you
+  owned, the two commit IDs, and where the evidence is. A reader should reach `submission/` in
+  one click.
 - The final commit, not the branch. Branches move; a commit ID is what you were graded on.
 - The video. Unlisted is fine. Anyone with the link must be able to open it without a login.
 
 **What to leave out.**
 
 - The full agent file or the full course. Show the diff of what you changed and the report that
-  measures it. A reviewer who wants more will open the repository.
+  measures it. A reader who wants more will open the repository.
 - Screenshots of the terminal. Paste the finding lines as text so they can be read and searched.
 - Anything from the instructor folder. The answer key stays behind the wall even in a portfolio.
 

@@ -85,14 +85,18 @@ By the end of the learning experience, you should be able to:
 
 ### 4.1 Hardware and System Requirements
 
+The project is markdown files, small Python scripts, and a PDF renderer that prints through
+Chrome. All model work happens on Anthropic's servers through Claude Code. Any laptop that runs a
+current browser comfortably is enough.
+
 | Requirement | Minimum / Details |
 | --- | --- |
-| Computer | Windows, macOS, or Linux — supported versions TBD |
-| RAM | Minimum requirement TBD |
-| Disk space | Minimum free space TBD |
-| Internet | Required for repository and service access |
-| GPU | Confirm whether needed; do not assume |
-| Development environment | Version and installation details in Page 04 |
+| Computer | Windows 10 or 11, macOS 12 or newer, or a current Linux desktop. The project ships `run.ps1` for Windows and `run.sh` for Mac and Linux, and the readiness check comes in both forms |
+| RAM | 8 GB is comfortable. Chrome and Claude Code are the only programs that run locally |
+| Disk space | 2 GB free: the repositories are small, but `uv` caches Python packages and Chrome needs room for its print jobs |
+| Internet | Required throughout. Claude Code, the research agent's web search, Git and `uv` all need it |
+| GPU | Not needed. No model runs on your machine |
+| Development environment | Python 3.9 or newer, Git, `uv`, Google Chrome and Claude Code. Versions and installation steps are on Page 04 |
 
 ### 4.2 Software and Accounts
 
@@ -108,15 +112,41 @@ By the end of the learning experience, you should be able to:
 
 ### 4.3 Costs and Access
 
-Document:
+**What is free.** GitHub, Git, VS Code, Python, `uv` and Chrome cost nothing. Reading every page,
+studying the finished example, and running the unit tests and the checker cost nothing either, and
+you can run them as often as you like.
 
-- Which tools and accounts are free.
-- Whether any paid AI APIs or cloud services are required.
-- Estimated usage costs for completing the exercises.
-- Whether students receive organization-provided credentials or credits.
-- What students should do before incurring any charges.
+**What is paid.** One thing: a Claude Code subscription. Start from the $20 per month plan. There
+is no separate API key, no cloud service and no other paid account. The agents run inside Claude
+Code and draw on your subscription's usage allowance.
 
-**Important:** Start from a $20 subscription.
+**How usage is counted.** A subscription does not charge per token. It gives you an allowance that
+refills on a rolling window of a few hours, with a weekly cap on top. When you reach a limit,
+Claude Code stops and tells you when it resets; your session is not lost, and you continue after
+the reset. Running an agent is what uses the allowance. Reading, editing and the free checks do
+not.
+
+**What the exercises use.** The reference project's own first run, a one-module course through
+every stage, used about 1.1 million agent tokens with every agent on Sonnet. Neither task asks
+you to do that, and the reference repo tells you not to start a new course.
+
+| Activity | Model work | Allowance used |
+| --- | --- | --- |
+| Pages 01 to 03, and the finished example | None | None |
+| Page 04 setup and the readiness check | None | None |
+| Task 5a: run the quiz agent on one module, a few rounds | Sonnet | Small per run |
+| Task 5b: rerun the deck writer once, then QA | Sonnet, then Opus for QA | QA is the large step |
+| A full new course | Three agents on Opus | Do not do this on the $20 plan |
+
+**Before you use any allowance.** Run the free checks first and read the finding codes. On your
+first agent run, note `/usage` in Claude Code before and after; the difference tells you what one
+run costs you and how many fit in a window. Plan the expensive step, the QA review, for the start
+of a fresh window. If Opus is not offered on your plan, change the `model:` line of the three
+agents that name it; the reference README says how.
+
+**Organisation credentials or credits.** None are provided with this kit. Unless your programme
+tells you otherwise, you pay for your own subscription. If your organisation does supply an
+account, use it the same way: it is still an allowance, not a meter.
 
 ---
 

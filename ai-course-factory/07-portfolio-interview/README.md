@@ -3,7 +3,6 @@
 This page turns what you did on Pages 04 to 06 into material you can show a hiring manager and
 defend in an interview. It assumes you have a `submission/` folder, or that you studied the
 [finished example](../06-evaluation-testing-evidence/sample-submission/README.md) instead.
-Sections 1 and 4 are written. Sections 2, 3 and 5 follow.
 
 ## 1. What you can claim
 
@@ -52,13 +51,98 @@ apart in everything you write, and you will never be caught out.
 
 ## 2. Portfolio narrative
 
-_To be written._ A five-part structure (problem, constraints, what you did, evidence, limits) with
-a fill-in template for 5a and for 5b, what to link, and what to leave out.
+A portfolio entry is not a copy of your `report.md`. It is a page a stranger can read in two
+minutes and come away knowing what the problem was, what you did, and why they should believe
+you. Use five short parts, in this order, one or two sentences each.
+
+| Part | What it answers | Where it comes from |
+| --- | --- | --- |
+| **Problem** | What was broken or missing, and for whom | Page 02 for the context, the brief for the task |
+| **Constraints** | What you could not do, and what it cost | Rules on Page 05: no hand edits, one change, token cost, a committed baseline |
+| **What you did** | The change, in one sentence, and how you got there | Your `README.md` and the diff between the two commit IDs |
+| **Evidence** | The numbers before and after, and the hand check | `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, three hand-checked items |
+| **Limits** | What the evidence does not prove | The limits section of `report.md` |
+
+**Template for 5a.** Fill the brackets from your own files.
+
+> A reference pipeline turns a course request into a reviewed package through eight agents and
+> three human gates. One agent was removed: the one that writes each module's quiz, answer key and
+> TA feedback pack. I rebuilt it from its spec as a set of instructions for the model, under the
+> rule that the agent, not I, had to produce the output. Before my change, [N] structural tests
+> failed and the checker reported the three quiz files missing. After it, all 11 tests pass and the
+> checker shows no blocking finding, including no answer leak to students. I hand-checked questions
+> [a, b, c] and found [what you found]. It took [N] rounds of changing the instructions; the
+> checker does not judge whether a question is well written, so [N] of the 7 items are unverified
+> by a human.
+
+**Template for 5b.**
+
+> A reference pipeline hands work from a researcher to a curriculum architect to a deck writer to a
+> QA reviewer, and detail is lost at each hand-off. I traced the concept [X] through all four
+> stages and found the drop at [stage], caused by [the rule or template gap]. I changed one thing
+> in [agent or template], predicted [what would change], reran the stage and the QA review, and
+> scored ten concepts before and after. The concept's slides went from [n] to [m] on a four-point
+> depth scale; [k] other concepts moved, [explain]. QA's verdict stayed [verdict] and none of its
+> four numbers got worse. The baseline was committed before the change. One run on one course does
+> not show the change is reliable, and I scored the slides myself, not blind; where QA and I
+> disagreed, on [slide], I think [who] is right because [why].
+
+**What to link.**
+
+- The repository, with a `README.md` on the first screen that says which task, the two commit
+  IDs, and where the evidence is. A reader should reach `submission/` in one click.
+- The final commit, not the branch. Branches move; a commit ID is what you were graded on.
+- The video. Unlisted is fine. Anyone with the link must be able to open it without a login.
+
+**What to leave out.**
+
+- The full agent file or the full course. Show the diff of what you changed and the report that
+  measures it. A reviewer who wants more will open the repository.
+- Screenshots of the terminal. Paste the finding lines as text so they can be read and searched.
+- Anything from the instructor folder. The answer key stays behind the wall even in a portfolio.
 
 ## 3. Resume lines
 
-_To be written._ Three or four bullet patterns, each with a weak version and a strong version
-drawn from the tasks.
+A resume line is one sentence: what you did, with what, measured how. Each one must be backed by
+a file in `submission/`. Four patterns, each with a weak version and a strong one.
+
+**Pattern 1: built something against a specification.**
+
+- Weak: "Built a multi-agent AI system using Claude."
+- Strong: "Rebuilt one agent of an eight-agent course pipeline from its spec; passed 11 structural
+  tests and a 60-rule checker, including answer-leak checks, and hand-verified the output."
+
+**Pattern 2: diagnosed and fixed with a controlled change.**
+
+- Weak: "Improved agent output quality."
+- Strong: "Traced detail loss through a four-stage agent hand-off, changed one instruction in the
+  deck-writing agent, and raised the target concept's depth score from 2 to 3 of 4 with no QA
+  metric worse, against a baseline committed before the change."
+
+**Pattern 3: evaluation discipline.**
+
+- Weak: "Tested the system."
+- Strong: "Ran a before-and-after evaluation on an AI pipeline: free rule checks after each edit,
+  an LLM reviewer only after changes, and a hand check of sampled output; documented what the
+  evidence did and did not prove."
+
+**Pattern 4: working inside constraints.**
+
+- Weak: "Used AI tools to speed up development."
+- Strong: "Worked under a fixed model-usage budget and a no-hand-edit rule: measured usage on the
+  first run, planned agent runs around it, and recorded one AI suggestion rejected and why."
+
+**Rules for the line.**
+
+- Lead with a verb that says what you did: rebuilt, traced, measured, verified. Not "worked on".
+- Put one number in it, and make sure it is in your files. "11 tests" is in `qa-report-after.md`.
+  "2 to 3 of 4" is in `slide-scores.csv`.
+- Name the mechanism, not the brand. "Instruction-driven agents with human approval gates" tells
+  a reader more than a model name.
+- Do not claim the whole pipeline. "One agent of an eight-agent pipeline" is accurate and still
+  impressive.
+- If you studied the example only, the line is about understanding, not building: "Analysed a
+  gated multi-agent content pipeline and its before-and-after QA evidence." Do not stretch it.
 
 ## 4. Interview questions
 
@@ -175,5 +259,37 @@ An interviewer who has read your `report.md` will go one level deeper. Prepare f
 
 ## 5. From this exercise to real work
 
-_To be written._ What the exercise simplifies compared with building agents in production, and
-how to say so before the interviewer does.
+The exercise keeps the habits that matter and drops the parts that take months. Know which is
+which, and say so before the interviewer does. "I know this is a reference build, and here is
+what production would add" is a stronger position than being asked.
+
+| Area | In this exercise | In production |
+| --- | --- | --- |
+| **Runtime** | Agents are instruction files run inside Claude Code on a subscription | Code calling a model API, with retries, timeouts, concurrency, streaming and per-token cost |
+| **Evaluation** | One course, one before-and-after, your own scores, one LLM reviewer | An evaluation set of tens to hundreds of cases with reference answers, regression runs in CI, and variance measured before a change is called real |
+| **Reliability** | Run-to-run variation is a limit to report | Run-to-run variation is a defect to engineer around: output schemas, validation, prompt versioning, fallbacks |
+| **Security** | A hook blocks out-of-order writes; the main session could bypass it | Sandboxing, least privilege, audit logs, input and output filtering, and the assumption that prompt injection will be attempted |
+| **Scale** | One topic, one module, one successful run | Messy real inputs, many users at once, long-running jobs, budgets and alerts |
+| **Users** | You are both the developer and the approver | Real customers whose time costs more than yours, and whose approval flow has to fit tools they already use |
+| **Delivery** | A `submission/` folder and a video | Deployment, monitoring, on-call, a feedback loop with the customer, and regression checks on every model upgrade |
+
+**What carries over unchanged.** Measure before you change. Separate rules from judgment and run
+the cheap check first. Keep the writer and the reviewer apart. Log human decisions with
+deterministic code, never with the model. Write down what the evidence does not prove. The
+limits table on Page 02, section 6, is what a real hand-over document looks like, and it is the
+part of this project most worth copying into your own work.
+
+**"What would you do first to make this production-ready?"** Pick one and know why it is first:
+
+- An evaluation set: a second topic and a two-module course, so a change can be tested on more
+  than the one course it was tuned on.
+- Variance: run QA several times on an unchanged course and report the spread, so that a change
+  smaller than the spread is not called an improvement.
+- The labs: none of the lab steps has ever been executed. Running them is the cheapest way to
+  find out whether the course works.
+- The hook: it stops mistakes, not attackers. A production version needs the writer to have no
+  path around it.
+
+**The reflection you already wrote.** The submission asks what you would do with one more day.
+That answer, kept concrete, is the end of your interview story. Make it the same thing you would
+say here.

@@ -13,8 +13,8 @@ follows the same path your submission follows: before, change, after, hand check
 | Task type | Challenge (5b) style: before and after on a full course |
 | Course | `intro-python-lists-hs` (Intro to Python lists, high school, 1 module) |
 | Repo | the reference project, `courses/intro-python-lists-hs/` |
-| Before | commit `6b611eb`, the package as first produced. QA run 1: **FAIL**, 2 blocking |
-| After | commit `bb5dfb9`, the package after the fixes. QA run 3: **PASS WITH FIXES**, 0 blocking |
+| Before | the package as first produced. QA run 1: **FAIL**, 2 blocking |
+| After | the package after the fixes. QA run 3: **PASS WITH FIXES**, 0 blocking |
 | Changed | deck slides 2, 7, 10, 11, 12, 20 and notes; quiz items 5 and 6; TA pack hints; lab wording; one `STYLE.md` rule |
 
 ## Files

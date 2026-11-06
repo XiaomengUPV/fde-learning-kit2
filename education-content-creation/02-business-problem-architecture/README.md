@@ -10,9 +10,9 @@ This page calls the whole sequence of stages the **pipeline**, and each of the t
 /new-course Intro to Python lists, level: high school, modules: 1
 ```
 
-**Output**, after the agents run and a person has approved at the three gates:
+After the agents run and a person has approved at the three gates:
 
-| Artifact | What it is |
+| Output | What it is |
 | --- | --- |
 | Viability brief | A short report on whether the course is worth building (GO, NO-GO or DEFER), with the facts it relies on and where each one came from |
 | Syllabus | A teaching plan that defines what students should learn, what final project they will build (the *capstone*), and how much time each topic needs |
@@ -143,7 +143,7 @@ Each brief names the one folder the agent may write. That is the agent's whole p
 
 | Agent | Main responsibility | Key output | Writes only | Never does |
 | --- | --- | --- | --- | --- |
-| course-producer | Bookkeeping: state, artifacts present, gate request text | `STATUS.md` | `STATUS.md` | Write content, approve, or touch `APPROVALS.md` |
+| course-producer | Bookkeeping: state, which files are present, gate request text | `STATUS.md` | `STATUS.md` | Write content, approve, or touch `APPROVALS.md` |
 | research-analyst | Pass 1: is it worth building? Pass 2: what is true about the topic, with sources | Viability brief, source pack | `00-viability/` | Cite a source it did not open, or decide for you |
 | curriculum-architect | The syllabus: outcomes with measurable verbs, one capstone, a depth mark and minutes per topic | `syllabus.md` | `01-syllabus/` | Make setup a module, or write outcomes that ship nothing |
 | deck-writer | One lecture deck per module: drawn SVG visuals, spoken notes, `SP-` citations | `deck-mNN.md` | `02-deck/` | Claim beyond a topic's depth mark, or leave a visual as a placeholder |
@@ -154,11 +154,11 @@ Each brief names the one folder the agent may write. That is the agent's whole p
 
 Three agents run on the largest model (research-analyst, curriculum-architect, qa-reviewer) and the TA on the smallest; section 5 explains why.
 
-### 3.2 Artifact hand-offs and state
+### 3.2 File hand-offs and state
 
-Information moves through files, not messages. Every hand-off is therefore something you can open, diff and replay from Git. Each path below is relative to `courses/<slug>/`, and each links to the real file from the sample course in the reference repo, [`courses/intro-python-lists-hs/`](https://github.com/AzurePartnersOrg/education-content-generator-reference/tree/main/courses/intro-python-lists-hs).
+Information moves through files, not messages. The project calls each file an agent produces an **artifact**; you will meet that word in `STATUS.md` and `STYLE.md`. Every hand-off is therefore something you can open, diff and replay from Git. Each path below is relative to `courses/<slug>/`, and each links to the real file from the sample course in the reference repo, [`courses/intro-python-lists-hs/`](https://github.com/AzurePartnersOrg/education-content-generator-reference/tree/main/courses/intro-python-lists-hs).
 
-| Artifact | Written by | Read by | Why it matters |
+| File | Written by | Read by | Why it matters |
 | --- | --- | --- | --- |
 | [`STATUS.md`][sc-status] | course-producer | The main session, you | The one place the pipeline state lives. `Awaiting: gate-N` is what [`approve.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/approve.py) checks. A new session reads it and offers to continue |
 | [`APPROVALS.md`][sc-approvals] | [`approve.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/approve.py) only | Anyone auditing the course | One line per decision: date, gate, APPROVED or REJECTED, your words in quotes |
@@ -216,7 +216,7 @@ Each concept gets its meaning in this project, a place to see it, and the Handbo
 | **Multi-agent system** | Eight agents with separated responsibilities. The value is the separation, not the count: the author is never its own reviewer, and the TA cannot see the key | Section 3.1 | [Multi-Agent Systems][hb-multi] (M3-L3.4) |
 | **Workflow and orchestration** | A fixed route with one parallel step, run by the main session. Each agent is free only inside its own stage; nothing chooses the route at run time | [`CLAUDE.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/CLAUDE.md), "The pipeline" | [Workflows vs Agents][hb-wf-vs-agents] (M3-L3.1) |
 | **State management** | `STATUS.md` is the only memory. A session can close at any point and a new one resumes; "never start a stage twice" | [`CLAUDE.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/CLAUDE.md), "Start of every session" | [Task State][hb-task-state] (M3-L4.4) |
-| **Artifact hand-offs** | Agents exchange files with a known shape ([`templates/`](https://github.com/AzurePartnersOrg/education-content-generator-reference/tree/main/templates)). The syllabus is the contract; its depth marks bound every later file | [`templates/syllabus.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/templates/syllabus.md) | [Handoffs and Agent Contracts][hb-handoffs] (M3-L3.7) |
+| **Hand-offs through files** | Agents exchange files with a known shape ([`templates/`](https://github.com/AzurePartnersOrg/education-content-generator-reference/tree/main/templates)). The syllabus is the contract; its depth marks bound every later file | [`templates/syllabus.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/templates/syllabus.md) | [Handoffs and Agent Contracts][hb-handoffs] (M3-L3.7) |
 | **Gate and human approval** | A gate is a state the pipeline cannot leave by itself; an approval is your reply, in ordinary words. "yes" approves; "yes but ..." does not; notes are a rejection and go to the owning agent verbatim | [`scripts/approve.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/approve.py); `APPROVALS.md` | [Human-in-the-Loop Approval][hb-hitl] (M2-L6.6), [Pausing Agents for Human Approval][hb-pause] (M3-L5.7) |
 | **AI evaluation** | Three layers, cheapest first: a script for mechanical rules, a model for judgment, a human at the gate. The QA report carries the previous run's numbers, so it doubles as a regression test | Section 3.3; [`qa/qa-report.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/qa/qa-report.md) | [AI Evaluation][hb-evals] (M2-L5.1), [Model Judgment vs Deterministic Code][hb-model-vs-code] (M2-L4.3) |
 | **Independent reviewer** | qa-reviewer finds problems and never fixes them, "because a reviewer who edits stops noticing" | [`.claude/agents/qa-reviewer.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/.claude/agents/qa-reviewer.md) | [Review and Critic Patterns][hb-critic] (M3-L3.8) |

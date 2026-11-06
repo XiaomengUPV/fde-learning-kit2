@@ -40,9 +40,7 @@ You can also go directly to the **finished example in Page 06**, which uses the 
 
 ### 2.1 Required Prerequisites
 
-[Engineering team to confirm the minimum level required.]
-
-Proposed prerequisites:
+Prerequisites:
 
 - Basic Python programming.
 - Familiarity with Git and GitHub.
@@ -66,7 +64,7 @@ Before starting, you should be comfortable performing basic development tasks in
 - [ ] I can follow setup instructions and run a test command.
 - [ ] I can interpret error messages and document issues.
 
-[If a prerequisite is missing, provide a short preparation resource or prerequisite exercise.]
+If one of these is missing, work through a short preparation resource or exercise on it before you start.
 
 ---
 
@@ -200,7 +198,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 | Reference Repository — Challenge | [education-content-generator-reference](https://github.com/AzurePartnersOrg/education-content-generator-reference) |
 | System Demo | [https://youtu.be/kYv3UFDADmo](https://youtu.be/kYv3UFDADmo) |
 | Submission Instructions | [Page 06 — Evaluation, Testing & Evidence](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/main/education-content-creation/06-evaluation-testing-evidence/README.md) |
-| Support / Mentor Contact | [Link or communication channel] |
+| Support / Mentor Contact | See [section 9, Getting Help & Support](#9-getting-help--support) |
 
 Full source files, instructor answer keys, and restricted materials are maintained separately and are not part of the student-facing learning kit.
 
@@ -294,11 +292,11 @@ The remaining two weeks are intended for mentor feedback and revisions where app
 
 | Milestone | Deadline |
 | --- | --- |
-| Cohort Start | [Date] |
-| Optional Project Submission (for Mentor Review) | [Date — Day 14] |
-| Mentor Review & Revision (if submitted) | [Dates — Week 3] |
-| Portfolio & Interview Preparation | [Dates — Week 4] |
-| Cohort End | [Date — Day 28] |
+| Cohort Start | Day 1 |
+| Optional Project Submission (for Mentor Review) | Day 1 — Day 14 |
+| Mentor Review & Revision (if submitted) | Day 15 — Day 21 (Week 3) |
+| Portfolio & Interview Preparation | Day 22 — Day 28 (Week 4) |
+| Cohort End | Day 28 |
 
 Exact dates, time zones, and submission instructions will be communicated in the Welcome Pack.
 

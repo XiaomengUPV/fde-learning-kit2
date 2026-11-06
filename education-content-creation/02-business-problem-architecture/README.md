@@ -33,7 +33,7 @@ By the end of this page you should be able to:
 4. Explain each core concept in section 4 with an example from this project.
 5. Name three things the project cannot yet guarantee, and say why each one matters.
 
-This page says "Course Factory Lite" or "the pipeline" for the same system. The hands-on briefs use a copy of its repository, `education-content-generator-reference`, and file paths on this page are relative to that copy.
+This page says "Course Factory Lite" or "the pipeline" for the same system. The guided brief (5a) starts from `education-content-generator-starter`, a copy of its repository with one agent removed; the challenge brief (5b) starts from the full `education-content-generator-reference`. File paths on this page are relative to the reference copy.
 
 ---
 
@@ -87,18 +87,19 @@ The build plan also wrote the first question down as a checklist that a fresh co
 
 ## 2. System overview
 
-One course moves through nine states. Three of them are gates where the pipeline stops and waits for you.
+One course moves through the states below, named as `STATUS.md` and the diagram in section 2.2 name them. Three of them are gates where the pipeline stops and waits for you.
 
 ```
-Course request
-  → Research and viability     research-analyst
-  → GATE 0                     you: is it worth building?
-  → Syllabus                   research-analyst (more sources), curriculum-architect
-  → GATE 1                     you: sign the syllabus
-  → Content production         deck-writer, assessment-designer, lab-engineer, in parallel
-  → Mechanical checks, then QA check_package.py, then qa-reviewer
-  → GATE 2                     you: approve the package
-  → Published, TA support      ta-agent answers students; digests come back to you
+proposed              Course request received
+  → viability-review  Research and viability: research-analyst
+  → GATE 0            you: is it worth building?
+  → syllabus-draft    Syllabus: research-analyst (more sources), curriculum-architect
+  → GATE 1            you: sign the syllabus
+  → in-production     Content production: deck-writer, assessment-designer, lab-engineer, in parallel
+  → qa-review         Mechanical checks, then QA: check_package.py, then qa-reviewer
+  → GATE 2            you: approve the package
+  → published         ta-agent answers students
+  → maintenance       TA log and digests come back to you; a content fix goes back through in-production and Gate 2
 ```
 
 Four facts hold the whole thing together:

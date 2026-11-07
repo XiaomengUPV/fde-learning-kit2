@@ -33,7 +33,7 @@ By the end of this page you should be able to:
 4. Explain each core concept in section 4 with an example from this project.
 5. Name three things the project cannot yet guarantee, and say why each one matters.
 
-This page says "Course Factory Lite" or "the pipeline" for the same system. The guided brief (5a) starts from `education-content-generator-starter`, a copy of its repository with one agent removed; the challenge brief (5b) starts from the full `education-content-generator-reference`. File paths on this page are relative to the reference copy.
+This page says "Course Factory Lite" or "the pipeline" for the same system. The guided brief (5a) starts from `AI-course-factory-starter`, a copy of its repository with one agent removed; the challenge brief (5b) starts from the full `AI-course-factory-reference`. File paths on this page are relative to the reference copy.
 
 ---
 
@@ -104,7 +104,7 @@ proposed              Course request received
 
 Four facts hold the whole thing together:
 
-1. **The main Claude Code session coordinates.** The session you type into is the orchestrator. It follows [`CLAUDE.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/CLAUDE.md), starts one agent per stage, renders the PDFs, runs the checker, and logs your replies. It never writes course content.
+1. **The main Claude Code session coordinates.** The session you type into is the orchestrator. It follows [`CLAUDE.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/CLAUDE.md), starts one agent per stage, renders the PDFs, runs the checker, and logs your replies. It never writes course content.
 2. **Specialised agents do the work.** Each has one job, one brief, and one folder it may write.
 3. **Files connect the stages.** An agent writes its folder and reports; the next agent reads the folder. There are no messages between agents.
 4. **Three gates control the important transitions.** The pipeline cannot pass one on its own.
@@ -157,18 +157,18 @@ Three agents run on the largest model (research-analyst, curriculum-architect, q
 
 ### 3.2 File hand-offs and state
 
-Information moves through files, not messages. The project calls each file an agent produces an **artifact**; you will meet that word in `STATUS.md` and `STYLE.md`. Every hand-off is therefore something you can open, diff and replay from Git. Each path below is relative to `courses/<slug>/`, and each links to the real file from the sample course in the reference repo, [`courses/intro-python-lists-hs/`](https://github.com/AzurePartnersOrg/education-content-generator-reference/tree/main/courses/intro-python-lists-hs).
+Information moves through files, not messages. The project calls each file an agent produces an **artifact**; you will meet that word in `STATUS.md` and `STYLE.md`. Every hand-off is therefore something you can open, diff and replay from Git. Each path below is relative to `courses/<slug>/`, and each links to the real file from the sample course in the reference repo, [`courses/intro-python-lists-hs/`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/main/courses/intro-python-lists-hs).
 
 | File | Written by | Read by | Why it matters |
 | --- | --- | --- | --- |
-| [`STATUS.md`][sc-status] | course-producer | The main session, you | The one place the pipeline state lives. `Awaiting: gate-N` is what [`approve.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/approve.py) checks. A new session reads it and offers to continue |
-| [`APPROVALS.md`][sc-approvals] | [`approve.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/approve.py) only | Anyone auditing the course | One line per decision: date, gate, APPROVED or REJECTED, your words in quotes |
+| [`STATUS.md`][sc-status] | course-producer | The main session, you | The one place the pipeline state lives. `Awaiting: gate-N` is what [`approve.py`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/scripts/approve.py) checks. A new session reads it and offers to continue |
+| [`APPROVALS.md`][sc-approvals] | [`approve.py`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/scripts/approve.py) only | Anyone auditing the course | One line per decision: date, gate, APPROVED or REJECTED, your words in quotes |
 | [`00-viability/source-pack.md`][sc-source-pack] | research-analyst | deck-writer, assessment-designer, qa-reviewer, the checker | The research evidence: every claim with an `SP-` ID, a mechanism, a URL and the date it was opened |
 | [`01-syllabus/syllabus.md`][sc-syllabus] | curriculum-architect | Every production agent, qa-reviewer, the checker | The contract. Its depth marks (`mention`, `explain`, `practise`) decide what may be taught, tested and practised |
 | [`02-deck/deck-m01.md`][sc-deck], [`03-assessments/student/quiz-m01.md`][sc-quiz], [`04-labs/lab-m01.md`][sc-lab] | The three production agents | The renderer, the checker, qa-reviewer | The teaching material. The checker and QA judge it against the syllabus. The key, [`03-assessments/instructor/quiz-m01-key.md`][sc-key], sits behind the wall |
 | [`qa/qa-report.md`][sc-qa-report] | qa-reviewer | The main session, you | Verdict first, then issues `QA-n`, each with a location, a severity and the agent that owns the fix |
 | [`qa/ta-grounding-manifest.md`][sc-manifest] | qa-reviewer, after Gate 2 | ta-agent | The exact files the TA may read. Never the instructor folder |
-| [`maintenance/ta-log.md`][sc-ta-log], [`ta-digest-<date>.md`][sc-ta-digest] | [`ta_log.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/ta_log.py), ta-agent | ta-agent (digest mode), you | One line per student question, no names; then themes and suspected content defects |
+| [`maintenance/ta-log.md`][sc-ta-log], [`ta-digest-<date>.md`][sc-ta-digest] | [`ta_log.py`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/scripts/ta_log.py), ta-agent | ta-agent (digest mode), you | One line per student question, no names; then themes and suspected content defects |
 
 ### 3.3 The evidence chain and quality evaluation
 
@@ -187,7 +187,7 @@ Notice that quality is checked three times, by three different kinds of checker,
 
 | Layer | Who | What it can tell | What it cannot tell | Cost |
 | --- | --- | --- | --- | --- |
-| **Deterministic script** | [`check_package.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/check_package.py), about 65 named rules | That every cited `SP-` ID exists, every quiz item has a key entry, no student file references the instructor folder, lab times add up, every slide has a visual | Whether the source actually supports the claim, or whether a worked example teaches the right lesson | Zero tokens, same answer every run |
+| **Deterministic script** | [`check_package.py`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/scripts/check_package.py), about 65 named rules | That every cited `SP-` ID exists, every quiz item has a key entry, no student file references the instructor folder, lab times add up, every slide has a visual | Whether the source actually supports the claim, or whether a worked example teaches the right lesson | Zero tokens, same answer every run |
 | **Model judgment** | qa-reviewer, ten checks | Whether a sampled claim is supported by its source, whether a worked example's verdict follows from the requirement it states, whether a speaker note explains *why* rather than restating the bullets | Nothing with certainty: a model judgment can differ between runs | Tokens; runs only after the script reports zero blocking findings |
 | **Human** | You, at Gate 2 | Whether this is a course you would teach | | Your time, spent on what the first two layers did not cover |
 
@@ -214,16 +214,16 @@ The Handbook lives at [fde-handbook-nine.vercel.app](https://fde-handbook-nine.v
 
 | Concept | In Course Factory Lite | Where to see it | Handbook |
 | --- | --- | --- | --- |
-| **AI agent** | An LLM given a role, a brief, a small tool set and one folder it may write, working towards a defined output and a fixed report block | [`.claude/agents/deck-writer.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/.claude/agents/deck-writer.md) | [AI Agents][hb-agents] (M3-L1.1) |
+| **AI agent** | An LLM given a role, a brief, a small tool set and one folder it may write, working towards a defined output and a fixed report block | [`.claude/agents/deck-writer.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/.claude/agents/deck-writer.md) | [AI Agents][hb-agents] (M3-L1.1) |
 | **Agent brief and least privilege** | The brief defines mission, inputs, outputs, prohibited actions and escalation. The write folder is the permission | "What you may write" in any brief | [Agent Profiles][hb-profiles] (M3-L1.2), [RBAC and Least Privilege][hb-rbac] (M4-L2.2) |
 | **Multi-agent system** | Eight agents with separated responsibilities. The value is the separation, not the count: the author is never its own reviewer, and the TA cannot see the key | Section 3.1 | [Multi-Agent Systems][hb-multi] (M3-L3.4) |
-| **Workflow and orchestration** | A fixed route with one parallel step, run by the main session. Each agent is free only inside its own stage; nothing chooses the route at run time | [`CLAUDE.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/CLAUDE.md), "The pipeline" | [Workflows vs Agents][hb-wf-vs-agents] (M3-L3.1) |
-| **State management** | `STATUS.md` is the only memory. A session can close at any point and a new one resumes; "never start a stage twice" | [`CLAUDE.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/CLAUDE.md), "Start of every session" | [Task State][hb-task-state] (M3-L4.4) |
-| **Hand-offs through files** | Agents exchange files with a known shape ([`templates/`](https://github.com/AzurePartnersOrg/education-content-generator-reference/tree/main/templates)). The syllabus is the contract; its depth marks bound every later file | [`templates/syllabus.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/templates/syllabus.md) | [Handoffs and Agent Contracts][hb-handoffs] (M3-L3.7) |
-| **Gate and human approval** | A gate is a state the pipeline cannot leave by itself; an approval is your reply, in ordinary words. "yes" approves; "yes but ..." does not; notes are a rejection and go to the owning agent verbatim | [`scripts/approve.py`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/scripts/approve.py); `APPROVALS.md` | [Human-in-the-Loop Approval][hb-hitl] (M2-L6.6), [Pausing Agents for Human Approval][hb-pause] (M3-L5.7) |
-| **AI evaluation** | Three layers, cheapest first: a script for mechanical rules, a model for judgment, a human at the gate. The QA report carries the previous run's numbers, so it doubles as a regression test | Section 3.3; [`qa/qa-report.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/qa/qa-report.md) | [AI Evaluation][hb-evals] (M2-L5.1), [Model Judgment vs Deterministic Code][hb-model-vs-code] (M2-L4.3) |
-| **Independent reviewer** | qa-reviewer finds problems and never fixes them, "because a reviewer who edits stops noticing" | [`.claude/agents/qa-reviewer.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/.claude/agents/qa-reviewer.md) | [Review and Critic Patterns][hb-critic] (M3-L3.8) |
-| **Grounding and provenance** | `SP-` IDs connect every claim to an opened, dated source. The TA answers only from listed files and says when they are silent | [`STYLE.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/STYLE.md), "Sources and claim IDs"; [`.claude/agents/ta-agent.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/.claude/agents/ta-agent.md) | [Grounding and Citations][hb-grounding] (M2-L3.7), [Provenance and Data Lineage][hb-provenance] (M4-L3.2) |
+| **Workflow and orchestration** | A fixed route with one parallel step, run by the main session. Each agent is free only inside its own stage; nothing chooses the route at run time | [`CLAUDE.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/CLAUDE.md), "The pipeline" | [Workflows vs Agents][hb-wf-vs-agents] (M3-L3.1) |
+| **State management** | `STATUS.md` is the only memory. A session can close at any point and a new one resumes; "never start a stage twice" | [`CLAUDE.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/CLAUDE.md), "Start of every session" | [Task State][hb-task-state] (M3-L4.4) |
+| **Hand-offs through files** | Agents exchange files with a known shape ([`templates/`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/main/templates)). The syllabus is the contract; its depth marks bound every later file | [`templates/syllabus.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/templates/syllabus.md) | [Handoffs and Agent Contracts][hb-handoffs] (M3-L3.7) |
+| **Gate and human approval** | A gate is a state the pipeline cannot leave by itself; an approval is your reply, in ordinary words. "yes" approves; "yes but ..." does not; notes are a rejection and go to the owning agent verbatim | [`scripts/approve.py`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/scripts/approve.py); `APPROVALS.md` | [Human-in-the-Loop Approval][hb-hitl] (M2-L6.6), [Pausing Agents for Human Approval][hb-pause] (M3-L5.7) |
+| **AI evaluation** | Three layers, cheapest first: a script for mechanical rules, a model for judgment, a human at the gate. The QA report carries the previous run's numbers, so it doubles as a regression test | Section 3.3; [`qa/qa-report.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/qa/qa-report.md) | [AI Evaluation][hb-evals] (M2-L5.1), [Model Judgment vs Deterministic Code][hb-model-vs-code] (M2-L4.3) |
+| **Independent reviewer** | qa-reviewer finds problems and never fixes them, "because a reviewer who edits stops noticing" | [`.claude/agents/qa-reviewer.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/.claude/agents/qa-reviewer.md) | [Review and Critic Patterns][hb-critic] (M3-L3.8) |
+| **Grounding and provenance** | `SP-` IDs connect every claim to an opened, dated source. The TA answers only from listed files and says when they are silent | [`STYLE.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/STYLE.md), "Sources and claim IDs"; [`.claude/agents/ta-agent.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/.claude/agents/ta-agent.md) | [Grounding and Citations][hb-grounding] (M2-L3.7), [Provenance and Data Lineage][hb-provenance] (M4-L3.2) |
 
 ### Advanced reading
 
@@ -244,7 +244,7 @@ Optional, for a second pass through the project.
 
 ## 5. Key design decisions
 
-The project is a deliberate simplification of an earlier, heavier version of itself; [`PLAN.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/PLAN.md) in the repository records what was kept and what was cut.
+The project is a deliberate simplification of an earlier, heavier version of itself; [`PLAN.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/PLAN.md) in the repository records what was kept and what was cut.
 
 The decisions below are the ones to be able to explain in an interview. Most come with a real cost.
 
@@ -263,7 +263,7 @@ The decisions below are the ones to be able to explain in an interview. Most com
 | **The checker, not the agent, is the source of truth for counts** | Trust the agent's report | An agent reported 920 words and had written 1,402 | One more script to maintain |
 | **One writer for the TA log** | Each TA run appends to the log | Four parallel TA agents overwrote each other, and two of four lines survived | A script sits between the agent and the file |
 
-Four rows (files, not messages; human gates after automated QA; the checker as the source of truth; one writer for the TA log) rest on the first end-to-end run ([`docs/dry-run-1.md`](https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/docs/dry-run-1.md) in the reference repo), which found 13 defects in a day. Several were in the checker itself. That document is the single best thing to read to understand how the system behaves under load.
+Four rows (files, not messages; human gates after automated QA; the checker as the source of truth; one writer for the TA log) rest on the first end-to-end run ([`docs/dry-run-1.md`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/docs/dry-run-1.md) in the reference repo), which found 13 defects in a day. Several were in the checker itself. That document is the single best thing to read to understand how the system behaves under load.
 
 ---
 
@@ -329,18 +329,18 @@ A worked example whose verdict contradicts the requirement it states. The checke
 
 **Next:** [03 System demo](../03-system-demo/README.md) shows one request running through the workflow above, with the real files it produced.
 
-[sc-status]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/STATUS.md
-[sc-approvals]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/APPROVALS.md
-[sc-source-pack]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/00-viability/source-pack.md
-[sc-syllabus]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/01-syllabus/syllabus.md
-[sc-deck]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/02-deck/deck-m01.md
-[sc-quiz]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/03-assessments/student/quiz-m01.md
-[sc-key]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/03-assessments/instructor/quiz-m01-key.md
-[sc-lab]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/04-labs/lab-m01.md
-[sc-qa-report]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/qa/qa-report.md
-[sc-manifest]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/qa/ta-grounding-manifest.md
-[sc-ta-log]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/maintenance/ta-log.md
-[sc-ta-digest]: https://github.com/AzurePartnersOrg/education-content-generator-reference/blob/main/courses/intro-python-lists-hs/maintenance/ta-digest-2026-11-03.md
+[sc-status]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/STATUS.md
+[sc-approvals]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/APPROVALS.md
+[sc-source-pack]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/00-viability/source-pack.md
+[sc-syllabus]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/01-syllabus/syllabus.md
+[sc-deck]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/02-deck/deck-m01.md
+[sc-quiz]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/03-assessments/student/quiz-m01.md
+[sc-key]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/03-assessments/instructor/quiz-m01-key.md
+[sc-lab]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/04-labs/lab-m01.md
+[sc-qa-report]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/qa/qa-report.md
+[sc-manifest]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/qa/ta-grounding-manifest.md
+[sc-ta-log]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/maintenance/ta-log.md
+[sc-ta-digest]: https://github.com/AzurePartnersOrg/AI-course-factory-reference/blob/main/courses/intro-python-lists-hs/maintenance/ta-digest-2026-11-03.md
 
 [hb-agents]: https://fde-handbook-nine.vercel.app/m3/13-agent-profiles/01-ai-agents/
 [hb-profiles]: https://fde-handbook-nine.vercel.app/m3/13-agent-profiles/02-agent-profiles/

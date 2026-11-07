@@ -12,7 +12,7 @@
 
 ### 1.1 What Is This Project?
 
-Course Factory Lite (in the `education-content-generator-reference` repo) is an agent pipeline that turns one request such as “Intro to SQL, level: high school” into a complete, reviewed course package: a viability brief, a syllabus, lecture decks, quizzes with answer keys, hands-on labs and a QA report, each as markdown plus PDF. It addresses the problem that building a traceable course by hand is slow and inconsistent, while fully automated generation produces unsourced claims and unreviewed material, so the system keeps eight specialised agents inside a fixed order with three human approval gates and a source-pack discipline where every factual claim cites an ID. Its primary users are course producers and instructors who want to commission and sign off a course in plain language, and after publishing, students who ask a grounded TA agent questions that it answers only from approved files. Learners working through the FDE Learning Kit explore the system from an engineering perspective. Those who choose hands-on practice use course requests, gate replies, agent briefs, the checker and QA output to work on the existing pipeline. The guided brief (5a) starts from `education-content-generator-starter`, a copy of the project with one agent removed; the challenge brief (5b) starts from the full `education-content-generator-reference`. The the finished example in Page 06 shows what a completed set of outputs and supporting evidence can look like. Students may study this example directly or attempt their own task for deeper practice.
+Course Factory Lite (in the `AI-course-factory-reference` repo) is an agent pipeline that turns one request such as “Intro to SQL, level: high school” into a complete, reviewed course package: a viability brief, a syllabus, lecture decks, quizzes with answer keys, hands-on labs and a QA report, each as markdown plus PDF. It addresses the problem that building a traceable course by hand is slow and inconsistent, while fully automated generation produces unsourced claims and unreviewed material, so the system keeps eight specialised agents inside a fixed order with three human approval gates and a source-pack discipline where every factual claim cites an ID. Its primary users are course producers and instructors who want to commission and sign off a course in plain language, and after publishing, students who ask a grounded TA agent questions that it answers only from approved files. Learners working through the FDE Learning Kit explore the system from an engineering perspective. Those who choose hands-on practice use course requests, gate replies, agent briefs, the checker and QA output to work on the existing pipeline. The guided brief (5a) starts from `AI-course-factory-starter`, a copy of the project with one agent removed; the challenge brief (5b) starts from the full `AI-course-factory-reference`. The the finished example in Page 06 shows what a completed set of outputs and supporting evidence can look like. Students may study this example directly or attempt their own task for deeper practice.
 
 ### 1.2 What Will You Do?
 
@@ -171,7 +171,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 - Implement the missing or incomplete functionality.
 - Test your solution and document the results.
 
-**Starting point:** `education-content-generator-starter`
+**Starting point:** `AI-course-factory-starter`
 
 ### 5b — Challenge Project
 
@@ -182,7 +182,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 - Plan and execute the required work.
 - Test your results and explain your engineering decisions.
 
-**Starting point:** `education-content-generator-reference`
+**Starting point:** `AI-course-factory-reference`
 
 **Task selection:** You may study the finished example without completing 5a or 5b. If you want deeper hands-on practice, choose an available task and follow its brief. The specific scope and instructions for each task are provided in Page 05.
 
@@ -194,8 +194,8 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 | --- | --- |
 | Learning Kit — Pages 01–07 | [AzurePartnersOrg/fde-learning-kit](https://github.com/AzurePartnersOrg/fde-learning-kit) |
 | Course Factory Lite — Project Overview | [Link] |
-| Starter Repository — Guided Practice | [education-content-generator-starter](https://github.com/AzurePartnersOrg/education-content-generator-starter) |
-| Reference Repository — Challenge | [education-content-generator-reference](https://github.com/AzurePartnersOrg/education-content-generator-reference) |
+| Starter Repository — Guided Practice | [AI-course-factory-starter](https://github.com/AzurePartnersOrg/AI-course-factory-starter) |
+| Reference Repository — Challenge | [AI-course-factory-reference](https://github.com/AzurePartnersOrg/AI-course-factory-reference) |
 | System Demo | [https://youtu.be/kYv3UFDADmo](https://youtu.be/kYv3UFDADmo) |
 | Submission Instructions | [Page 06 — Evaluation, Testing & Evidence](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/main/education-content-creation/06-evaluation-testing-evidence/README.md) |
 | Support / Mentor Contact | See [section 9, Getting Help & Support](#9-getting-help--support) |

@@ -197,7 +197,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 | Starter Repository — Guided Practice | [AI-course-factory-starter](https://github.com/AzurePartnersOrg/AI-course-factory-starter) |
 | Reference Repository — Challenge | [AI-course-factory-reference](https://github.com/AzurePartnersOrg/AI-course-factory-reference) |
 | System Demo | [https://youtu.be/kYv3UFDADmo](https://youtu.be/kYv3UFDADmo) |
-| Submission Instructions | [Page 06 — Evaluation, Testing & Evidence](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/main/education-content-creation/06-evaluation-testing-evidence/README.md) |
+| Submission Instructions | [Page 06 — Evaluation, Testing & Evidence](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/main/ai-course-factory/06-evaluation-testing-evidence/README.md) |
 | Support / Mentor Contact | See [section 9, Getting Help & Support](#9-getting-help--support) |
 
 Full source files, instructor answer keys, and restricted materials are maintained separately and are not part of the student-facing learning kit.

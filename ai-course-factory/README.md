@@ -1,4 +1,4 @@
-# Education Content Creation
+# AI Course Factory
 
 An FDE project kit: take an education-content workflow from business problem to a working, evaluated system, and finish with portfolio and interview material.
 

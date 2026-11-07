@@ -6,7 +6,7 @@ Hands-on project kits for Forward Deployed Engineers. Each project lives in its 
 
 ```
 fde-learning-kit/
-├── education-content-creation/      project: education content creation
+├── ai-course-factory/               project: AI Course Factory
 │   ├── 01-getting-started/
 │   ├── 02-business-problem-architecture/
 │   ├── 03-system-demo/
@@ -21,7 +21,7 @@ fde-learning-kit/
 
 | Folder | Project |
 |---|---|
-| [`education-content-creation/`](education-content-creation/README.md) | Education content creation |
+| [`ai-course-factory/`](ai-course-factory/README.md) | AI Course Factory: Course Factory Lite, an agent pipeline for course packages |
 
 ## Adding a project
 

@@ -1,69 +1,24 @@
 # 07 Portfolio and interview
 
-This page turns what you did on Pages 04 to 06 into material you can show a hiring manager and
-defend in an interview. It assumes you have a `submission/` folder, or that you studied the
+This page turns the work from Pages 04 to 06 into material you can show a hiring manager and
+defend in an interview: how to describe the project, how to put it on a resume, the questions it
+earns you, and how it differs from production work. It assumes you have a `submission/` folder,
+or that you studied the
 [finished example](../06-evaluation-testing-evidence/sample-submission/README.md) instead.
 
-## 1. What you can claim
+## 1. Describing the project
 
-An interviewer will ask what you built. The honest answer depends on which path you took, and the
-difference matters more than it looks. The reference project was designed and built by someone
-else. Your contribution is what you read, what you ran, and what you changed. Keep those three
-apart in everything you write, and you will never be caught out.
-
-**Three lines, three verbs.**
-
-| Verb | What it means here | Evidence that backs it |
-| --- | --- | --- |
-| **Read** | You studied the architecture, the agents, the checks and the sample course | You can explain the pipeline, the gates, and the limits table on Page 02 without notes |
-| **Ran** | You set the project up and ran a stage, the checker, or a QA review yourself | `qa-report-before.md`, terminal output, the video |
-| **Changed** | You wrote or edited an agent or template, reran it, and measured the result | A diff, `qa-report-after.md`, `report.md`, the commit IDs in your `README.md` |
-
-**What each path lets you say.**
-
-| You | You can claim | You cannot claim |
-| --- | --- | --- |
-| Studied the finished example only | You understand how a multi-agent content pipeline is structured, gated and evaluated, and can explain a real before-and-after with its numbers | That you built, ran or changed anything. Say "I studied a reference project" and stop there |
-| Did 5a | You rebuilt one agent from a spec, made 11 structural tests and the rule checker pass, ran it, and hand-checked its output for answer leaks | That you designed the pipeline, the checker or the spec. You implemented against them |
-| Did 5b | You traced a quality loss through a four-stage handoff, diagnosed its cause in an agent's instructions, made one controlled change, and measured it against a committed baseline and an AI reviewer | That the system is now fixed, or that your one run proves the change is reliable. Your own `report.md` says what the evidence does not prove; the interview answer should too |
-
-**Lines not to cross.**
-
-- Describe the whole system as the project you worked on, in as much depth as you understand
-  it. But do not describe the reference architecture as your design. The gates, the stage hook,
-  the answer wall and the checker were there before you arrived, and the commit history says so.
-  "I worked on a pipeline that..." is yours to say. "I designed the gates" is not.
-- Do not quote a result you did not produce. The finished example's numbers belong to the
-  reference project's own run. If you only studied it, say so.
-- Do not round up a partial result. If your change moved two slides up and one down, say that.
-  Page 06 gives 15 points for honest limits, and so does an interviewer.
-- Do not hide that AI wrote most of the text in your agent file. The skill is deciding what it
-  must say and checking that the model obeys it. Your `ai-usage.md` already records one place
-  where you overruled the suggestion. That is the story to tell.
-
-**One sentence per path**, to open with when asked "tell me about this project":
-
-- Example only: "I studied a reference multi-agent pipeline that turns a course request into a
-  reviewed package, and I can walk you through how its evidence proves a change worked."
-- 5a: "I rebuilt the assessment agent of a reference pipeline from its spec, got it through the
-  structural tests and the rule checker, and hand-verified that no answers leak to students."
-- 5b: "I found where a reference pipeline loses detail between research and slides, changed one
-  agent instruction, and measured the effect against a committed baseline and an AI reviewer."
-
-## 2. Portfolio narrative
-
-Write this the way you would describe a job, not a course. You worked on a system. Say what the
-system does, say what you did on it, and give the numbers. Nobody describes their last role as
-"an exercise", and this is not one either: the pipeline is real, the checks are real, and the
+Write this the way you would describe a job. You worked on a system. Say what the system does,
+say what you did on it, and give the numbers. The pipeline is real, the checks are real, and the
 evidence you produced is yours.
 
-**The voice.** Describe the whole system in the first person as the project you worked on: "I
-worked on a pipeline that turns a course request into a reviewed package." Then name your part
-with a different verb: "I rebuilt the assessment agent" or "I owned the fix for depth loss in the
-deck stage." Understanding the system in full earns you the right to explain all of it, its gates,
-its answer wall, its checker, and why each is there. It does not earn the verbs "designed" or
-"built" for the parts that were there before you. Keep "worked on" for the system and "built",
-"rebuilt", "traced", "changed" for your contribution, and the distinction takes care of itself.
+**Two verbs.** Describe the whole system in the first person as the project you worked on: "I
+worked on a pipeline that turns a course request into a reviewed package." Go as deep as you
+understand it: the gates, the answer wall, the checker, and why each is there. Then name your
+own part with a different verb: "I rebuilt the assessment agent" or "I owned the fix for depth
+loss in the deck stage." Keep "worked on" for the system and "built", "rebuilt", "traced",
+"changed" for your contribution. The repository's commit history is public, and it shows which
+parts were there before you arrived; the two verbs keep your story and the history in agreement.
 
 **Five parts, one or two sentences each.**
 
@@ -138,7 +93,7 @@ part" paragraph you do not have.
 - Screenshots of the terminal. Paste the finding lines as text so they can be read and searched.
 - Anything from the instructor folder. The answer key stays behind the wall even in a portfolio.
 
-## 3. Resume lines
+## 2. Resume lines
 
 A resume line is one sentence: what you did, with what, measured how. Each one must be backed by
 a file in `submission/`. Four patterns, each with a weak version and a strong one.
@@ -181,7 +136,7 @@ a file in `submission/`. Four patterns, each with a weak version and a strong on
 - If you studied the example only, the line is about understanding, not building: "Analysed a
   gated multi-agent content pipeline and its before-and-after QA evidence." Do not stretch it.
 
-## 4. Interview questions
+## 3. Interview questions
 
 These are questions this project earns you. Each one comes with what a good answer contains, not
 a model answer. Practise out loud. The second-level questions at the end are the ones an
@@ -292,15 +247,15 @@ An interviewer who has read your `report.md` will go one level deeper. Prepare f
 - "Your three hand-checked questions were fine. What about the other four?" Say that you sampled,
   and what a full check would need.
 - "Would this work for a two-module course?" The honest answer is that nobody has tested it.
-- "If you had to make this production-ready, what is first?" See section 5.
+- "If you had to make this production-ready, what is first?" See section 4.
 
-## 5. From this exercise to real work
+## 4. From this project to production
 
-The exercise keeps the habits that matter and drops the parts that take months. Know which is
-which, and say so before the interviewer does. "I know this is a reference build, and here is
+This project keeps the habits that matter and leaves out the parts that take months. Know which
+is which, and say so before the interviewer does. "I know this is a reference build, and here is
 what production would add" is a stronger position than being asked.
 
-| Area | In this exercise | In production |
+| Area | In this project | In production |
 | --- | --- | --- |
 | **Runtime** | Agents are instruction files run inside Claude Code on a subscription | Code calling a model API, with retries, timeouts, concurrency, streaming and per-token cost |
 | **Evaluation** | One course, one before-and-after, your own scores, one LLM reviewer | An evaluation set of tens to hundreds of cases with reference answers, regression runs in CI, and variance measured before a change is called real |

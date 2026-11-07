@@ -38,8 +38,8 @@ Python 3 must also be on your path.
 **Step 2. Get the project.** Ask the project owner to add your GitHub account, then run:
 
 ```
-git clone https://github.com/munib123/new_education_lite_UseCase.git
-cd new_education_lite_UseCase
+git clone https://github.com/AzurePartnersOrg/AI-course-factory.git
+cd AI-course-factory
 ```
 
 <div style="page-break-before: always"></div>
@@ -55,7 +55,7 @@ You should see five `PASS` lines. Fix any `FAIL` before going on.
 
 ## Part 2. Make a course
 
-**Step 4. Start Claude in the project folder.** Open a terminal in `new_education_lite_UseCase` and type:
+**Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory` and type:
 
 ```
 claude

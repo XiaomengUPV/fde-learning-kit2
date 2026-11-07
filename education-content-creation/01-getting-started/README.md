@@ -171,7 +171,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 - Implement the missing or incomplete functionality.
 - Test your solution and document the results.
 
-**Starting point:** `education-content-generator-starter`
+**Starting point:** `AI-course-factory-starter`
 
 ### 5b — Challenge Project
 
@@ -182,7 +182,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 - Plan and execute the required work.
 - Test your results and explain your engineering decisions.
 
-**Starting point:** `education-content-generator-reference`
+**Starting point:** `AI-course-factory-reference`
 
 **Task selection:** You may study the finished example without completing 5a or 5b. If you want deeper hands-on practice, choose an available task and follow its brief. The specific scope and instructions for each task are provided in Page 05.
 

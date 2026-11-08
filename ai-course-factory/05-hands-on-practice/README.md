@@ -7,10 +7,17 @@ full pipeline loses depth between research and slides, change the agent responsi
 show with before and after evidence that the change helped. Both end with a `submission/` folder
 that Page 06 grades.
 
-**Before you start:** see what a finished submission looks like in
-[06 / sample-submission](../06-evaluation-testing-evidence/sample-submission/README.md), and read
-[Page 06](../06-evaluation-testing-evidence/README.md) so you know how your work is judged. Short
-on time? Studying the finished example is a valid way through this page.
+This repo holds the instructions only. The work happens in a repo you create from a template:
+`AI-course-factory-starter` for 5a, `AI-course-factory-reference` for 5b. Every path on this page
+and in the two briefs, such as `.claude/agents/` or `courses/intro-python-lists-hs/`, is relative
+to that repo, not to this one.
+
+**Before you start:** read [Page 06, section 3](../06-evaluation-testing-evidence/README.md) for
+the pass conditions of your task. If you chose 5b, also read the
+[finished example](../06-evaluation-testing-evidence/sample-submission/README.md): it shows the
+evidence files in the shape you will hand in. If you chose 5a, the example is less relevant, and
+section 4 of Page 06 is enough. Short on time? Studying the finished example is a valid way
+through this page.
 
 ## Pick one task
 
@@ -30,7 +37,8 @@ pipeline from the start.
 
 1. Open the repo for your task on GitHub and click **Use this template** to make your own private
    copy.
-2. Clone your copy and set it up as Page 04 describes.
+2. Clone your copy, install the four tools from Page 04 Part 1, and run the readiness check. You
+   do not need to run `/new-course`: both tasks start from the sample course in the repo.
 3. Follow the brief. Commit often, and commit your "before" evidence before you change anything.
 4. Put your evidence in the `submission/` folder and submit as Page 06 describes.
 
@@ -39,4 +47,9 @@ pipeline from the start.
 - Use AI tools as much as you like, and record how in `ai-usage.md`.
 - Never edit an agent's output by hand. Change the agent, then rerun it.
 - Run the free checks often. Run AI agents only when you have changed something, because each run
-  costs tokens.
+  costs tokens, and you pay for them through your own Claude Code subscription.
+  [Page 02, section 3.1](../02-business-problem-architecture/README.md#31-agent-responsibilities)
+  says which agents run on the largest model, and
+  [section 6](../02-business-problem-architecture/README.md#6-known-limitations) gives the rough
+  size of a full run. The QA reviewer is on the largest model, so a `/qa` run is the most
+  expensive single step in either task.

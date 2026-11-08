@@ -3,6 +3,12 @@
 A finished example of the files a Challenge submission hands in. Use it as a model, or study it
 directly if you do not have time for the task.
 
+This is an example of the **evidence files**, not of the task. It differs from a real 5b submission
+in three ways: the fixes were made by the pipeline's own agents, not by changing an agent's
+instructions; there is no depth trace table, which Page 06 requires for 5b; and the "before" here
+is a FAIL report, while your 5b "before" is the course's current PASS report. Use it for the shape
+of each file and the tone of the report, and follow the 5b brief for the task itself.
+
 **Where it comes from.** This example uses the reference project's own first run, not a student's
 work. The pipeline produced a course, the QA reviewer failed it, the agents fixed the findings,
 and QA passed it on the third run. The change was made by the pipeline's fix loop, but the evidence

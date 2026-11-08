@@ -1,10 +1,11 @@
 # 5b Challenge brief: find and fix depth loss
 
 **Time:** 6 to 10 hours
-**Repo:** [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference), the full project (use "Use this template" to make your own private copy)
+**Repo:** [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference), the full project (use "Use this template" to make your own private copy). Paths in this brief are relative to your copy.
 **Before you start:** read [Page 06](../06-evaluation-testing-evidence/README.md) and the
 [finished example](../06-evaluation-testing-evidence/sample-submission/README.md). Page 06 says
-exactly what you must prove.
+exactly what you must prove. The example shows the evidence files, not the task: its first
+paragraph lists how it differs from what you will hand in.
 
 ## 1. The problem
 

@@ -27,11 +27,13 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 Python 3 must also be on your path.
 
-**Step 2. Get the project.** Ask the project owner to add your GitHub account, then run:
+**Step 2. Get the project.** The project lives in the `AI-course-factory-reference` repo, the same
+one the Page 05 challenge task starts from. Ask the project owner to add your GitHub account, then
+run:
 
 ```
-git clone https://github.com/AzurePartnersOrg/AI-course-factory.git
-cd AI-course-factory
+git clone https://github.com/AzurePartnersOrg/AI-course-factory-reference.git
+cd AI-course-factory-reference
 ```
 
 <div style="page-break-before: always"></div>
@@ -47,7 +49,7 @@ You should see five `PASS` lines. Fix any `FAIL` before going on.
 
 ## Part 2. Make a course
 
-**Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory` and type:
+**Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory-reference` and type:
 
 ```
 claude

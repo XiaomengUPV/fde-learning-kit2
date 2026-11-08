@@ -1,5 +1,12 @@
 # 05 Hands-on practice
 
+You pick one of two tasks and do it in your own copy of the project. In **5a** you write the one
+agent the starter repo is missing, the assessment designer, from its spec, run it on the sample
+course, and show with the free checks that its quiz is sound. In **5b** you find a place where the
+full pipeline loses depth between research and slides, change the agent responsible, rerun it, and
+show with before and after evidence that the change helped. Both end with a `submission/` folder
+that Page 06 grades.
+
 **Before you start:** see what a finished submission looks like in
 [06 / sample-submission](../06-evaluation-testing-evidence/sample-submission/README.md), and read
 [Page 06](../06-evaluation-testing-evidence/README.md) so you know how your work is judged. Short

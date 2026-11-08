@@ -47,7 +47,7 @@ You should see five `PASS` lines. Fix any `FAIL` before going on.
 
 ## Part 2. Make a course
 
-**Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory` and type:
+**Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory-reference` and type:
 
 ```
 claude

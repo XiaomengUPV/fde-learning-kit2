@@ -453,7 +453,7 @@ A two-module course roughly doubles production and much of QA. Running research,
 ## 11. Try it yourself
 
 1. Set up the project as [page 04](../04-environment-setup-walkthrough/README.md) shows, then start `claude` in the project folder.
-2. The reference repo already holds this exact course at `intro-python-lists-hs`, and the pipeline never starts a course twice, so change the level to get a new slug: `/new-course Intro to Python lists, level: middle school, modules: 1`. Reply `yes` at each gate when you are satisfied, or type what to change.
+2. The reference repo already holds this exact course at `intro-python-lists-hs`, and the pipeline never starts a course twice, so start a different topic. Use the one from [page 04, Part 2](../04-environment-setup-walkthrough/README.md#part-2-make-a-course): `/new-course Intro to SQL, level: high school, modules: 1`. Reply `yes` at each gate when you are satisfied, or type what to change.
 3. Compare your `qa/qa-report.md` (the verdict and the Numbers table) and your `STATUS.md` with sections 6 and 7 here. Your numbers will differ, because an AI system gives a different answer each run; [page 06, section 1](../06-evaluation-testing-evidence/README.md#1-the-idea-before-and-after) explains how to compare runs fairly. Then go to [page 05](../05-hands-on-practice/README.md) for the tasks.
 
 ---

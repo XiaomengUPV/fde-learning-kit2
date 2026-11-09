@@ -127,18 +127,19 @@ the reset. Running an agent is what uses the allowance. Reading, editing and the
 not.
 
 **What the exercises use.** The reference project's own first run, a one-module course through
-every stage, used about 1.1 million agent tokens with every agent on Sonnet. Neither task asks
-you to do that, and the reference repo tells you not to start a new course. Page 02, section 6,
-gives the rough size of a full one-module run, and section 3.1 says which agents run on the
-largest model.
+every stage, used about 1.3 million agent tokens, with every agent on Sonnet except the first
+research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Neither Page 05
+task asks you to run a full course; both start from the sample course that ships in the repo.
+The only place the kit starts a new course is the optional tour in Page 04, Part 2. Page 02,
+section 3.1, says which agents run on the largest model.
 
 | Activity | Model work | Allowance used |
 | --- | --- | --- |
 | Pages 01 to 03, and the finished example | None | None |
-| Page 04 setup and the readiness check | None | None |
+| Page 04, Part 1: setup and the readiness check | None | None |
 | Task 5a: run the quiz agent on one module, a few rounds | Sonnet | Small per run |
 | Task 5b: rerun the deck writer once, then QA | Sonnet, then Opus for QA | QA is the large step |
-| A full new course | Three agents on Opus | Do not do this on the $20 plan |
+| Page 04, Part 2: the optional tour, a full one-module course | Sonnet, with the largest model on research, syllabus and QA | The largest single use in the kit, about 1.3 million tokens in the reference run. Start it at the beginning of a fresh window, or skip Part 2 if your allowance is tight |
 
 **Before you use any allowance.** Run the free checks first and read the finding codes. On your
 first agent run, note `/usage` in Claude Code before and after; the difference tells you what one
@@ -225,7 +226,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 | Resource | Link |
 | --- | --- |
 | Learning Kit — Pages 01–07 | [AzurePartnersOrg/fde-learning-kit](https://github.com/AzurePartnersOrg/fde-learning-kit) |
-| Course Factory Lite — Project Overview | [Link] |
+| Course Factory Lite — Project Overview | [Page 02 — Business problem, architecture and core concepts](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/main/ai-course-factory/02-business-problem-architecture/README.md) |
 | Starter Repository — Guided Practice | [AI-course-factory-starter](https://github.com/AzurePartnersOrg/AI-course-factory-starter) |
 | Reference Repository — Challenge | [AI-course-factory-reference](https://github.com/AzurePartnersOrg/AI-course-factory-reference) |
 | System Demo | [https://youtu.be/kYv3UFDADmo](https://youtu.be/kYv3UFDADmo) |
@@ -268,7 +269,7 @@ Students have access to the following channels during the four-week learning per
 
 **Support Links**
 
-- Support Email: [Email Address]
+- Support Email: ran.lyu@azurepartners.ai
 - GitHub: current repo
 - Calendly: upon request
 
@@ -276,7 +277,7 @@ Students have access to the following channels during the four-week learning per
 
 **Primary Support Contact:** Program Coordinator
 
-**Support Email:** [Email Address]
+**Support Email:** ran.lyu@azurepartners.ai
 
 Students should send individual support requests to the designated Support Email. The Program Coordinator will review each request and route it to the appropriate team member based on the topic and required expertise.
 

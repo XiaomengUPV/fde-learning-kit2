@@ -1,4 +1,8 @@
-# Course Factory Lite: how to use it
+# 04 Environment setup walkthrough
+
+This page is the hands-on guide: install the tools, get the project, check your machine, and run a course yourself. To see what a finished run looks like first, with screenshots, the real output files, and where the time and tokens went, read [page 03](../03-system-demo/README.md). This page does not repeat that walkthrough.
+
+## Course Factory Lite: how to use it
 
 You type one request. Claude builds a reviewed course package (syllabus, slides, quiz, lab, QA report) as markdown and PDF files. You approve it at three gates by replying in plain words.
 
@@ -129,3 +133,7 @@ The slug is the course folder name, for example `intro-python-lists-hs`.
 | `PDF-STALE` in the checks | Type `/render <slug>`. |
 | A gate reply is refused as hedged | Reply with a plain `yes`, or give the changes you want. |
 | Claude says it is stuck after three fix rounds | Read what it lists as blocked and tell it how to proceed. |
+
+---
+
+**Previous:** [03 System demo and walkthrough](../03-system-demo/README.md) · **Next:** [05 Hands-on practice](../05-hands-on-practice/README.md)

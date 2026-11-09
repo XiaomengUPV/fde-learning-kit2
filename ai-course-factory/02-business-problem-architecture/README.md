@@ -273,7 +273,7 @@ The project is a reference build at customer-demo stage. The table separates wha
 
 | Area | Designed to do | Tested | Not verified, or not guaranteed |
 | --- | --- | --- | --- |
-| **The pipeline end to end** | Any topic, one to four modules | One topic, one module, on 2026-11-03, with every agent on Sonnet | A second topic; two to four modules; quality on Opus |
+| **The pipeline end to end** | Any topic, one to four modules | One topic, one module, on 2026-11-03, with every agent on Sonnet except the first research pass, which ran on Opus | A second topic; two to four modules; quality on Opus |
 | **Slash commands and hooks** | `/new-course`, `/continue` and the rest; a hook that blocks writes ahead of a gate | As scripts, with unit tests | In a live session. The first run used the main session as producer before they were loaded |
 | **Labs** | Written guides, each unrun step disclosed | Nothing. No lab step or starter has been run | That the lab works. QA's "no captured output" finding was waived at Gate 2 |
 | **Approval** | A plain "yes" logged verbatim; hedged replies refused | Three approvals in the first run | That the session judged the reply correctly. Nothing mechanical can prove it |
@@ -281,7 +281,7 @@ The project is a reference build at customer-demo stage. The table separates wha
 | **Model judgment** | Ten QA checks for what a script cannot see | Three QA runs, which found real defects the script missed | Consistency between runs. No variance has been measured, so a change in one QA number may be chance |
 | **Agent self-reports** | Each agent reports counts and gaps | Counts in a report differed from the file | That any self-report is accurate; the checker counts the file |
 | **Claude Desktop** | Same project files as the terminal | Never run | Anything about it |
-| **Cost** | Sonnet by default, Opus on three agents | About 1.1 million agent tokens for one module on Sonnet, a rough figure | Cost of the two-module default, or of a run on Opus |
+| **Cost** | Sonnet by default, Opus on three agents | About 1.3 million agent tokens for one module, mostly on Sonnet; page 03, section 10, gives the per-stage figures | Cost of the two-module default, or of a run on Opus |
 | **The business outcome** | Fewer human TA hours per cohort | Not measured | Everything. No cohort has used the TA agent |
 
 ---

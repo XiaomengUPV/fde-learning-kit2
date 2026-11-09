@@ -85,14 +85,18 @@ By the end of the learning experience, you should be able to:
 
 ### 4.1 Hardware and System Requirements
 
+The project is markdown files, small Python scripts, and a PDF renderer that prints through
+Chrome. All model work happens on Anthropic's servers through Claude Code. Any laptop that runs a
+current browser comfortably is enough.
+
 | Requirement | Minimum / Details |
 | --- | --- |
-| Computer | Windows, macOS, or Linux — supported versions TBD |
-| RAM | Minimum requirement TBD |
-| Disk space | Minimum free space TBD |
-| Internet | Required for repository and service access |
-| GPU | Confirm whether needed; do not assume |
-| Development environment | Version and installation details in Page 04 |
+| Computer | Windows 10 or 11, macOS 12 or newer, or a current Linux desktop. The project ships `run.ps1` for Windows and `run.sh` for Mac and Linux, and the readiness check comes in both forms |
+| RAM | 8 GB is comfortable. Chrome and Claude Code are the only programs that run locally |
+| Disk space | 2 GB free: the repositories are small, but `uv` caches Python packages and Chrome needs room for its print jobs |
+| Internet | Required throughout. Claude Code, the research agent's web search, Git and `uv` all need it |
+| GPU | Not needed. No model runs on your machine |
+| Development environment | Python 3.9 or newer, Git, `uv`, Google Chrome and Claude Code. Versions and installation steps are on Page 04 |
 
 ### 4.2 Software and Accounts
 
@@ -108,18 +112,44 @@ By the end of the learning experience, you should be able to:
 
 ### 4.3 Costs and Access
 
-- **Free:** GitHub, Git, Python, uv and Chrome. The project scripts, the checker and the agent
-  tests cost nothing to run.
-- **Paid:** a Claude Code subscription. It is the only paid item. No API key and no cloud service
-  is needed; the agents run inside Claude Code on your subscription.
-- **No organization credits.** You pay for your own subscription. Start from the $20 plan.
-- **How much a run uses:** Page 02, section 6, gives the rough size of a full one-module run, and
-  section 3.1 says which agents run on the largest model. The Page 05 tasks are lighter than a
-  full run: 5a reruns one agent a few times, 5b reruns the deck writer and the QA reviewer once
-  each at least. The QA reviewer runs on the largest model, so `/qa` is the most expensive single
-  step.
-- **Before you spend anything:** run the free checks first, and run an agent only after you have
-  changed something. Page 05 repeats this rule because it is the one that saves the most.
+**What is free.** GitHub, Git, VS Code, Python, `uv` and Chrome cost nothing. Reading every page,
+studying the finished example, and running the unit tests and the checker cost nothing either, and
+you can run them as often as you like.
+
+**What is paid.** One thing: a Claude Code subscription. Start from the $20 per month plan. There
+is no separate API key, no cloud service and no other paid account. The agents run inside Claude
+Code and draw on your subscription's usage allowance.
+
+**How usage is counted.** A subscription does not charge per token. It gives you an allowance that
+refills on a rolling window of a few hours, with a weekly cap on top. When you reach a limit,
+Claude Code stops and tells you when it resets; your session is not lost, and you continue after
+the reset. Running an agent is what uses the allowance. Reading, editing and the free checks do
+not.
+
+**What the exercises use.** The reference project's own first run, a one-module course through
+every stage, used about 1.3 million agent tokens, with every agent on Sonnet except the first
+research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Neither Page 05
+task asks you to run a full course; both start from the sample course that ships in the repo.
+The only place the kit starts a new course is the optional tour in Page 04, Part 2. Page 02,
+section 3.1, says which agents run on the largest model.
+
+| Activity | Model work | Allowance used |
+| --- | --- | --- |
+| Pages 01 to 03, and the finished example | None | None |
+| Page 04, Part 1: setup and the readiness check | None | None |
+| Task 5a: run the quiz agent on one module, a few rounds | Sonnet | Small per run |
+| Task 5b: rerun the deck writer once, then QA | Sonnet, then Opus for QA | QA is the large step |
+| Page 04, Part 2: the optional tour, a full one-module course | Sonnet, with the largest model on research, syllabus and QA | The largest single use in the kit, about 1.3 million tokens in the reference run. Start it at the beginning of a fresh window, or skip Part 2 if your allowance is tight |
+
+**Before you use any allowance.** Run the free checks first and read the finding codes. On your
+first agent run, note `/usage` in Claude Code before and after; the difference tells you what one
+run costs you and how many fit in a window. Plan the expensive step, the QA review, for the start
+of a fresh window. If Opus is not offered on your plan, change the `model:` line of the three
+agents that name it; the reference README says how.
+
+**Organisation credentials or credits.** None are provided with this kit. Unless your programme
+tells you otherwise, you pay for your own subscription. If your organisation does supply an
+account, use it the same way: it is still an allowance, not a meter.
 
 ---
 
@@ -196,7 +226,7 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 | Resource | Link |
 | --- | --- |
 | Learning Kit — Pages 01–07 | [AzurePartnersOrg/fde-learning-kit](https://github.com/AzurePartnersOrg/fde-learning-kit) |
-| Course Factory Lite — Project Overview | [Link] |
+| Course Factory Lite — Project Overview | [Page 02 — Business problem, architecture and core concepts](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/main/ai-course-factory/02-business-problem-architecture/README.md) |
 | Starter Repository — Guided Practice | [AI-course-factory-starter](https://github.com/AzurePartnersOrg/AI-course-factory-starter) |
 | Reference Repository — Challenge | [AI-course-factory-reference](https://github.com/AzurePartnersOrg/AI-course-factory-reference) |
 | System Demo | [https://youtu.be/kYv3UFDADmo](https://youtu.be/kYv3UFDADmo) |
@@ -239,7 +269,7 @@ Students have access to the following channels during the four-week learning per
 
 **Support Links**
 
-- Support Email: [Email Address]
+- Support Email: ran.lyu@azurepartners.ai
 - GitHub: current repo
 - Calendly: upon request
 
@@ -247,7 +277,7 @@ Students have access to the following channels during the four-week learning per
 
 **Primary Support Contact:** Program Coordinator
 
-**Support Email:** [Email Address]
+**Support Email:** ran.lyu@azurepartners.ai
 
 Students should send individual support requests to the designated Support Email. The Program Coordinator will review each request and route it to the appropriate team member based on the topic and required expertise.
 

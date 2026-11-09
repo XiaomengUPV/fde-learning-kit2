@@ -108,15 +108,18 @@ By the end of the learning experience, you should be able to:
 
 ### 4.3 Costs and Access
 
-Document:
-
-- Which tools and accounts are free.
-- Whether any paid AI APIs or cloud services are required.
-- Estimated usage costs for completing the exercises.
-- Whether students receive organization-provided credentials or credits.
-- What students should do before incurring any charges.
-
-**Important:** Start from a $20 subscription.
+- **Free:** GitHub, Git, Python, uv and Chrome. The project scripts, the checker and the agent
+  tests cost nothing to run.
+- **Paid:** a Claude Code subscription. It is the only paid item. No API key and no cloud service
+  is needed; the agents run inside Claude Code on your subscription.
+- **No organization credits.** You pay for your own subscription. Start from the $20 plan.
+- **How much a run uses:** Page 02, section 6, gives the rough size of a full one-module run, and
+  section 3.1 says which agents run on the largest model. The Page 05 tasks are lighter than a
+  full run: 5a reruns one agent a few times, 5b reruns the deck writer and the QA reviewer once
+  each at least. The QA reviewer runs on the largest model, so `/qa` is the most expensive single
+  step.
+- **Before you spend anything:** run the free checks first, and run an agent only after you have
+  changed something. Page 05 repeats this rule because it is the one that saves the most.
 
 ---
 

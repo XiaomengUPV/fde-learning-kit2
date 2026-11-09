@@ -1,4 +1,8 @@
-# Course Factory Lite: how to use it
+# 04 Environment setup walkthrough
+
+This page is the hands-on guide: install the tools, get the project, check your machine, and run a course yourself. To see what a finished run looks like first, with screenshots, the real output files, and where the time and tokens went, read [page 03](../03-system-demo/README.md). This page does not repeat that walkthrough.
+
+## Course Factory Lite: how to use it
 
 You type one request. Claude builds a reviewed course package (syllabus, slides, quiz, lab, QA report) as markdown and PDF files. You approve it at three gates by replying in plain words.
 
@@ -25,13 +29,15 @@ Install uv on Mac or Linux:
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Python 3 must also be on your path.
+Python 3.9 or newer must also be on your path.
 
-**Step 2. Get the project.** Ask the project owner to add your GitHub account, then run:
+**Step 2. Get the project.** The project lives in the `AI-course-factory-reference` repo, the same
+one the Page 05 challenge task starts from. Ask the project owner to add your GitHub account, then
+run:
 
 ```
-git clone https://github.com/AzurePartnersOrg/AI-course-factory.git
-cd AI-course-factory
+git clone https://github.com/AzurePartnersOrg/AI-course-factory-reference.git
+cd AI-course-factory-reference
 ```
 
 <div style="page-break-before: always"></div>
@@ -47,7 +53,11 @@ You should see five `PASS` lines. Fix any `FAIL` before going on.
 
 ## Part 2. Make a course
 
-**Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory` and type:
+This part is a tour of the full pipeline. The Page 05 tasks do not need the course you make here:
+both start from the sample course that ships in the repo, `intro-python-lists-hs`. Short on time?
+Do Part 1, then go to Page 05. The tasks need the same tools.
+
+**Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory-reference` and type:
 
 ```
 claude
@@ -58,7 +68,7 @@ If it asks whether you trust the folder, choose yes. Always start Claude from th
 **Step 5. Start a course.** Type the command with your topic, level and number of modules:
 
 ```
-/new-course Intro to Python lists, level: high school, modules: 1
+/new-course Intro to SQL, level: high school, modules: 1
 ```
 
 - Modules can be 1 to 4. The default is 2.
@@ -117,7 +127,7 @@ The markdown files (`.md`) in the folders next to `dist/` are the originals. To 
 | Rebuild the PDFs | `/render <slug>` |
 | Rerun the checks and QA review | `/qa <slug>` |
 
-The slug is the course folder name, for example `intro-python-lists-hs`.
+The slug is the course folder name, for example `intro-sql-hs`.
 
 ## If something goes wrong
 
@@ -129,3 +139,7 @@ The slug is the course folder name, for example `intro-python-lists-hs`.
 | `PDF-STALE` in the checks | Type `/render <slug>`. |
 | A gate reply is refused as hedged | Reply with a plain `yes`, or give the changes you want. |
 | Claude says it is stuck after three fix rounds | Read what it lists as blocked and tell it how to proceed. |
+
+---
+
+**Previous:** [03 System demo and walkthrough](../03-system-demo/README.md) · **Next:** [05 Hands-on practice](../05-hands-on-practice/README.md)

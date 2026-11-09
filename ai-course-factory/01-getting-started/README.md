@@ -128,7 +128,9 @@ not.
 
 **What the exercises use.** The reference project's own first run, a one-module course through
 every stage, used about 1.1 million agent tokens with every agent on Sonnet. Neither task asks
-you to do that, and the reference repo tells you not to start a new course.
+you to do that, and the reference repo tells you not to start a new course. Page 02, section 6,
+gives the rough size of a full one-module run, and section 3.1 says which agents run on the
+largest model.
 
 | Activity | Model work | Allowance used |
 | --- | --- | --- |

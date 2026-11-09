@@ -58,7 +58,7 @@ between the two reports shows how much the numbers move by chance.
 
 | Evidence | Pass when |
 | --- | --- |
-| Depth trace | One concept traced through source pack, syllabus, deck and QA report, with the step where depth drops named |
+| Depth trace, in `report.md` | One concept traced through source pack, syllabus, deck and QA report, with the step where depth drops named |
 | QA report before (committed before any change) | Copied into `submission/` and committed before your first change |
 | QA report after, same course | Verdict no worse, no new blocking finding, and none of the four numbers worse |
 | Slide scores, the main measure | 10 slides scored for depth before and after (see below). The slides you targeted go up, and none goes down without an explanation |

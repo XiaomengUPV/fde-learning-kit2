@@ -16,8 +16,8 @@ to that repo, not to this one.
 the pass conditions of your task. If you chose 5b, also read the
 [finished example](../06-evaluation-testing-evidence/sample-submission/README.md): it shows the
 evidence files in the shape you will hand in. If you chose 5a, the example is less relevant, and
-section 4 of Page 06 is enough. Short on time? Studying the finished example is a valid way
-through this page.
+section 4 of Page 06 is enough. Doing 5b and short on time? Studying the finished example is a valid
+way through this page.
 
 ## Pick one task
 

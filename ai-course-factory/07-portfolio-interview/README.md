@@ -27,7 +27,7 @@ parts were there before you arrived; the two verbs keep your story and the histo
 | **The system** | What it does, for whom, and how it is structured | Page 02: the pipeline, the gates, the files between stages, the checks |
 | **My part** | What you owned, in one sentence | Your `README.md`: the task and the two commit IDs |
 | **How I did it** | The method, including the constraints you worked under | The brief: no hand edits, one change at a time, a committed baseline, a usage budget |
-| **Evidence** | The output, the numbers before and after, and what you checked by hand | `deck-after.pptx` beside `deck-before.pptx` (or `quiz-after.pdf`), `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, the hand-checked items |
+| **Evidence** | The output, the numbers before and after, and what you checked by hand | `deck-after.pdf` beside `deck-before.pdf` (or `quiz-after.pdf`), `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, the hand-checked items |
 | **Limits** | What the evidence does not prove, and what you would do next | The limits section of `report.md` and your reflection |
 
 **Example, 5a.** Fill the brackets from your own files.
@@ -83,7 +83,7 @@ part" paragraph you do not have.
 - The repository, with a `README.md` on the first screen that says what the system is, what you
   owned, the two commit IDs, and where the evidence is. A reader should reach `submission/` in
   one click.
-- The deck: `submission/deck-after.pptx`, and `deck-before.pptx` beside it. It is the one thing a
+- The deck: `submission/deck-after.pdf`, and `deck-before.pdf` beside it. It is the one thing a
   reader can open without setting anything up, so link it near the top. Say in the same line that
   the pipeline generated it and you changed the agent that writes it. You did not design the
   slides, and an interviewer will ask how they were made.

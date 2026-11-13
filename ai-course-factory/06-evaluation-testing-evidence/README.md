@@ -2,7 +2,7 @@
 
 This page explains how your work is checked, what you hand in, and how it is graded. The first
 thing you hand in is the thing the pipeline made after your change: a slide deck you can open, as
-a PowerPoint file. The rest is the evidence that it is real and that it got better.
+a PDF. The rest is the evidence that it is real and that it got better.
 Read it **before** you start Page 05. Short on time? Study the
 [finished example](sample-submission/README.md): it uses the same files you would hand in.
 
@@ -66,7 +66,7 @@ between the two reports shows how much the numbers move by chance.
 | QA report after, same course | Verdict no worse, no new blocking finding, and none of the four numbers worse |
 | Slide scores, the main measure | 10 slides scored for depth before and after (see below). The slides you targeted go up, and none goes down without an explanation |
 | Disagreements | Where your score and the QA reviewer disagree, say who you think is right and why |
-| The rendered decks | `deck-before.pptx` and `deck-after.pptx` open, and each matches `deck-m01.md` at its commit: same slides, same order |
+| The rendered decks | `deck-before.pdf` and `deck-after.pdf` open, and each matches `deck-m01.md` at its commit: same slides, same order |
 
 The QA numbers are a guard rail, not the goal. In the sample course two of them are already at
 their best (0 empty cells, 0 uncited claims), so they cannot improve. They must not get worse.
@@ -87,15 +87,14 @@ right, you know the pipeline ran from end to end.
 
 | Task | File | What it is |
 | --- | --- | --- |
-| 5b | `deck-after.pptx` | The deck the pipeline made after your change. Copy `courses/intro-python-lists-hs/dist/02-deck/deck-m01.pptx` |
-| 5b | `deck-before.pptx` | The same deck, rendered and committed before your first change |
+| 5b | `deck-after.pdf` | The deck the pipeline made after your change. Copy `courses/intro-python-lists-hs/dist/02-deck/deck-m01.pdf` |
+| 5b | `deck-before.pdf` | The same deck, rendered and committed before your first change |
 | 5a | `quiz-after.pdf` | The quiz your agent wrote. Copy `courses/intro-python-lists-hs/dist/03-assessments/student/quiz-m01.pdf` |
 
 The renderer writes these files. `/render <slug>` makes them, and `dist/` is not in Git, so you
-copy them into `submission/` yourself. The `.pptx` is one picture per slide, with the speaker
-notes in the notes pane, so it looks the same in PowerPoint, Keynote and Google Slides. Hand in
-the file as the renderer wrote it. Do not open it and save it again, and do not edit a slide. To
-make a slide better, change the agent, rerun it, and render again.
+copy them into `submission/` yourself. The deck is the student version, one slide per page. Hand
+in the file as the renderer wrote it, and do not edit it. To make a slide better, change the
+agent, rerun it, and render again.
 
 **Then the evidence.** Put these in the same `submission/` folder:
 
@@ -131,9 +130,9 @@ content differs from what the renderer makes from the same commit.
 
 **How the mentor reviews.** In this order, and you can check your own work the same way:
 
-1. Open `deck-after.pptx` (or `quiz-after.pdf`). Does it open, and does it read like a finished
+1. Open `deck-after.pdf` (or `quiz-after.pdf`). Does it open, and does it read like a finished
    piece of work?
-2. For 5b, put `deck-before.pptx` beside it and read the slides named in `slide-scores.csv`.
+2. For 5b, put `deck-before.pdf` beside it and read the slides named in `slide-scores.csv`.
 3. Read `report.md` and the two QA reports for why it changed.
 4. Spot check: render the deck from your final commit and compare it with the file you handed in.
    The mentor does this for some submissions, not all, so the commit ID still matters.
@@ -146,5 +145,5 @@ are for showing how you got there.
 [`sample-submission/`](sample-submission/README.md) is a complete set of these files, built from
 the reference project's own first run: QA failed the first package, the agents fixed it, and QA
 passed it on the third run. Both QA reports in it are real and unchanged, and its
-`deck-after.pptx` is the real rendered deck. Use it as a model, or
+`deck-after.pdf` is the real rendered deck. Use it as a model, or
 study it directly if you do not have time for the task.

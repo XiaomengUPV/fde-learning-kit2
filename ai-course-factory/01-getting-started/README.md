@@ -24,7 +24,7 @@ The goal is to understand how a real application is structured and how engineeri
 
 If you choose to complete a hands-on task, your outputs may include:
 
-- A finished output you can open and show: the slide deck the pipeline generates after your change, as a PowerPoint file (or, for the guided task, the quiz your agent wrote, as a PDF).
+- A finished output you can open and show: the slide deck the pipeline generates after your change, as a PDF (or, for the guided task, the quiz your agent wrote).
 - A working implementation or modification.
 - Test results and quality evaluation evidence.
 - A short technical report explaining your decisions.

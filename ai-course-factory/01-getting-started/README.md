@@ -269,7 +269,7 @@ Students have access to the following channels during the four-week learning per
 
 **Support Links**
 
-- Support Email: ran.lyu@azurepartners.ai
+- Support Email: support@azurepartners.ai
 - GitHub: current repo
 - Calendly: upon request
 
@@ -277,7 +277,7 @@ Students have access to the following channels during the four-week learning per
 
 **Primary Support Contact:** Program Coordinator
 
-**Support Email:** ran.lyu@azurepartners.ai
+**Support Email:** support@azurepartners.ai
 
 Students should send individual support requests to the designated Support Email. The Program Coordinator will review each request and route it to the appropriate team member based on the topic and required expertise.
 

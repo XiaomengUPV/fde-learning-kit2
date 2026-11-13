@@ -4,8 +4,9 @@ You pick one of two tasks and do it in your own copy of the project. In **5a** y
 agent the starter repo is missing, the assessment designer, from its spec, run it on the sample
 course, and show with the free checks that its quiz is sound. In **5b** you find a place where the
 full pipeline loses depth between research and slides, change the agent responsible, rerun it, and
-show with before and after evidence that the change helped. Both end with a `submission/` folder
-that Page 06 grades.
+show with before and after evidence that the change helped. Both end with something you can
+open and show: the deck the pipeline made, as a PowerPoint file (5b), or the quiz your agent wrote,
+as a PDF (5a). It goes in a `submission/` folder with its evidence, and Page 06 grades it.
 
 This repo holds the instructions only. The work happens in a repo you create from a template:
 `AI-course-factory-starter` for 5a, `AI-course-factory-reference` for 5b. Every path on this page
@@ -40,12 +41,14 @@ pipeline from the start.
 2. Clone your copy, install the four tools from Page 04 Part 1, and run the readiness check. You
    do not need to run `/new-course`: both tasks start from the sample course in the repo.
 3. Follow the brief. Commit often, and commit your "before" evidence before you change anything.
-4. Put your evidence in the `submission/` folder and submit as Page 06 describes.
+4. Render the result, copy it into the `submission/` folder with your evidence, and submit as
+   Page 06 describes.
 
 ## Rules for both tasks
 
 - Use AI tools as much as you like, and record how in `ai-usage.md`.
-- Never edit an agent's output by hand. Change the agent, then rerun it.
+- Never edit an agent's output by hand. Change the agent, then rerun it. The same goes for the
+  rendered deck: never edit the `.pptx`.
 - Run the free checks often. Run AI agents only when you have changed something, because each run
   costs tokens, and you pay for them through your own Claude Code subscription.
   [Page 02, section 3.1](../02-business-problem-architecture/README.md#31-agent-responsibilities)

@@ -4,9 +4,10 @@ A finished example of the files a Challenge submission hands in. Use it as a mod
 directly if you do not have time for the task.
 
 This is an example of the **evidence files**, not of the task. It differs from a real 5b submission
-in three ways: the fixes were made by the pipeline's own agents, not by changing an agent's
-instructions; there is no depth trace table, which Page 06 requires for 5b; and the "before" here
-is a FAIL report, while your 5b "before" is the course's current PASS WITH FIXES report. Use it for the shape
+in four ways: the fixes were made by the pipeline's own agents, not by changing an agent's
+instructions; there is no depth trace table, which Page 06 requires for 5b; the "before" here
+is a FAIL report, while your 5b "before" is the course's current PASS WITH FIXES report; and there
+is no `deck-before.pptx`, because the first run's deck was not kept. Yours must have one. Use it for the shape
 of each file and the tone of the report, and follow the 5b brief for the task itself.
 
 **Where it comes from.** This example uses the reference project's own first run, not a student's
@@ -27,16 +28,18 @@ follows the same path your submission follows: before, change, after, hand check
 
 | File | Contents |
 |---|---|
+| [deck-after.pptx](deck-after.pptx) | The finished deck, 22 slides, as the renderer wrote it from the reference project's `deck-m01.md`. Open this first. The speaker notes are in the notes pane |
 | [qa-report-before.md](qa-report-before.md) | QA run 1, copied unchanged |
 | [qa-report-after.md](qa-report-after.md) | QA run 3, copied unchanged |
 | [slide-scores.csv](slide-scores.csv) | 10 slides scored for depth, before and after |
 | [report.md](report.md) | One-page write-up |
-| [video-link.md](video-link.md) | What the 3-minute video should cover (this example has no video) |
+| [video-link.md](video-link.md) | What the optional 3-minute video should cover (this example has no video) |
 | [ai-usage.md](ai-usage.md) | How AI was used |
 
 ## Read it in this order
 
-1. `report.md`: the story on one page.
-2. The **Verdict** and **Numbers** sections of both QA reports.
-3. `slide-scores.csv`: look at slides 10 and 20, where depth went up, and slide 11, where the hand
-   check and QA disagree.
+1. `deck-after.pptx`: the output. Page through it once before you read anything about it.
+2. `report.md`: the story on one page.
+3. The **Verdict** and **Numbers** sections of both QA reports.
+4. `slide-scores.csv`: look at slides 10 and 20, where depth went up, and slide 11, where the hand
+   check and QA disagree. Open those slides in the deck as you read each row.

@@ -1,7 +1,8 @@
 # Video
 
-This example has no video. Your submission does: record 3 minutes that show your checks passing
-and you explaining one decision, then put the link in this file. Use a link the mentor can open,
+This example has no video, and yours does not need one: the video is optional. If you make one,
+record 3 minutes that show the deck, your checks passing and you explaining one decision, then put
+the link in this file. Use a link the mentor can open,
 such as an unlisted YouTube video or a Drive file that anyone with the link can view.
 
 For this example, a 3-minute video would follow this outline. Use it as a model for yours:

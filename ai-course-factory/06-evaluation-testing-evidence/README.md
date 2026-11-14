@@ -1,6 +1,8 @@
 # 06 Evaluation, testing and evidence
 
-This page explains how your work is checked, what evidence you hand in, and how it is graded.
+This page explains how your work is checked, what you hand in, and how it is graded. The first
+thing you hand in is the thing the pipeline made after your change: a slide deck you can open, as
+a PDF. The rest is the evidence that it is real and that it got better.
 Read it **before** you start Page 05. Short on time? Study the
 [finished example](sample-submission/README.md): it uses the same files you would hand in.
 
@@ -53,6 +55,7 @@ between the two reports shows how much the numbers move by chance.
 | Agent tests, before and after | Before: `test_exactly_the_expected_agents` fails. After: all pass |
 | Checker, after your agent runs | No blocking `QUIZ-*`, `KEY-*`, `WALL-LEAK` or `TA-ANSWER-LEAK` findings |
 | Hand check | Three quiz items and their key entries reviewed, with your notes |
+| The rendered quiz | `quiz-after.pdf` opens, and matches the quiz markdown at your final commit |
 
 ### Challenge task (5b): fix depth loss
 
@@ -63,6 +66,7 @@ between the two reports shows how much the numbers move by chance.
 | QA report after, same course | Verdict no worse, no new blocking finding, and none of the four numbers worse |
 | Slide scores, the main measure | 10 slides scored for depth before and after (see below). The slides you targeted go up, and none goes down without an explanation |
 | Disagreements | Where your score and the QA reviewer disagree, say who you think is right and why |
+| The rendered decks | `deck-before.pdf` and `deck-after.pdf` open, and each matches `deck-m01.md` at its commit: same slides, same order |
 
 The QA numbers are a guard rail, not the goal. In the sample course two of them are already at
 their best (0 empty cells, 0 uncited claims), so they cannot improve. They must not get worse.
@@ -78,7 +82,21 @@ their best (0 empty cells, 0 uncited claims), so they cannot improve. They must 
 
 ## 4. What you hand in
 
-Put these in the `submission/` folder of your repo:
+**Start with the output.** The mentor opens it first, and you should too: if it opens and looks
+right, you know the pipeline ran from end to end.
+
+| Task | File | What it is |
+| --- | --- | --- |
+| 5b | `deck-after.pdf` | The deck the pipeline made after your change. Copy `courses/intro-python-lists-hs/dist/02-deck/deck-m01.pdf` |
+| 5b | `deck-before.pdf` | The same deck, rendered and committed before your first change |
+| 5a | `quiz-after.pdf` | The quiz your agent wrote. Copy `courses/intro-python-lists-hs/dist/03-assessments/student/quiz-m01.pdf` |
+
+The renderer writes these files. `/render <slug>` makes them, and `dist/` is not in Git, so you
+copy them into `submission/` yourself. The deck is the student version, one slide per page. Hand
+in the file as the renderer wrote it, and do not edit it. To make a slide better, change the
+agent, rerun it, and render again.
+
+**Then the evidence.** Put these in the same `submission/` folder:
 
 | File | What goes in it |
 | --- | --- |
@@ -87,7 +105,7 @@ Put these in the `submission/` folder of your repo:
 | `qa-report-after.md` | The same, after |
 | `slide-scores.csv` | Challenge only. Columns: `concept,before_slide,before_score,after_slide,after_score,note`. Score by concept, because slide numbers can change when the deck is rewritten |
 | `report.md` | One page: the problem, what you changed, the results, what did not work, the limits of your evidence |
-| `video-link.md` | Link to a 3-minute video: the checks passing, and you explaining one decision |
+| `video-link.md` | Optional. Link to a 3-minute video: the output, the checks passing, and you explaining one decision |
 | `ai-usage.md` | How you used AI, and one place you did not take its suggestion, and why |
 
 Then submit: your repo link, the final commit ID, and a short reflection (3 to 5 sentences: what
@@ -99,18 +117,33 @@ A person grades your work. No agent grades it.
 
 | Area | Points | Full marks when |
 | --- | --- | --- |
-| It works | 30 | All pass conditions in section 3 are met |
-| Evidence | 25 | Before is committed before the change, and the after uses the same checks on the same course |
-| Explanation | 20 | The report says why the numbers moved, not only that they moved |
-| Honest limits | 15 | Says what the evidence does not prove, and where the hand check and the automatic checks disagree |
+| The output | 20 | The deck (5b) or quiz (5a) opens, came from the pipeline at your final commit, and is better where you aimed: the slides you targeted, or the three items you hand checked |
+| It works | 25 | All pass conditions in section 3 are met |
+| Evidence | 20 | Before is committed before the change, and the after uses the same checks on the same course |
+| Explanation | 15 | The report says why the numbers moved, not only that they moved |
+| Honest limits | 10 | Says what the evidence does not prove, and where the hand check and the automatic checks disagree |
 | AI usage | 10 | Clear on what AI did and what you decided |
 
-**Automatic fail:** an answer leak to students, a before report made after the change, or edited
-output that the agent did not produce.
+**Automatic fail:** an answer leak to students, a before report or before deck made after the
+change, or edited output that the agent did not produce. That includes a deck or quiz file whose
+content differs from what the renderer makes from the same commit.
+
+**How the mentor reviews.** In this order, and you can check your own work the same way:
+
+1. Open `deck-after.pdf` (or `quiz-after.pdf`). Does it open, and does it read like a finished
+   piece of work?
+2. For 5b, put `deck-before.pdf` beside it and read the slides named in `slide-scores.csv`.
+3. Read `report.md` and the two QA reports for why it changed.
+4. Spot check: render the deck from your final commit and compare it with the file you handed in.
+   The mentor does this for some submissions, not all, so the commit ID still matters.
+
+A good-looking deck does not earn the marks on its own. It is 20 points of 100, and the other 80
+are for showing how you got there.
 
 ## 6. Finished example
 
 [`sample-submission/`](sample-submission/README.md) is a complete set of these files, built from
 the reference project's own first run: QA failed the first package, the agents fixed it, and QA
-passed it on the third run. Both QA reports in it are real and unchanged. Use it as a model, or
+passed it on the third run. Both QA reports in it are real and unchanged, and its
+`deck-after.pdf` is the real rendered deck. Use it as a model, or
 study it directly if you do not have time for the task.

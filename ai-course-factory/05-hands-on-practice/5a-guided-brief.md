@@ -78,6 +78,7 @@ Read the other agents first, especially `deck-writer.md` and `lab-engineer.md`. 
 | Quiz follows the rules | No blocking `QUIZ-*` or `KEY-*` findings |
 | No answers leak to students | No `WALL-LEAK` or `TA-ANSWER-LEAK` findings |
 | You checked it by hand | Notes on three questions in your report |
+| You can show the result | `submission/quiz-after.pdf` opens and is the quiz your agent wrote |
 
 ## 5. Hints
 
@@ -92,8 +93,12 @@ Read the other agents first, especially `deck-writer.md` and `lab-engineer.md`. 
 
 Put these in the `submission/` folder of your repo. Page 06 explains each one and how it is graded.
 
+- `quiz-after.pdf`: the quiz your agent wrote, as a student sees it. Run
+  `/render intro-python-lists-hs 03-assessments` and copy
+  `courses/intro-python-lists-hs/dist/03-assessments/student/quiz-m01.pdf`. The mentor opens this
+  first. Copy it unchanged
 - `README.md`: what you built, and the commit IDs before and after
 - `qa-report-before.md` and `qa-report-after.md`: the test and checker output, before and after
 - `report.md`: one page on what went wrong, what you changed, and your three hand-checked questions
 - `ai-usage.md`: how you used AI, and one place where you did not take its suggestion
-- a link to a 3-minute video of the checker passing and you walking through your agent
+- optional: a link to a 3-minute video of the checker passing and you walking through your agent

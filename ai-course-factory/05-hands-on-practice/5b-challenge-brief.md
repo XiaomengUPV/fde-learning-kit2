@@ -29,8 +29,16 @@ report is your "before". You do not need to run the full pipeline.
 ## 3. Steps
 
 1. **Save your baseline first.** Copy `courses/intro-python-lists-hs/qa/qa-report.md` to
-   `submission/qa-report-before.md`. Pick 10 concepts from the deck and score each one for depth
-   (the 1 to 4 scale on Page 06) in `submission/slide-scores.csv`. **Commit before you change
+   `submission/qa-report-before.md`. Render the deck as it is now, in a terminal:
+
+   ```
+   ./run.sh intro-python-lists-hs --only 02-deck
+   ```
+
+   (`./run.ps1` on Windows.) Copy `courses/intro-python-lists-hs/dist/02-deck/deck-m01.pdf` to
+   `submission/deck-before.pdf` and open it: this is the deck you are about to improve. Pick 10
+   concepts from the deck and score each one for depth (the 1 to 4 scale on Page 06) in
+   `submission/slide-scores.csv`. **Commit before you change
    anything.** A "before" made after the change is an automatic fail.
 
 2. **Trace one concept down the chain.** Pick one topic marked `explain` in the topic table of
@@ -70,8 +78,10 @@ report is your "before". You do not need to run the full pipeline.
 
    You are the human at the gates: read the PDFs and reply in plain words when Gate 2 opens.
 
-6. **Measure after.** Copy the new `qa/qa-report.md` to `submission/qa-report-after.md`. Score the
-   same 10 concepts again. Run the free checker:
+6. **Measure after.** Copy the new `qa/qa-report.md` to `submission/qa-report-after.md`, and the
+   new `dist/02-deck/deck-m01.pdf` to `submission/deck-after.pdf`. Copy the file as the renderer
+   wrote it. Score the same 10 concepts again, reading the two decks side by side. Run the free
+   checker:
 
    ```
    python scripts/check_package.py intro-python-lists-hs --through package --no-pdf
@@ -87,7 +97,8 @@ report is your "before". You do not need to run the full pipeline.
 The full pass conditions are in [Page 06, section 3](../06-evaluation-testing-evidence/README.md).
 In short:
 
-- The baseline was committed before the change.
+- `deck-after.pdf` opens and is the deck the pipeline made at your final commit.
+- The baseline, with `deck-before.pdf`, was committed before the change.
 - The slides for your concept score higher, and no slide drops without an explanation.
 - The QA verdict is no worse, with no new blocking finding, and none of the four numbers is worse.
 - Your report explains why, and says what your evidence does not prove.
@@ -113,6 +124,7 @@ In short:
 
 ## 6. What to hand in
 
-Everything Page 06 lists, in the `submission/` folder of your repo: `README.md`,
-`qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, `report.md`, `video-link.md` and
-`ai-usage.md`. Then submit your repo link, the final commit ID, and a short reflection.
+Everything Page 06 lists, in the `submission/` folder of your repo. First the output:
+`deck-after.pdf` and `deck-before.pdf`. Then the evidence: `README.md`, `qa-report-before.md`,
+`qa-report-after.md`, `slide-scores.csv`, `report.md` and `ai-usage.md`. `video-link.md` is
+optional. Then submit your repo link, the final commit ID, and a short reflection.

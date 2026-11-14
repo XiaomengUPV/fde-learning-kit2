@@ -114,6 +114,8 @@ Reply `yes` to publish, or type your changes.
 
 The markdown files (`.md`) in the folders next to `dist/` are the originals. To change a file, edit the markdown, then type `/render <slug>`. Do not edit the PDF.
 
+Open `dist/02-deck/deck-m01.pdf`. It is the student deck, one slide per page. If it opens and the slides look right, your setup works from end to end. This is also the file a 5b submission hands in ([Page 06](../06-evaluation-testing-evidence/README.md)).
+
 **Step 11. Run the lab yourself before you teach it.** Lab steps are written, not run, so nothing in them has been tested.
 
 ## Part 3. After publishing

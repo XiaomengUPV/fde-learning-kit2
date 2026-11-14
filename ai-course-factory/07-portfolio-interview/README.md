@@ -27,7 +27,7 @@ parts were there before you arrived; the two verbs keep your story and the histo
 | **The system** | What it does, for whom, and how it is structured | Page 02: the pipeline, the gates, the files between stages, the checks |
 | **My part** | What you owned, in one sentence | Your `README.md`: the task and the two commit IDs |
 | **How I did it** | The method, including the constraints you worked under | The brief: no hand edits, one change at a time, a committed baseline, a usage budget |
-| **Evidence** | The numbers before and after, and what you checked by hand | `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, the hand-checked items |
+| **Evidence** | The output, the numbers before and after, and what you checked by hand | `deck-after.pdf` beside `deck-before.pdf` (or `quiz-after.pdf`), `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, the hand-checked items |
 | **Limits** | What the evidence does not prove, and what you would do next | The limits section of `report.md` and your reflection |
 
 **Example, 5a.** Fill the brackets from your own files.
@@ -83,8 +83,13 @@ part" paragraph you do not have.
 - The repository, with a `README.md` on the first screen that says what the system is, what you
   owned, the two commit IDs, and where the evidence is. A reader should reach `submission/` in
   one click.
+- The deck: `submission/deck-after.pdf`, and `deck-before.pdf` beside it. It is the one thing a
+  reader can open without setting anything up, so link it near the top. Say in the same line that
+  the pipeline generated it and you changed the agent that writes it. You did not design the
+  slides, and an interviewer will ask how they were made.
 - The final commit, not the branch. Branches move; a commit ID is what you were graded on.
-- The video. Unlisted is fine. Anyone with the link must be able to open it without a login.
+- The video, if you made one. Unlisted is fine. Anyone with the link must be able to open it
+  without a login.
 
 **What to leave out.**
 
@@ -263,7 +268,7 @@ what production would add" is a stronger position than being asked.
 | **Security** | A hook blocks out-of-order writes; the main session could bypass it | Sandboxing, least privilege, audit logs, input and output filtering, and the assumption that prompt injection will be attempted |
 | **Scale** | One topic, one module, one successful run | Messy real inputs, many users at once, long-running jobs, budgets and alerts |
 | **Users** | You are both the developer and the approver | Real customers whose time costs more than yours, and whose approval flow has to fit tools they already use |
-| **Delivery** | A `submission/` folder and a video | Deployment, monitoring, on-call, a feedback loop with the customer, and regression checks on every model upgrade |
+| **Delivery** | A generated deck and a `submission/` folder of evidence | Deployment, monitoring, on-call, a feedback loop with the customer, and regression checks on every model upgrade |
 
 **What carries over unchanged.** Measure before you change. Separate rules from judgment and run
 the cheap check first. Keep the writer and the reviewer apart. Log human decisions with

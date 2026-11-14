@@ -24,10 +24,11 @@ The goal is to understand how a real application is structured and how engineeri
 
 If you choose to complete a hands-on task, your outputs may include:
 
+- A finished output you can open and show: the slide deck the pipeline generates after your change, as a PDF (or, for the guided task, the quiz your agent wrote).
 - A working implementation or modification.
 - Test results and quality evaluation evidence.
 - A short technical report explaining your decisions.
-- A demonstration of your work.
+- An optional short video demonstration of your work.
 - A portfolio-ready project explanation.
 
 You can also go directly to the **finished example in Page 06**, which uses the same file structure as a student submission. See **Page 06** for optional submission requirements and **Page 07** for portfolio preparation.
@@ -248,7 +249,7 @@ Before moving to Page 02, confirm that you have:
 - [ ] Obtained access to the assigned project repositories.
 - [ ] Reviewed the seven-page learning path.
 - [ ] Located the finished example in Page 06 and decided whether to attempt an optional practice task.
-- [ ] Located the optional submission instructions and support channel.
+- [ ] Located the optional submission instructions and support channel, and noted that a submission starts with the generated deck, not only code.
 
 **Next Step:** Continue to **02 — Business Problem & Architecture**.
 
@@ -299,7 +300,7 @@ Mentor support is available on an as-needed basis during the four-week program.
 - **Initial response:** Within 1–2 business days, excluding weekends and public holidays, through the designated support process.
 - **Self-paced learning:** Students are expected to use the Learning Kit, troubleshooting resources, and AI-assisted tools before requesting help.
 - **Technical support:** The team will help clarify issues and provide guidance within the agreed support scope. The initial response target does not guarantee issue resolution within that timeframe.
-- **Review and feedback:** Students who choose to submit their hands-on work within the applicable deadline may receive one consolidated human review. Follow-up verification is provided according to the agreed program arrangements.
+- **Review and feedback:** Students who choose to submit their hands-on work within the applicable deadline may receive one consolidated human review. The reviewer starts from the generated deck or quiz you hand in, then reads the evidence behind it. Follow-up verification is provided according to the agreed program arrangements.
 - **Support boundaries:** Continuous progress monitoring, unlimited debugging, routine line-by-line code review, and unlimited individual coaching are not included.
 - **Program deadlines:** Students are responsible for meeting the published submission and booking deadlines. Eligible support requests and submissions made within the applicable deadlines will be honored.
 

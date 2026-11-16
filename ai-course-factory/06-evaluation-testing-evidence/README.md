@@ -108,8 +108,17 @@ agent, rerun it, and render again.
 | `video-link.md` | Optional. Link to a 3-minute video: the output, the checks passing, and you explaining one decision |
 | `ai-usage.md` | How you used AI, and one place you did not take its suggestion, and why |
 
-Then submit: your repo link, the final commit ID, and a short reflection (3 to 5 sentences: what
-you would do next with one more day).
+**Then submit.**
+
+1. Push everything to your repo on GitHub, including the `submission/` folder.
+2. Add `AzurePartners` as a collaborator, so a mentor can open your private repo. On GitHub, open
+   your repo, then **Settings**, **Collaborators**, **Add people**, and type `AzurePartners`.
+3. Fill in the [hand-in form](https://forms.gle/YkC7uzLZuwVbCZVFA). It asks for your repo link,
+   the final commit ID, a short reflection (3 to 5 sentences: what you would do next with one
+   more day), and a few short questions about you and the kit.
+
+Changed something after you submitted? Push it and fill in the form again. The mentor reviews your
+latest submission. Other students cannot see your answers.
 
 ## 5. Grading
 

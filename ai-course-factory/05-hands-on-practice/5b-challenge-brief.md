@@ -127,4 +127,5 @@ In short:
 Everything Page 06 lists, in the `submission/` folder of your repo. First the output:
 `deck-after.pdf` and `deck-before.pdf`. Then the evidence: `README.md`, `qa-report-before.md`,
 `qa-report-after.md`, `slide-scores.csv`, `report.md` and `ai-usage.md`. `video-link.md` is
-optional. Then submit your repo link, the final commit ID, and a short reflection.
+optional. Then submit your repo link, the final commit ID, and a short reflection through the
+[hand-in form](https://forms.gle/YkC7uzLZuwVbCZVFA), as Page 06 describes.

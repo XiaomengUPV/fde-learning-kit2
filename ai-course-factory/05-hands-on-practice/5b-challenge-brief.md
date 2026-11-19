@@ -119,6 +119,11 @@ In short:
   own.
 - **Use what QA already tells you.** The "Notes substance" and "Longest abstract slide run" parts
   of the QA report point at shallow slides.
+- **Want more than a depth score?** Page 06 has optional
+  [scoring rubrics](../06-evaluation-testing-evidence/rubrics/README.md): an eight-dimension deck
+  rubric you can score before and after, and
+  [fidelity metrics](../06-evaluation-testing-evidence/rubrics/fidelity-metrics.md), the formal
+  version of your trace table.
 - **If a write is blocked,** the stage guard hook is keeping stages in order. Check the state in
   `STATUS.md`, and ask the session to set it correctly rather than working around the hook.
 

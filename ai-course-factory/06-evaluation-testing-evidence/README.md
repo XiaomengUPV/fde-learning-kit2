@@ -167,6 +167,7 @@ are for showing how you got there.
 
 [`sample-submission/`](sample-submission/README.md) is a complete set of these files, built from
 the reference project's own first run: QA failed the first package, the agents fixed it, and QA
-passed it on the third run. Both QA reports in it are real and unchanged, and its
-`deck-after.pdf` is the real rendered deck. Use it as a model, or
+passed it on the third run. Both QA reports in it are real and unchanged, its
+`deck-after.pdf` is the real rendered deck, and its `rubric-scores.md` is a real AI scoring run
+on that deck. Use it as a model, or
 study it directly if you do not have time for the task.

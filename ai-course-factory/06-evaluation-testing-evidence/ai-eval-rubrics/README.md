@@ -51,6 +51,11 @@ fills the scorecard into `qa/deck-scores.md`. The section "If you build this" in
 [deck-rubric.md](deck-rubric.md#if-you-build-this-a-5b-option) says how. That is a valid 5b fix
 on its own.
 
+**Two filled examples.** [example.md](example.md) shows two real chatbot runs on a four-module
+course, before and after a pipeline change, trimmed to what to copy and what to be careful
+about. [`sample-submission/rubric-scores.md`](../sample-submission/rubric-scores.md) is the deck
+rubric filled on the sample deck itself, in the shape your own file takes.
+
 ## Which rubric, and when
 
 | File | What it measures | Can you use it now? | In 5b |

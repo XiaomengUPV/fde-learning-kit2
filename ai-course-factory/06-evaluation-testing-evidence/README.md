@@ -80,11 +80,9 @@ their best (0 empty cells, 0 uncited claims), so they cannot improve. They must 
 | 3 | Example: a worked example or real case |
 | 4 | Limits: says when it fails, or the trade-off |
 
-**Want a fuller score?** [`rubrics/`](rubrics/README.md) holds four optional instruments: an
-eight-dimension deck rubric with an accuracy gate, a rubric for a lesson plan, fidelity metrics
-(the formal version of the depth trace), and workflow metrics. Each one says what the pipeline
-already checks and what it would take to automate. The depth score above stays the main measure
-for 5b; the rubrics add detail, and a mentor may ask for them.
+**Want a fuller score?** The optional [deck rubric](rubrics/README.md) scores a deck in four
+parts, with a separate fact check. It does not change your grade. The depth score above stays
+the main measure for 5b.
 
 ## 4. What you hand in
 
@@ -113,7 +111,7 @@ agent, rerun it, and render again.
 | `report.md` | One page: the problem, what you changed, the results, what did not work, the limits of your evidence |
 | `video-link.md` | Optional. Link to a 3-minute video: the output, the checks passing, and you explaining one decision |
 | `ai-usage.md` | How you used AI, and one place you did not take its suggestion, and why |
-| `rubric-scores.md` | Optional. Filled scorecards from [`rubrics/`](rubrics/README.md), before and after |
+| `rubric-scores.md` | Optional. The [deck rubric](rubrics/README.md) scorecard, before and after |
 
 **Then submit.**
 

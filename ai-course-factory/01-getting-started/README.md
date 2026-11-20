@@ -165,7 +165,7 @@ Follow the seven pages in the recommended sequence.
 | **03** | System Demo & Walkthrough | Complete workflow, example inputs/outputs; short demo + screenshots. |
 | **04** | Environment Setup & Reference Project Walkthrough | Install, run and explore complete reference; code walkthrough + setup docs. |
 | **05** | Hands-On Practice: Guided Task & Challenge Task | Optional guided practice using starter code or challenge practice using the reference project; links to the finished example in Page 06. |
-| **06** | Evaluation, Testing & Evidence | Evaluation guidance, optional submission requirements, and a finished example in `sample-submission/`. |
+| **06** | Evaluation, Testing & Evidence | Evaluation guidance, optional submission requirements, a finished example in `sample-submission/`, and rubrics for AI evaluation in `ai-eval-rubrics/`. |
 | **07** | Portfolio & Interview Preparation | Portfolio narrative, resume guidance and interview prompts. |
 
 ### Recommended Learning Path

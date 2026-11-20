@@ -28,11 +28,14 @@ way through this page.
 | Time | 4 to 6 hours | 6 to 10 hours |
 | Repo | [`AI-course-factory-starter`](https://github.com/AzurePartnersOrg/AI-course-factory-starter) (one agent removed) | [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference) (the full project) |
 | You build | The assessment designer agent, from a spec | A fix to the agent where depth is lost |
-| You prove it with | Agent tests and the checker: free | Slide depth scores, the checker and a QA run |
-| AI runs needed | A few runs of one agent | One deck writer run and one QA run, at least |
+| You prove it with | Agent tests and the checker: free | The deck rubric scored by AI, slide depth scores, the checker and a QA run |
+| AI runs needed | A few runs of one agent | One deck writer run and one QA run, at least, plus two rubric runs in a chatbot |
 
 Both tasks use the same sample course, `intro-python-lists-hs`, so you never need to run the full
 pipeline from the start.
+
+5b also has a bigger-fix path, building a new pipeline stage, for students with more time. The
+brief marks it.
 
 ## How to start
 

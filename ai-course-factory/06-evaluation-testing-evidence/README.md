@@ -27,6 +27,7 @@ machine. Your own reading is the doctor double-checking it.
 | `python -m unittest scripts/test_agents.py` | Every agent file has the right shape | Free |
 | `python scripts/check_package.py <slug> --through <stage>` | Mechanical rules: files present, quiz and key match, no answer leaks, lab times add up, citations resolve | Free |
 | `/qa <slug>` | The QA reviewer agent's judgement: alignment matrix, claim spot check, worked examples, level fit. Writes `qa/qa-report.md` | Uses tokens |
+| The [deck rubric](ai-eval-rubrics/README.md), run in a chatbot | AI judgment on eight teaching dimensions, with the slides it used as evidence. Writes nothing in the repo: you save the scorecard in `submission/rubric-scores.md` | Chatbot tokens, outside the repo |
 
 The QA report has a **Numbers** table with "This run" and "Previous" columns. That table is your
 before and after:
@@ -61,10 +62,11 @@ between the two reports shows how much the numbers move by chance.
 
 | Evidence | Pass when |
 | --- | --- |
+| Deck rubric scores, the pass measure | `rubric-scores.md` holds the [deck rubric](ai-eval-rubrics/deck-rubric.md) scored by AI on `deck-before.pdf` and `deck-after.pdf`, same prompt, same model, with slide evidence per dimension. After total higher than before, accuracy gate `PASS` on after, and no dimension lower without an explanation |
 | Depth trace, in `report.md` | One concept traced through source pack, syllabus, deck and QA report, with the step where depth drops named |
 | QA report before (committed before any change) | Copied into `submission/` and committed before your first change |
 | QA report after, same course | Verdict no worse, no new blocking finding, and none of the four numbers worse |
-| Slide scores, the main measure | 10 slides scored for depth before and after (see below). The slides you targeted go up, and none goes down without an explanation |
+| Slide scores, per-slide evidence | 10 slides scored for depth before and after (see below). The slides you targeted go up, and none goes down without an explanation. These say which slides moved the rubric |
 | Disagreements | Where your score and the QA reviewer disagree, say who you think is right and why |
 | The rendered decks | `deck-before.pdf` and `deck-after.pdf` open, and each matches `deck-m01.md` at its commit: same slides, same order |
 
@@ -79,6 +81,14 @@ their best (0 empty cells, 0 uncited claims), so they cannot improve. They must 
 | 2 | Explained: says what it is and why |
 | 3 | Example: a worked example or real case |
 | 4 | Limits: says when it fails, or the trade-off |
+
+**The deck rubric decides 5b.** [`ai-eval-rubrics/`](ai-eval-rubrics/README.md) holds rubrics
+for AI evaluation: you paste the rubric and the deck into a chatbot, and the AI fills in the
+scorecard. The deck rubric is required for 5b, scored on `deck-before.pdf` and `deck-after.pdf`,
+and its before and after totals are the pass measure in the table above. The depth score is the
+per-slide evidence that explains why the rubric moved. The other three rubrics there measure
+pipeline pieces that do not exist yet. They are for students who build one of those pieces as
+their fix; everyone else skips them.
 
 ## 4. What you hand in
 
@@ -107,6 +117,7 @@ agent, rerun it, and render again.
 | `report.md` | One page: the problem, what you changed, the results, what did not work, the limits of your evidence |
 | `video-link.md` | Optional. Link to a 3-minute video: the output, the checks passing, and you explaining one decision |
 | `ai-usage.md` | How you used AI, and one place you did not take its suggestion, and why |
+| `rubric-scores.md` | 5b required. The [deck rubric](ai-eval-rubrics/deck-rubric.md) scorecard, before and after, as the AI filled it, plus your corrections. Scorecards for the other rubrics only if you built what they measure |
 
 **Then submit.**
 
@@ -122,7 +133,9 @@ latest submission. Other students cannot see your answers.
 
 ## 5. Grading
 
-A person grades your work. No agent grades it.
+A mentor, a person, grades your submission. No agent grades it. The AI scores your **deck** with
+the rubric; that score is evidence you hand in, and the mentor reads it the way they read a QA
+report.
 
 | Area | Points | Full marks when |
 | --- | --- | --- |
@@ -142,8 +155,9 @@ content differs from what the renderer makes from the same commit.
 1. Open `deck-after.pdf` (or `quiz-after.pdf`). Does it open, and does it read like a finished
    piece of work?
 2. For 5b, put `deck-before.pdf` beside it and read the slides named in `slide-scores.csv`.
-3. Read `report.md` and the two QA reports for why it changed.
-4. Spot check: render the deck from your final commit and compare it with the file you handed in.
+3. For 5b, read `rubric-scores.md` and open two of the slides the AI cited as evidence.
+4. Read `report.md` and the two QA reports for why it changed.
+5. Spot check: render the deck from your final commit and compare it with the file you handed in.
    The mentor does this for some submissions, not all, so the commit ID still matters.
 
 A good-looking deck does not earn the marks on its own. It is 20 points of 100, and the other 80
@@ -153,6 +167,7 @@ are for showing how you got there.
 
 [`sample-submission/`](sample-submission/README.md) is a complete set of these files, built from
 the reference project's own first run: QA failed the first package, the agents fixed it, and QA
-passed it on the third run. Both QA reports in it are real and unchanged, and its
-`deck-after.pdf` is the real rendered deck. Use it as a model, or
+passed it on the third run. Both QA reports in it are real and unchanged, its
+`deck-after.pdf` is the real rendered deck, and its `rubric-scores.md` is a real AI scoring run
+on that deck. Use it as a model, or
 study it directly if you do not have time for the task.

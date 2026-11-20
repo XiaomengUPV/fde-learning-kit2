@@ -1,4 +1,9 @@
-# Deck rubric
+# Deck rubric (for AI evaluation)
+
+**Use this now. It decides 5b.** Score `deck-before.pdf` and `deck-after.pdf` the same way, by
+AI, and put both scorecards in `submission/rubric-scores.md`. The
+[README](README.md#how-to-run-a-rubric-with-ai) says how to run it in a chatbot and gives the
+prompt. [Page 06, section 3](../README.md#3-what-each-task-must-show) gives the pass rule.
 
 Scores the deck the pipeline delivered: the slides, the speaker notes, and the diagrams, as
 rendered. This is layer B in the [rubrics README](README.md), and the one instrument here you
@@ -85,7 +90,8 @@ Copy this once for "before" and once for "after".
 None of this is scored by the pipeline. What it has is pass or fail rules in
 `scripts/check_package.py` (the codes below) and judgment checks in the QA reviewer (numbered as
 in its report). The two repos differ: the 5b task runs on `AI-course-factory-reference`, and the
-current `AI-course-factory` has a newer deck shape.
+current `AI-course-factory` has a newer deck shape. 5b runs on the reference repo, so the middle
+column is yours; the right column is for anyone working on the newer `AI-course-factory`.
 
 | Dimension | Reference repo (5b) | Current AI-course-factory |
 | --- | --- | --- |
@@ -100,9 +106,9 @@ current `AI-course-factory` has a newer deck shape.
 | Accuracy gate | `SP-UNRESOLVED`, `SP-SOURCE`; QA claim spot check (ten or more); QA worked example soundness; the "reconstruction, not a capture" label; `LAB-DISCLOSURE` | The same, plus QA 2 (capstone arithmetic recomputed) |
 | Weighted score | None | None |
 
-## To make this automatic
+## If you build this (a 5b option)
 
-Nothing scores D1 to D8 today, and the mechanical rules above cannot: they see shape, not
+Adding a rubric mode to `qa-reviewer` is a valid 5b fix. Nothing scores D1 to D8 today, and the mechanical rules above cannot: they see shape, not
 teaching. The smallest step is a `rubric` mode for the `qa-reviewer` agent that fills the deck
 scorecard into `qa/deck-scores.md`, with the slide evidence per dimension, and a "Weighted deck
 score" row in the QA report's Numbers table. One caveat from

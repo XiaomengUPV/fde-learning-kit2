@@ -1,4 +1,7 @@
-# Workflow metrics
+# Workflow metrics (for AI evaluation)
+
+**Optional. Never required for 5b.** Fill in your own time and rework if you like, or skip this
+file. Only the time and rework rows need nothing new; the rest need a second scorer or a cohort.
 
 Measures the process and its outcomes: how long a teach-ready package takes, how much rework it
 needs, how well reviewers agree, and, when there is a cohort, what learners can do afterwards.
@@ -42,9 +45,9 @@ Both repos record the same things here.
 | TWC | Token totals, copied by hand from the session: about 1.3 million agent tokens for one module on the first run (Page 03) |
 | LTP, LR | None. No cohort has used a generated course |
 
-## To make this automatic
+## If you build this (a 5b option)
 
-Independent of the storyboard stage.
+Independent of the storyboard stage, and a smaller 5b fix than the others.
 
 - **TTR.** Timestamp every state change in `STATUS.md`, and have `scripts/course_status.py`
   report elapsed time per stage. Tokens stay hand-copied from the session, as Page 03 did.

@@ -1,4 +1,9 @@
-# Storyboard rubric
+# Storyboard rubric (for AI evaluation)
+
+**Can you use this now? No.** The pipeline has no storyboard stage, so there is nothing to score.
+**If you build a storyboard stage as your 5b fix, score the storyboard with this file, then score
+the deck with the [deck rubric](deck-rubric.md). If you do not, skip this file.** The steps are
+under "If you build this" at the end.
 
 Scores the plan for a lesson before any slide is written: layer A in the
 [rubrics README](README.md). The framework calls this plan a teaching storyboard, one entry per
@@ -118,16 +123,20 @@ and never present the eight as eight independent outcomes.
 
 ## What the pipeline has today
 
+5b runs on the reference repo, so the middle column is yours; the right column is for
+anyone working on the newer `AI-course-factory`.
+
 | | Reference repo (5b) | Current AI-course-factory |
 | --- | --- | --- |
 | The plan | The syllabus topic table: topic, depth mark, minutes, lab step or quiz item. The deck writer sizes the slide count from the narration budget | The blueprint's Lesson plan: two to five chunks, each naming the idea, then concept, example, mistake if any, check. The checker reports `LESSON-PLAN` (minor) when it is missing or malformed. QA 6 compares the deck's chunks with it and reports any chunk missing or added |
 | Slide-level jobs, "why now", teaching moves, must-keep tags | None | None |
 | Preflight checks | None. The checker's syllabus rules (`TIME-BUDGET`, `DEPTH-MARK`, `SYLLABUS-ALIGNMENT`) are the nearest: timing feasibility by arithmetic, and outcome traceability at topic level | The same, plus `PROGRESSION` (each module names what it builds on) |
 
-## To make this automatic
+## If you build this (a 5b option)
 
-This is the one stage the other files' automation depends on, so it comes first. In dependency
-order:
+This is the biggest 5b fix on offer. Steps 1, 2 and 5 are the minimum that makes the deck writer
+read a storyboard; 3, 4 and 6 make it part of the pipeline. It is also the one stage the other
+files' automation depends on. In dependency order:
 
 1. **An artifact and its template.** A new `templates/storyboard-m01.md`, one slide contract per
    slide, written to `courses/<slug>/02-deck/storyboard-mNN.md`.

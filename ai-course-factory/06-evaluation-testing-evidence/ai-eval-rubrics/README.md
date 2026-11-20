@@ -1,9 +1,85 @@
-# Scoring rubrics
+# Rubrics for AI evaluation
 
-Four optional instruments for scoring a course package by hand, beyond the 1 to 4 depth score
-on [Page 06, section 3](../README.md#3-what-each-task-must-show). The depth score stays the main
-measure for 5b. Use these when you want a fuller picture of a deck, when a mentor asks for one,
-or when you want to say precisely what the pipeline does and does not check.
+A rubric here is a scoring sheet you hand to an AI together with the thing to score, and the AI
+fills it in. It is the "model judgment" layer from
+[Page 02, section 3.3](../../02-business-problem-architecture/README.md#33-the-evidence-chain-and-quality-evaluation),
+written out as a rubric. **No agent in the pipeline runs these today.** You run them yourself,
+in one of the two ways below.
+
+Three things to know before you read any further:
+
+- **The mentor grades your submission. The AI scores your deck.** The AI's score is evidence you
+  hand in, not your grade. Page 06, section 5, says how the mentor uses it.
+- **One of the four files is usable now and required for 5b: the deck rubric.** It decides
+  whether 5b passes.
+- **The other three measure pipeline pieces that do not exist yet.** Building one of those pieces
+  is a valid 5b fix. If you build it, score it with its rubric. If you do not, skip those three
+  files.
+
+## How to run a rubric with AI
+
+**In a chatbot.** This is the way the kit expects, and the way these rubrics were tested.
+
+1. Open ChatGPT, Claude, or a similar chatbot. Start a fresh chat.
+2. Paste the whole rubric file, for example [deck-rubric.md](deck-rubric.md).
+3. Attach `deck-before.pdf`, and paste the deck markdown (`courses/<slug>/02-deck/deck-m01.md`) so
+   the AI can see the speaker notes.
+4. Paste the prompt below. Save the reply as the "before" scorecard in
+   `submission/rubric-scores.md`.
+5. Repeat in a **new chat**, same prompt, same model, same rubric, for `deck-after.pdf`. Save it
+   as the "after" scorecard.
+6. Read the slide numbers the AI gives as evidence and open them in the deck. Strike or correct
+   anything it got wrong, and say in `report.md` what you changed and why.
+7. If you can afford it, score each deck twice. The difference between two runs of the same deck
+   shows how much the score moves on its own.
+
+The prompt:
+
+```text
+You are scoring a lecture deck with the rubric below. Score every dimension 0 to 4.
+For each dimension give: the score, the slide numbers that are your evidence, one
+sentence of diagnosis, and one fix. Write U, not a number, for anything you cannot see.
+Then run the accuracy gate and give PASS, CONDITIONAL PASS or FAIL, with reasons.
+Fill in the scorecard table exactly as it appears in the rubric. Do not add dimensions.
+The deck is the attached PDF. The speaker notes are in the pasted markdown.
+
+<paste the whole rubric file here>
+```
+
+**In the pipeline.** Optional, and more work. Add a rubric mode to the `qa-reviewer` agent that
+fills the scorecard into `qa/deck-scores.md`. The section "If you build this" in
+[deck-rubric.md](deck-rubric.md#if-you-build-this-a-5b-option) says how. That is a valid 5b fix
+on its own.
+
+## Which rubric, and when
+
+| File | What it measures | Can you use it now? | In 5b |
+| --- | --- | --- | --- |
+| [deck-rubric.md](deck-rubric.md), layer B | The delivered deck: slides, notes, diagrams | **Yes.** It needs only a deck | **Required.** Score before and after. This is the pass measure |
+| [storyboard-rubric.md](storyboard-rubric.md), layer A | A per-slide plan written before the deck | No. The pipeline has no storyboard stage | Only if you build a storyboard stage as your fix. Otherwise skip it |
+| [fidelity-metrics.md](fidelity-metrics.md), layer C | Whether the plan's teaching obligations survived into the deck | Partly, by hand. In full only with slide IDs and must-keep tags | Only if you build those. Otherwise skip it; your one-concept depth trace is the hand version |
+| [workflow-metrics.md](workflow-metrics.md), layer D | Time, rework, reviewer agreement, learner outcomes | Your own time and rework only | Optional. Never required |
+
+**You may skip layers A, C and D entirely.** 5b passes or fails on the deck rubric, as
+[Page 06, section 3](../README.md#3-what-each-task-must-show) says.
+
+## The 5b pass rule
+
+Score `deck-before.pdf` and `deck-after.pdf` with the deck rubric, the same way each time, and put
+both scorecards in `submission/rubric-scores.md`. 5b passes on the rubric when:
+
+- the **after** weighted total is higher than the **before** total;
+- the accuracy gate on the after deck is `PASS`;
+- no dimension scores lower after than before, or `report.md` explains why it did.
+
+Report all eight raw scores and the slide evidence, not only the total. The weights are a first
+version and have not been validated, so a move of one or two points means little; say so in your
+report. Your report should still say why the numbers moved, not only that they moved.
+
+## The fine print
+
+Everything below is for scoring by hand, for checking what the AI did, or for saying precisely
+what the pipeline does and does not check. You do not need it to pass 5b.
 
 Adapted from "Course-Agnostic Lecture Deck and Teaching Storyboard Evaluation Framework",
 version 1.0, 2026-11-18.
@@ -14,23 +90,22 @@ official rubric from any university. The dimensions, weights, 0 to 4 anchors, an
 from an instructional-design evaluation. The references at the end support the underlying
 teaching principles, not these exact weights or cutoffs.
 
-## The four files
+Keep the four layers' questions separate. Each has its own file, and each has something it
+cannot tell you:
 
-Keep four questions separate. Each has its own file.
-
-| Layer | Question | File | What it cannot tell you | Usable today |
-| --- | --- | --- | --- | --- |
-| **A. Planned instruction** | Does the plan specify a coherent, teachable lesson? | [storyboard-rubric.md](storyboard-rubric.md) | Whether the slides, notes, or live lesson work | Mostly not. The pipeline has no storyboard stage. You can score the blueprint's lesson plan, and most rows come out U |
-| **B. Realized instruction** | Does the delivered deck implement sound instructional design? | [deck-rubric.md](deck-rubric.md) | Whether students learned or can transfer the material | Yes, in full |
-| **C. Transformation fidelity** | Did the plan's teaching obligations survive into the deck? | [fidelity-metrics.md](fidelity-metrics.md) | Whether the plan was sound to begin with | By hand, about 5 of 8 metrics. This is the formal version of the 5b depth trace |
-| **D. Workflow and outcomes** | Does the process save effort and improve learning? | [workflow-metrics.md](workflow-metrics.md) | Causal attribution without a comparison design | Partly, by hand: your own time and rework. Nothing about learners |
+| Layer | Question | What it cannot tell you |
+| --- | --- | --- |
+| **A. Planned instruction** | Does the plan specify a coherent, teachable lesson? | Whether the slides, notes, or live lesson work |
+| **B. Realized instruction** | Does the delivered deck implement sound instructional design? | Whether students learned or can transfer the material |
+| **C. Transformation fidelity** | Did the plan's teaching obligations survive into the deck? | Whether the plan was sound to begin with |
+| **D. Workflow and outcomes** | Does the process save effort and improve learning? | Causal attribution without a comparison design |
 
 Required inputs for any of them: the approved outcomes and scope, the target learner and
 prerequisites, the time budget, the source pack, the plan (blueprint or syllabus), the deck
 markdown, and the rendered PDF. A student PDF alone does not show speaker notes, so mark anything
 you cannot see **U (unverified)** rather than assuming it is absent.
 
-## Where the gates fall in this pipeline
+### Where the gates fall in this pipeline
 
 The framework assumes three review gates. They map onto the pipeline like this:
 
@@ -60,7 +135,9 @@ Teach-ready package, then classroom use and outcome measurement, when there is a
 [Page 02, section 3.3](../../02-business-problem-architecture/README.md#33-the-evidence-chain-and-quality-evaluation)
 describes the three kinds of checker that run at Gate B and Gate C: a script, a model, and you.
 
-**Reviewer procedure**, in order:
+### Reviewer procedure
+
+If you score by hand, or want to check what the AI did, in order:
 
 1. Freeze the outcomes and the artifact versions (commit IDs).
 2. Define the critical obligations and where the evidence for each one lives.
@@ -77,15 +154,7 @@ describes the three kinds of checker that run at Gate B and Gate C: a script, a 
 required outcome, or a failed non-negotiable teaching obligation. The framework sets no universal
 pass mark (such as 80 of 100). Set and calibrate thresholds for the audience and the risk.
 
-## Using them in 5b
-
-Score before and after, the way `slide-scores.csv` does. Fill the scorecard in
-[deck-rubric.md](deck-rubric.md) once on `deck-before.pdf` and once on `deck-after.pdf`, with the
-deck markdown open for the notes. Put the two filled scorecards, and the obligation trace if you
-did one, in `submission/rubric-scores.md`. It is an optional hand-in, and Page 06 lists it. Your
-report should still say why the numbers moved, not only that they moved.
-
-## Evaluation record
+### Evaluation record
 
 Fill this once per review and put it at the top of `rubric-scores.md`.
 
@@ -96,13 +165,13 @@ Fill this once per review and put it at the top of `rubric-scores.md`.
 | Approved outcomes and source pack version | |
 | Format and time budget | |
 | Plan version, deck version, notes available? | |
-| Reviewer(s) and date | |
+| Reviewer(s), model used, and date | |
 | Evidence limitations | |
 | Accuracy gate (`PASS` / `CONDITIONAL PASS` / `FAIL`) | |
 | Plan gate (`APPROVE` / `REVISE` / `BLOCK`), if a plan was scored | |
 | Release decision and open blockers | |
 
-## How to report a number
+### How to report a number
 
 Every metric in these files is proposed and configurable. Set a baseline, say what the unit and
 the denominator are, then pick a threshold. A high percentage can sit beside poor teaching if the
@@ -114,7 +183,7 @@ unverified items; the date; and the limitations. For time and cost, give the bre
 before and after comparison, list everything that changed between the two: prompt, model, slide
 count, review process, source material.
 
-## Guardrails
+### Guardrails
 
 - **Do not assume causal attribution.** If the plan, the prompt, the slide count, and the review
   time all changed, a better outcome cannot be credited to the plan alone. Hold the source
@@ -132,7 +201,7 @@ count, review process, source material.
 - **Do not treat the references as endorsement of these weights.** They support the design
   principles. The scoring model is a proposal.
 
-## References
+### References
 
 Listed in the source framework as accessed on 2026-11-18. Not independently re-verified for this
 copy.

@@ -4,11 +4,13 @@ A finished example of the files a Challenge submission hands in. Use it as a mod
 directly if you do not have time for the task.
 
 This is an example of the **evidence files**, not of the task. It differs from a real 5b submission
-in four ways: the fixes were made by the pipeline's own agents, not by changing an agent's
+in five ways: the fixes were made by the pipeline's own agents, not by changing an agent's
 instructions; there is no depth trace table, which Page 06 requires for 5b; the "before" here
-is a FAIL report, while your 5b "before" is the course's current PASS WITH FIXES report; and there
-is no `deck-before.pdf`, because the first run's deck was not kept. Yours must have one. Use it for the shape
-of each file and the tone of the report, and follow the 5b brief for the task itself.
+is a FAIL report, while your 5b "before" is the course's current PASS WITH FIXES report; there
+is no `deck-before.pdf`, because the first run's deck was not kept; and there is no
+`rubric-scores.md`, because the deck rubric came after this run. Yours must have both. Use it
+for the shape of each file and the tone of the report, and follow the 5b brief for the task
+itself.
 
 **Where it comes from.** This example uses the reference project's own first run, not a student's
 work. The pipeline produced a course, the QA reviewer failed it, the agents fixed the findings,

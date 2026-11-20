@@ -1,4 +1,10 @@
-# Fidelity metrics
+# Fidelity metrics (for AI evaluation)
+
+**Can you use this now? Partly.** Five of the eight metrics work by hand from the plan and the
+deck. The other three need slide IDs and must-keep tags that the pipeline does not write yet.
+**If you build those as your 5b fix, score the deck with this file, then with the
+[deck rubric](deck-rubric.md). If you do not, skip this file.** Your one-concept depth trace is
+the hand version of it.
 
 Measures whether the plan's teaching obligations survived into the deck: layer C in the
 [rubrics README](README.md). The framework assumes a storyboard as the plan. In this pipeline
@@ -52,6 +58,9 @@ One row per obligation. This is the formal version of the 5b trace table.
 
 ## What the pipeline checks today
 
+5b runs on the reference repo, so the middle column is yours; the right column is for
+anyone working on the newer `AI-course-factory`.
+
 | Metric | Reference repo (5b) | Current AI-course-factory |
 | --- | --- | --- |
 | CCR | The alignment matrix, at outcome level only (outcome to slides, quiz items, lab steps; `ALIGN-EMPTY`). QA "depth marks bind" samples three topics. The 5b depth trace, by hand | The same, plus QA 6, which compares the deck's chunks with the Lesson plan and reports any chunk missing or added. That is a chunk-level CCR without the number |
@@ -63,10 +72,10 @@ One row per obligation. This is the formal version of the 5b trace table.
 | NF | QA notes substance: five notes sampled per deck | The same (QA 11) |
 | VFF | None beyond the mechanical `SVG-*` rules | The same, plus `SVG-TEXT-FIT` and `SVG-BUSY`, still mechanical |
 
-## To make this automatic
+## If you build this (a 5b option)
 
-This needs the storyboard stage described in
-[storyboard-rubric.md](storyboard-rubric.md#to-make-this-automatic): must-keep tags and a slide
+Building this is a valid 5b fix. It needs the storyboard stage described in
+[storyboard-rubric.md](storyboard-rubric.md#if-you-build-this-a-5b-option): must-keep tags and a slide
 ID on every deck slide. With those in place:
 
 - **Script-computable**, in `scripts/check_package.py`: CCR (each `must_keep` phrase or `SP-` ID

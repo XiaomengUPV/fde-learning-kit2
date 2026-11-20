@@ -38,7 +38,10 @@ report is your "before". You do not need to run the full pipeline.
    (`./run.ps1` on Windows.) Copy `courses/intro-python-lists-hs/dist/02-deck/deck-m01.pdf` to
    `submission/deck-before.pdf` and open it: this is the deck you are about to improve. Pick 10
    concepts from the deck and score each one for depth (the 1 to 4 scale on Page 06) in
-   `submission/slide-scores.csv`. **Commit before you change
+   `submission/slide-scores.csv`. Then score `deck-before.pdf` with the
+   [deck rubric](../06-evaluation-testing-evidence/ai-eval-rubrics/deck-rubric.md), run in a
+   chatbot as [the rubric README](../06-evaluation-testing-evidence/ai-eval-rubrics/README.md)
+   describes, and save the scorecard in `submission/rubric-scores.md`. **Commit before you change
    anything.** A "before" made after the change is an automatic fail.
 
 2. **Trace one concept down the chain.** Pick one topic marked `explain` in the topic table of
@@ -68,6 +71,15 @@ report is your "before". You do not need to run the full pipeline.
    architect means rerunning every stage after it and approving Gate 1 again, which costs much
    more.
 
+   **Bigger fix, if you have the time.** The cause may be that a stage is missing, not that a
+   rule is wrong. You may build a new piece of the pipeline instead of editing a rule: a storyboard
+   stage between the syllabus and the deck, slide IDs with must-keep tags, or timestamps in
+   `STATUS.md`. The section "If you build this" in each file under
+   [`ai-eval-rubrics/`](../06-evaluation-testing-evidence/ai-eval-rubrics/README.md) lists the
+   steps. Then score what you built with its rubric, and still finish with the deck rubric: the
+   pass rule is the same. This path takes longer than the 6 to 10 hours above and reruns more of
+   the pipeline. "Change one thing" still applies: one new piece, not three.
+
 5. **Rerun.** Start a new `claude` session in the repo (agents load when a session starts), then
    ask:
 
@@ -80,8 +92,9 @@ report is your "before". You do not need to run the full pipeline.
 
 6. **Measure after.** Copy the new `qa/qa-report.md` to `submission/qa-report-after.md`, and the
    new `dist/02-deck/deck-m01.pdf` to `submission/deck-after.pdf`. Copy the file as the renderer
-   wrote it. Score the same 10 concepts again, reading the two decks side by side. Run the free
-   checker:
+   wrote it. Score the same 10 concepts again, reading the two decks side by side. Score
+   `deck-after.pdf` with the deck rubric in a new chat, same prompt, same model, and add the
+   scorecard to `submission/rubric-scores.md`. Run the free checker:
 
    ```
    python scripts/check_package.py intro-python-lists-hs --through package --no-pdf
@@ -100,6 +113,8 @@ In short:
 - `deck-after.pdf` opens and is the deck the pipeline made at your final commit.
 - The baseline, with `deck-before.pdf`, was committed before the change.
 - The slides for your concept score higher, and no slide drops without an explanation.
+- The deck rubric total after is higher than before, the accuracy gate is `PASS`, and no
+  dimension dropped without an explanation.
 - The QA verdict is no worse, with no new blocking finding, and none of the four numbers is worse.
 - Your report explains why, and says what your evidence does not prove.
 
@@ -119,11 +134,8 @@ In short:
   own.
 - **Use what QA already tells you.** The "Notes substance" and "Longest abstract slide run" parts
   of the QA report point at shallow slides.
-- **Want more than a depth score?** Page 06 has optional
-  [scoring rubrics](../06-evaluation-testing-evidence/rubrics/README.md): an eight-dimension deck
-  rubric you can score before and after, and
-  [fidelity metrics](../06-evaluation-testing-evidence/rubrics/fidelity-metrics.md), the formal
-  version of your trace table.
+- **Check the AI's scoring.** The rubric scorecard cites slide numbers as evidence; open them.
+  Where you disagree with the AI, say so in the report, the same way you do for the QA reviewer.
 - **If a write is blocked,** the stage guard hook is keeping stages in order. Check the state in
   `STATUS.md`, and ask the session to set it correctly rather than working around the hook.
 
@@ -131,6 +143,6 @@ In short:
 
 Everything Page 06 lists, in the `submission/` folder of your repo. First the output:
 `deck-after.pdf` and `deck-before.pdf`. Then the evidence: `README.md`, `qa-report-before.md`,
-`qa-report-after.md`, `slide-scores.csv`, `report.md` and `ai-usage.md`. `video-link.md` is
-optional. Then submit your repo link, the final commit ID, and a short reflection through the
+`qa-report-after.md`, `slide-scores.csv`, `rubric-scores.md`, `report.md` and `ai-usage.md`.
+`video-link.md` is optional. Then submit your repo link, the final commit ID, and a short reflection through the
 [hand-in form](https://forms.gle/YkC7uzLZuwVbCZVFA), as Page 06 describes.

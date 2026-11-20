@@ -11,5 +11,5 @@ An FDE project kit: take an education-content workflow from business problem to 
 | 3 | [03-system-demo/](03-system-demo/README.md) | A walkthrough of the finished system |
 | 4 | [04-environment-setup-walkthrough/](04-environment-setup-walkthrough/README.md) | Setting up the environment step by step |
 | 5 | [05-hands-on-practice/](05-hands-on-practice/README.md) | Guided brief and challenge brief |
-| 6 | [06-evaluation-testing-evidence/](06-evaluation-testing-evidence/README.md) | What you hand in (the generated deck first), how it is graded, with a finished sample submission and optional scoring rubrics in `rubrics/` |
+| 6 | [06-evaluation-testing-evidence/](06-evaluation-testing-evidence/README.md) | What you hand in (the generated deck first), how it is graded, with a finished sample submission and rubrics for AI evaluation in `ai-eval-rubrics/` |
 | 7 | [07-portfolio-interview/](07-portfolio-interview/README.md) | Turning the project into portfolio and interview material |

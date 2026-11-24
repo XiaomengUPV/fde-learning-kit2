@@ -56,6 +56,10 @@ Use everyday examples and include practical exercises. Avoid specialized industr
 Keep the prompt, the model, the reference materials and the evaluation rubric the same in both
 runs, so the workflow is the only thing that differs. Step 8 has the details.
 
+Every student uses this same topic. Mentors score each improved deck with the same
+[deck rubric](../06-evaluation-testing-evidence/ai-eval-rubrics/deck-rubric.md) and compare the
+results across submissions, so do not change the prompt.
+
 ### Choose one direction
 
 Depth loss is one symptom. Any of the four directions below serves the objective at the top of
@@ -170,6 +174,12 @@ measures. A storyboard stage is one option, not a required change to the archite
    besides your change, such as gate replies, slide count or a retry. Two runs of the same
    workflow also differ by chance, so describe what you measured and do not claim your change
    caused the whole difference.
+
+   **Optional: compare with the reference branches.** If you have the allowance, run the same
+   prompt on `workflow-improvement-patch` or `add-codex-agent` and score those decks the same
+   way. It shows where your result sits beside the two reference workflows. Each one is another
+   full pipeline run, and `add-codex-agent` needs Codex, so a different tool and model: name
+   that as an uncontrolled variable in your report.
 
    This step costs far more tokens than steps 1 to 7. Get your change working on Python lists
    first.

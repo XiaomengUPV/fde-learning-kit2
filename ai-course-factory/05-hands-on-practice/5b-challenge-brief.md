@@ -206,8 +206,10 @@ In short:
 - Exploring by hand, scoring in a chatbot while you test, and asking an instructor for feedback.
   The final decks and their AI evaluation must still be reproducible.
 - Changing agents, skills, internal prompts, orchestration logic and QA checks.
-- Claude Code, or Codex if you start from the `add-codex-agent` branch. Say which in your
-  `submission/README.md`, and use the same tool and model for your baseline and improved runs.
+- Claude Code, or Codex if you start from the
+  [`add-codex-agent`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/add-codex-agent)
+  branch of the reference repo. Say which in your `submission/README.md`, and use the same tool
+  and model for your baseline and improved runs.
 
 **Keep Gate 2.** The final human approval of the course package stays, whatever you add before it.
 

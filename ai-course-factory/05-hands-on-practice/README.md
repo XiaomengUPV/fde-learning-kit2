@@ -55,7 +55,7 @@ Both tasks start from the same sample course, `intro-python-lists-hs`. 5b adds a
   rendered PDF: never edit it.
 - Run the free checks often. Run AI agents only when you have changed something, because each run
   costs tokens, and you pay for them through your own Claude Code subscription (5b may use
-  Codex on one branch: see the brief).
+  Codex on one branch: see [the brief](5b-challenge-brief.md#5-rules-and-hints)).
   [Page 02, section 3.1](../02-business-problem-architecture/README.md#31-agent-responsibilities)
   says which agents run on the largest model, and
   [section 6](../02-business-problem-architecture/README.md#6-known-limitations) gives the rough

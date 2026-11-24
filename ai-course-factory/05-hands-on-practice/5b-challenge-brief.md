@@ -13,9 +13,9 @@ holds one set of workflow improvements made by our engineer.
 [`add-codex-agent`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/add-codex-agent)
 adds a Codex version of the agents. It is the only branch that supports Codex: `main` runs in
 Claude Code only, and that branch is not merged, so support for tools other than Claude Code may
-change. Read the branches as examples of what a change can look like. The
-comparisons shown in the info session were preliminary and not every variable was held steady, so
-do not cite them as proof that one workflow or model is better.
+change. Read the branches as examples of what a change can look like. Results reported so far on
+these branches are preliminary and not every variable was held steady, so do not cite them as
+proof that one workflow or model is better.
 **Before you start:** read [Page 06](../06-evaluation-testing-evidence/README.md) and the
 [finished example](../06-evaluation-testing-evidence/sample-submission/README.md). Page 06 says
 exactly what you must prove. The example shows the evidence files, not the task: its first
@@ -60,7 +60,8 @@ runs, so the workflow is the only thing that differs. Step 8 has the details.
 
 Depth loss is one symptom. Any of the four directions below serves the objective at the top of
 this brief. Pick **one** and keep it focused: you are not expected to do all four, and you are
-not expected to rewrite the system.
+not expected to rewrite the system. The depth-loss fix in the steps below is the default starting
+point, and it fits directions B and C.
 
 | Direction | What you improve | Scored with | Available today? |
 | --- | --- | --- | --- |
@@ -238,7 +239,7 @@ Everything Page 06 lists, in the `submission/` folder of your repo. First the ou
 `qa-report-after.md`, `slide-scores.csv`, `rubric-scores.md`, `report.md` and `ai-usage.md`.
 `video-link.md` is optional.
 
-Since the info session, also:
+For the scored run and your direction, also:
 
 - `designated/`: `deck-before.pdf`, `deck-after.pdf` and `rubric-scores.md` from step 8.
 - In `README.md`: your direction (A to D), the workflow design or prototype you built, and the

@@ -69,6 +69,7 @@ between the two reports shows how much the numbers move by chance.
 | Slide scores, per-slide evidence | 10 slides scored for depth before and after (see below). The slides you targeted go up, and none goes down without an explanation. These say which slides moved the rubric |
 | Disagreements | Where your score and the QA reviewer disagree, say who you think is right and why |
 | The rendered decks | `deck-before.pdf` and `deck-after.pdf` open, and each matches `deck-m01.md` at its commit: same slides, same order |
+| Scored run on the designated topic, in `submission/designated/` | The [5b brief](../05-hands-on-practice/5b-challenge-brief.md) gives the prompt. A baseline deck and an improved deck, same prompt, same model, both scored with the unchanged deck rubric, with what is needed to repeat the runs in `README.md` |
 
 The QA numbers are a guard rail, not the goal. In the sample course two of them are already at
 their best (0 empty cells, 0 uncited claims), so they cannot improve. They must not get worse.
@@ -116,7 +117,7 @@ agent, rerun it, and render again.
 | `slide-scores.csv` | Challenge only. Columns: `concept,before_slide,before_score,after_slide,after_score,note`. Score by concept, because slide numbers can change when the deck is rewritten |
 | `report.md` | One page: the problem, what you changed, the results, what did not work, the limits of your evidence |
 | `video-link.md` | Optional. Link to a 3-minute video: the output, the checks passing, and you explaining one decision |
-| `ai-usage.md` | How you used AI, and one place you did not take its suggestion, and why |
+| `ai-usage.md` | How you used AI, and one place you did not take its suggestion, and why. For 5b, include your prompt history: the main prompts and how you iterated |
 | `rubric-scores.md` | 5b required. The [deck rubric](ai-eval-rubrics/deck-rubric.md) scorecard, before and after, as the AI filled it, plus your corrections. Scorecards for the other rubrics only if you built what they measure |
 
 **Then submit.**
@@ -147,7 +148,8 @@ report.
 | AI usage | 10 | Clear on what AI did and what you decided |
 
 **Automatic fail:** an answer leak to students, a before report or before deck made after the
-change, or edited output that the agent did not produce. That includes a deck or quiz file whose
+change, a scoring rubric changed to raise the score, or edited output that the agent did not
+produce. That includes a deck or quiz file whose
 content differs from what the renderer makes from the same commit.
 
 **How the mentor reviews.** In this order, and you can check your own work the same way:

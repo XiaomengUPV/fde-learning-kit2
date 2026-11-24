@@ -1,7 +1,21 @@
 # 5b Challenge brief: find and fix depth loss
 
-**Time:** 6 to 10 hours
+**Objective:** improve the instructional quality of automatically generated courseware through
+measurable, reproducible engineering improvements to the existing multi-agent workflow.
+**Time:** 6 to 10 hours for the practice path (steps 1 to 7). The scored run (step 8) adds
+two full pipeline runs on top of that.
 **Repo:** [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference), the full project (use "Use this template" to make your own private copy). Paths in this brief are relative to your copy.
+**Reference branches, for comparison:**
+[`main`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/main) is the
+baseline workflow.
+[`workflow-improvement-patch`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/workflow-improvement-patch)
+holds one set of workflow improvements made by our engineer.
+[`add-codex-agent`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/add-codex-agent)
+adds a Codex version of the agents. It is the only branch that supports Codex: `main` runs in
+Claude Code only, and that branch is not merged, so support for tools other than Claude Code may
+change. Read the branches as examples of what a change can look like. The
+comparisons shown in the info session were preliminary and not every variable was held steady, so
+do not cite them as proof that one workflow or model is better.
 **Before you start:** read [Page 06](../06-evaluation-testing-evidence/README.md) and the
 [finished example](../06-evaluation-testing-evidence/sample-submission/README.md). Page 06 says
 exactly what you must prove. The example shows the evidence files, not the task: its first
@@ -24,7 +38,41 @@ happening, rerun it, and prove the change helped without breaking anything else.
 
 You work on the sample course that comes with the repo: `courses/intro-python-lists-hs/`, Intro to
 Python lists for high school, one module. It is already finished and passed QA, so its current QA
-report is your "before". You do not need to run the full pipeline.
+report is your "before". You do not need to run the full pipeline for this practice path.
+
+### The scored run
+
+Python lists is where you find and test your change cheaply. Your submission is then scored on
+one designated topic, the same for every student. Run this request once on the unchanged workflow
+(the baseline) and once on your improved workflow:
+
+```text
+Create a beginner-friendly 60-minute course titled "Can You Trust an AI Answer?"
+The course is for high school and college students, as well as adults with basic computer literacy.
+Teach learners how to identify questionable AI claims, check supporting evidence, and improve unreliable answers.
+Use everyday examples and include practical exercises. Avoid specialized industry knowledge.
+```
+
+Keep the prompt, the model, the reference materials and the evaluation rubric the same in both
+runs, so the workflow is the only thing that differs. Step 8 has the details.
+
+### Choose one direction
+
+Depth loss is one symptom. Any of the four directions below serves the objective at the top of
+this brief. Pick **one** and keep it focused: you are not expected to do all four, and you are
+not expected to rewrite the system.
+
+| Direction | What you improve | Scored with | Available today? |
+| --- | --- | --- | --- |
+| **A. Storyboard-driven quality improvement** | Instructional planning, narrative coherence, concept integration and content depth, before the deck is generated | [Storyboard rubric](../06-evaluation-testing-evidence/ai-eval-rubrics/storyboard-rubric.md) | No. The pipeline has no storyboard stage; you build it |
+| **B. Evaluation-driven revision** | Automated rubric-based evaluation, evidence-based diagnosis, and revision driven by that feedback | [Deck rubric](../06-evaluation-testing-evidence/ai-eval-rubrics/deck-rubric.md) | The rubric, yes, in a chatbot. No agent runs it yet; you build that |
+| **C. Fidelity-driven quality improvement** | Detecting and repairing lost reasoning steps, worked examples, transitions and teaching activities during generation | [Fidelity metrics](../06-evaluation-testing-evidence/ai-eval-rubrics/fidelity-metrics.md) | Partly, by hand. In full only with slide IDs and must-keep tags, which you build |
+| **D. Experimental workflow optimization** | Controlled experiments that find and implement changes to workflow quality and efficiency | [Workflow metrics](../06-evaluation-testing-evidence/ai-eval-rubrics/workflow-metrics.md) | Your own time, rework and cost only |
+
+Whichever you pick, the **deck rubric** is the measure every submission finishes with. The other
+three files measure a storyboard, storyboard-to-deck fidelity, and the end-to-end process. They
+are proposals for pieces the pipeline does not have yet: use one only if you built what it
+measures. A storyboard stage is one option, not a required change to the architecture.
 
 ## 3. Steps
 
@@ -74,7 +122,8 @@ report is your "before". You do not need to run the full pipeline.
    **Bigger fix, if you have the time.** The cause may be that a stage is missing, not that a
    rule is wrong. You may build a new piece of the pipeline instead of editing a rule: a storyboard
    stage between the syllabus and the deck, slide IDs with must-keep tags, or timestamps in
-   `STATUS.md`. The section "If you build this" in each file under
+   `STATUS.md`. These are directions A, C and D in section 2. The section "If you build this" in
+   each file under
    [`ai-eval-rubrics/`](../06-evaluation-testing-evidence/ai-eval-rubrics/README.md) lists the
    steps. Then score what you built with its rubric, and still finish with the deck rubric: the
    pass rule is the same. This path takes longer than the 6 to 10 hours above and reruns more of
@@ -105,6 +154,25 @@ report is your "before". You do not need to run the full pipeline.
 7. **Compare and explain.** Write `submission/report.md`: your trace table, the cause, the change,
    your prediction, what happened, and where your scores and the QA reviewer disagree.
 
+8. **Scored run on the designated topic.** Run the request from section 2 through the whole
+   pipeline twice:
+
+   - **Baseline:** on the workflow before your change (the commit you started from). Render,
+     copy the module deck PDF to `submission/designated/deck-before.pdf`, and commit.
+   - **Improved:** on your final commit, in a new session, with the same prompt and the same
+     model. Copy the deck PDF to `submission/designated/deck-after.pdf`.
+
+   Score both with the deck rubric, a new chat each time, same prompt, same model, and save the
+   two scorecards in `submission/designated/rubric-scores.md`. In `submission/README.md`, record
+   what someone needs to repeat both runs: the tool and model, the two commit IDs, the exact
+   prompt, and the commands. In `report.md`, list everything that differed between the two runs
+   besides your change, such as gate replies, slide count or a retry. Two runs of the same
+   workflow also differ by chance, so describe what you measured and do not claim your change
+   caused the whole difference.
+
+   This step costs far more tokens than steps 1 to 7. Get your change working on Python lists
+   first.
+
 ## 4. Done means
 
 The full pass conditions are in [Page 06, section 3](../06-evaluation-testing-evidence/README.md).
@@ -117,8 +185,32 @@ In short:
   dimension dropped without an explanation.
 - The QA verdict is no worse, with no new blocking finding, and none of the four numbers is worse.
 - Your report explains why, and says what your evidence does not prove.
+- For the designated topic, both decks came from the workflow at the commits you recorded, with
+  the same prompt and model, and both are scored with the unchanged deck rubric.
+- Someone else can repeat your runs from `submission/README.md`, and your report names what was
+  not held steady.
 
-## 5. Hints
+## 5. Rules and hints
+
+**Not allowed:**
+
+- **Do not change the evaluation rubrics used for final scoring** to raise your score. Read them
+  to decide what to improve; score with them as they are.
+- **Do not edit the generated deck by hand** and hand it in as the workflow's output.
+- **Do not chase one high score** at the cost of automation and reproducibility. A result you
+  cannot produce again from your repo does not count.
+
+**Allowed:**
+
+- Exploring by hand, scoring in a chatbot while you test, and asking an instructor for feedback.
+  The final decks and their AI evaluation must still be reproducible.
+- Changing agents, skills, internal prompts, orchestration logic and QA checks.
+- Claude Code, or Codex if you start from the `add-codex-agent` branch. Say which in your
+  `submission/README.md`, and use the same tool and model for your baseline and improved runs.
+
+**Keep Gate 2.** The final human approval of the course package stays, whatever you add before it.
+
+Hints:
 
 - **Never fix the output by hand.** The fix goes in the agent or its template, and the new slides
   must come from a rerun. Hand-edited output is an automatic fail.
@@ -144,5 +236,18 @@ In short:
 Everything Page 06 lists, in the `submission/` folder of your repo. First the output:
 `deck-after.pdf` and `deck-before.pdf`. Then the evidence: `README.md`, `qa-report-before.md`,
 `qa-report-after.md`, `slide-scores.csv`, `rubric-scores.md`, `report.md` and `ai-usage.md`.
-`video-link.md` is optional. Then submit your repo link, the final commit ID, and a short reflection through the
+`video-link.md` is optional.
+
+Since the info session, also:
+
+- `designated/`: `deck-before.pdf`, `deck-after.pdf` and `rubric-scores.md` from step 8.
+- In `README.md`: your direction (A to D), the workflow design or prototype you built, and the
+  configuration and commands to repeat both runs.
+- In `ai-usage.md`: your prompt history, meaning the main prompts you gave the AI and how you
+  iterated on them.
+- In `report.md`: what you implemented, what you found, the limits and the trade-offs. Where they
+  apply to your direction, report fidelity, generation time, token cost and human editing effort.
+  Storyboard, fidelity and workflow scorecards are needed only if you built what they measure.
+
+Then submit your repo link, the final commit ID, and a short reflection through the
 [hand-in form](https://forms.gle/YkC7uzLZuwVbCZVFA), as Page 06 describes.

@@ -178,8 +178,9 @@ measures. A storyboard stage is one option, not a required change to the archite
    **Optional: compare with the reference branches.** If you have the allowance, run the same
    prompt on `workflow-improvement-patch` or `add-codex-agent` and score those decks the same
    way. It shows where your result sits beside the two reference workflows. Each one is another
-   full pipeline run, and `add-codex-agent` needs Codex, so a different tool and model: name
-   that as an uncontrolled variable in your report.
+   full pipeline run. Running `add-codex-agent` needs your own Codex subscription, and it is a
+   different tool and model from Claude Code: name that as an uncontrolled variable in your
+   report. This comparison is optional, so you do not need a Codex subscription to complete 5b.
 
    This step costs far more tokens than steps 1 to 7. Get your change working on Python lists
    first.
@@ -218,8 +219,9 @@ In short:
 - Changing agents, skills, internal prompts, orchestration logic and QA checks.
 - Claude Code, or Codex if you start from the
   [`add-codex-agent`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/add-codex-agent)
-  branch of the reference repo. Say which in your `submission/README.md`, and use the same tool
-  and model for your baseline and improved runs.
+  branch of the reference repo. Codex needs your own Codex subscription. Say which tool you used
+  in your `submission/README.md`, and use the same tool and model for your baseline and improved
+  runs.
 
 **Keep Gate 2.** The final human approval of the course package stays, whatever you add before it.
 

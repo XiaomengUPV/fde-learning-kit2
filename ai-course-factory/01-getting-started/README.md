@@ -129,10 +129,10 @@ not.
 
 **What the exercises use.** The reference project's own first run, a one-module course through
 every stage, used about 1.3 million agent tokens, with every agent on Sonnet except the first
-research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Neither Page 05
-task asks you to run a full course; both start from the sample course that ships in the repo.
-The only place the kit starts a new course is the optional tour in Page 04, Part 2. Page 02,
-section 3.1, says which agents run on the largest model.
+research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Both Page 05
+tasks start from the sample course that ships in the repo. The kit starts a new course in two
+places: the optional tour in Page 04, Part 2, and the 5b [scored run](../05-hands-on-practice/5b-challenge-brief.md#the-scored-run),
+which runs a full course twice. Page 02, section 3.1, says which agents run on the largest model.
 
 | Activity | Model work | Allowance used |
 | --- | --- | --- |
@@ -140,6 +140,7 @@ section 3.1, says which agents run on the largest model.
 | Page 04, Part 1: setup and the readiness check | None | None |
 | Task 5a: run the quiz agent on one module, a few rounds | Sonnet | Small per run |
 | Task 5b: rerun the deck writer once, then QA | Sonnet, then Opus for QA | QA is the large step |
+| Task 5b, scored run: a full one-module course, twice | Sonnet, with the largest model on research, syllabus and QA | About twice the Page 04 tour below. Plan it across usage windows |
 | Page 04, Part 2: the optional tour, a full one-module course | Sonnet, with the largest model on research, syllabus and QA | The largest single use in the kit, about 1.3 million tokens in the reference run. Start it at the beginning of a fresh window, or skip Part 2 if your allowance is tight |
 
 **Before you use any allowance.** Run the free checks first and read the finding codes. On your

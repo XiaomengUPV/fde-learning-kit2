@@ -43,8 +43,8 @@ The verdict at the top is `PASS`, `PASS WITH FIXES`, or `FAIL`.
 
 **Runs cost tokens.** Run the free checks as often as you like. Run AI agents only when you have
 changed something. For the Challenge, the "before" QA report is already in the reference repo
-(`courses/intro-python-lists-hs/qa/qa-report.md`), so you need only one QA run, after your
-change. If you can afford one more, run `/qa` once on the unchanged course first: the difference
+(`courses/intro-python-lists-hs/qa/qa-report.md`), so the practice path needs only one QA run, after your
+change. The scored run on the designated topic is separate: two full pipeline runs. If you can afford one more, run `/qa` once on the unchanged course first: the difference
 between the two reports shows how much the numbers move by chance.
 
 ## 3. What each task must show

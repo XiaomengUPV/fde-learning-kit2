@@ -1,7 +1,8 @@
 # Deck rubric (for AI evaluation)
 
-**Use this now. It decides 5b.** Score `deck-before.pdf` and `deck-after.pdf` the same way, by
-AI, and put both scorecards in `submission/rubric-scores.md`. The
+**Use this as evidence for 5b.** Score the designated before and after decks the same way, by
+AI, and put both scorecards in `submission/designated/rubric-scores.md`. The mentor decides the
+grade; AI scores and accuracy verdicts do not decide it alone. The
 [README](README.md#how-to-run-a-rubric-with-ai) says how to run it in a chatbot and gives the
 prompt. [Page 06, section 3](../README.md#3-what-each-task-must-show) gives the pass rule.
 

@@ -2,9 +2,8 @@
 
 You pick one of two tasks and do it in your own copy of the project. In **5a** you write the one
 agent the starter repo is missing, the assessment designer, from its spec, run it on the sample
-course, and show with the free checks that its quiz is sound. In **5b** you find a place where the
-full pipeline loses depth between research and slides, change the agent responsible, rerun it, and
-show with before and after evidence that the change helped. You then generate one designated
+course, and show with the free checks that its quiz is sound. In **5b** you choose a focused
+workflow improvement and show with before and after evidence what changed. You generate one designated
 topic before and after your change; the [brief](5b-challenge-brief.md#the-scored-run) gives the
 prompt. Both end with something you can
 open and show, as a PDF: the deck the pipeline made (5b), or the quiz your agent wrote (5a). It
@@ -19,8 +18,7 @@ to that repo, not to this one.
 the pass conditions of your task. If you chose 5b, also read the
 [finished example](../06-evaluation-testing-evidence/sample-submission/README.md): it shows the
 evidence files in the shape you will hand in. If you chose 5a, the example is less relevant, and
-section 4 of Page 06 is enough. Doing 5b and short on time? Studying the finished example is a valid
-way through this page.
+section 4 of Page 06 is enough. The example helps you understand the evidence; it is not a 5b submission.
 
 ## Pick one task
 
@@ -30,10 +28,10 @@ way through this page.
 | Time | 4 to 6 hours | 6 to 10 hours, plus the [scored run](5b-challenge-brief.md#the-scored-run) |
 | Repo | [`AI-course-factory-starter`](https://github.com/AzurePartnersOrg/AI-course-factory-starter) (one agent removed) | [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference) (the full project) |
 | You build | The assessment designer agent, from a spec | One focused workflow improvement, such as a fix to the agent where depth is lost |
-| You prove it with | Agent tests and the checker: free | The deck rubric scored by AI, slide depth scores, the checker and a QA run |
-| AI runs needed | A few runs of one agent | One deck writer run and one QA run, at least, plus the scored run. The brief has the full list |
+| You prove it with | Agent tests and the checker: free | The designated PDFs, direction-specific evidence, checks and AI scorecards; a mentor reviews them |
+| AI runs needed | A few runs of one agent | Two full designated-topic runs; B and C also use the sample-course practice path |
 
-Both tasks start from the same sample course, `intro-python-lists-hs`. 5b adds a
+5a uses the sample course, `intro-python-lists-hs`; 5b directions B and C also use it. 5b adds a
 [scored run](5b-challenge-brief.md#the-scored-run) through the full pipeline, and lets you
 [choose one direction](5b-challenge-brief.md#choose-one-direction) for your improvement.
 
@@ -42,8 +40,8 @@ Both tasks start from the same sample course, `intro-python-lists-hs`. 5b adds a
 1. Open the repo for your task on GitHub and click **Use this template** to make your own private
    copy.
 2. Clone your copy, install the four tools from Page 04 Part 1, and run the readiness check. You
-   do not need to run `/new-course` to begin: both tasks start from the sample course in the
-   repo. Only the 5b scored run uses it, at the end.
+   do not need to run `/new-course` for 5a or the 5b sample-course practice. The 5b designated
+   run uses it; see the brief for the Codex equivalent.
 3. Follow the brief. Commit often, and commit your "before" evidence before you change anything.
 4. Render the result, copy it into the `submission/` folder with your evidence, and submit as
    Page 06 describes.

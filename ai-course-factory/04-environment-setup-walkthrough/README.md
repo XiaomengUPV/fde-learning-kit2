@@ -54,9 +54,9 @@ You should see five `PASS` lines. Fix any `FAIL` before going on.
 ## Part 2. Make a course
 
 This part is a tour of the full pipeline. The Page 05 tasks do not need the course you make here:
-both start from the sample course that ships in the repo, `intro-python-lists-hs`. The 5b
-[scored run](../05-hands-on-practice/5b-challenge-brief.md#the-scored-run) uses the same `/new-course`
-command on its own topic, so this part is good practice for it. Short on time?
+5a and the 5b B/C practice path use the sample course, `intro-python-lists-hs`. The 5b
+[scored run](../05-hands-on-practice/5b-challenge-brief.md#the-scored-run) uses `/new-course`
+on its own topic in Claude Code; Codex uses `$course-new`. This part is good practice. Short on time?
 Do Part 1, then go to Page 05. The tasks need the same tools.
 
 **Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory-reference` and type:

@@ -10,8 +10,8 @@ Three things to know before you read any further:
 
 - **The mentor grades your submission. The AI scores your deck.** The AI's score is evidence you
   hand in, not your grade. Page 06, section 5, says how the mentor uses it.
-- **One of the four files is usable now and required for 5b: the deck rubric.** It decides
-  whether 5b passes.
+- **One of the four files is usable now and required for 5b: the deck rubric.** Its AI scorecards
+  support the mentor's review; they do not decide whether 5b passes.
 - **The other three measure pipeline pieces that do not exist yet.** Building one of those pieces
   is a valid 5b fix. If you build it, score it with its rubric. If you do not, skip those three
   files.
@@ -23,7 +23,8 @@ Three things to know before you read any further:
 1. Open ChatGPT, Claude, or a similar chatbot. Start a fresh chat.
 2. Paste the whole rubric file, for example [deck-rubric.md](deck-rubric.md).
 3. Attach `deck-before.pdf`, and paste the deck markdown (`courses/<slug>/02-deck/deck-m01.md`) so
-   the AI can see the speaker notes.
+   the AI can see the speaker notes. Supply the syllabus, source pack, quiz and lab when needed
+   for alignment or accuracy; mark unavailable evidence U rather than guessing.
 4. Paste the prompt below. Save the reply as the "before" scorecard in
    `submission/rubric-scores.md`.
 5. Repeat in a **new chat**, same prompt, same model, same rubric, for `deck-after.pdf`. Save it
@@ -60,22 +61,21 @@ rubric filled on the sample deck itself, in the shape your own file takes.
 
 | File | What it measures | Can you use it now? | In 5b |
 | --- | --- | --- | --- |
-| [deck-rubric.md](deck-rubric.md), layer B | The delivered deck: slides, notes, diagrams | **Yes.** It needs only a deck | **Required.** Score before and after. This is the pass measure |
+| [deck-rubric.md](deck-rubric.md), layer B | The delivered deck: slides, notes, diagrams | **Yes**, with the supporting materials needed for each dimension | **Required.** Score before and after as evidence for mentor review |
 | [storyboard-rubric.md](storyboard-rubric.md), layer A | A per-slide plan written before the deck | No. The pipeline has no storyboard stage | Only if you build a storyboard stage as your fix. Otherwise skip it |
 | [fidelity-metrics.md](fidelity-metrics.md), layer C | Whether the plan's teaching obligations survived into the deck | Partly, by hand. In full only with slide IDs and must-keep tags | Only if you build those. Otherwise skip it; your one-concept depth trace is the hand version |
 | [workflow-metrics.md](workflow-metrics.md), layer D | Time, rework, reviewer agreement, learner outcomes | Your own time and rework only | Optional. Never required |
 
-**You may skip layers A, C and D entirely.** 5b passes or fails on the deck rubric, as
-[Page 06, section 3](../README.md#3-what-each-task-must-show) says.
+Use layers A, C or D when relevant to your chosen direction. The mentor determines the 5b result
+using [Page 06](../README.md#5-grading), not an AI score alone.
 
-## The 5b pass rule
+## Using the deck rubric in 5b
 
 Score `deck-before.pdf` and `deck-after.pdf` with the deck rubric, the same way each time, and put
-both scorecards in `submission/rubric-scores.md`. 5b passes on the rubric when:
-
-- the **after** weighted total is higher than the **before** total;
-- the accuracy gate on the after deck is `PASS`;
-- no dimension scores lower after than before, or `report.md` explains why it did.
+both scorecards in `submission/designated/rubric-scores.md`. For directions B and C also save the
+sample-course scorecards in `submission/rubric-scores.md`. Explain lower dimensions and verify
+the AI's citations. The mentor checks accuracy concerns; a `CONDITIONAL PASS` does not itself
+determine the grade.
 
 Report all eight raw scores and the slide evidence, not only the total. The weights are a first
 version and have not been validated, so a move of one or two points means little; say so in your

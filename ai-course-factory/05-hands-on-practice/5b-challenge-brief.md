@@ -2,8 +2,9 @@
 
 **Objective:** improve the instructional quality of automatically generated courseware through
 measurable, reproducible engineering improvements to the existing multi-agent workflow.
-**Time:** 6 to 10 hours for the practice path (steps 1 to 7). The scored run (step 8) adds
-two full pipeline runs on top of that.
+**Time:** The Python lists practice path (steps 1 to 7) takes an estimated 6 to 10 hours. The
+designated run adds two full pipeline runs; their time and cost have not been measured. Plan
+within the published two-week submission window and your available model allowance.
 **Repo:** [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference), the full project (use "Use this template" to make your own private copy). Paths in this brief are relative to your copy.
 **Reference branches, for comparison:**
 [`main`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/main) is the
@@ -33,39 +34,48 @@ a little less than they heard.
 
 ## 2. Your task
 
-Find one place in the sample course where depth is lost, change the agent responsible so it stops
-happening, rerun it, and prove the change helped without breaking anything else.
+Choose one direction below, make a focused workflow improvement, and provide before and after
+evidence of its effect without breaking the course package.
 
-You work on the sample course that comes with the repo: `courses/intro-python-lists-hs/`, Intro to
-Python lists for high school, one module. It is already finished and passed QA, so its current QA
-report is your "before". You do not need to run the full pipeline for this practice path.
+Directions B and C use the sample course `courses/intro-python-lists-hs/` and steps 1 to 7.
+For A and D, those steps are optional: save a baseline before changing the workflow and provide
+the evidence listed in Page 06 instead. Everyone completes the designated run in step 8.
+
+**Already submitted?** The two students who submitted 5b under the previous rules keep their
+existing submissions and are assessed under those rules. They do not need to add step 8.
 
 ### The scored run
 
-Python lists is where you find and test your change cheaply. Your submission is then scored on
-one designated topic, the same for every student. Run this request once on the unchanged workflow
-(the baseline) and once on your improved workflow:
+Your submission is scored on one designated topic, the same for every student. Run this request
+once on the unchanged workflow (the baseline) and once on your improved workflow:
 
 ```text
-Create a beginner-friendly 60-minute course titled "Can You Trust an AI Answer?"
+Create a beginner-friendly 60-minute course with one module titled "Can You Trust an AI Answer?"
 The course is for high school and college students, as well as adults with basic computer literacy.
 Teach learners how to identify questionable AI claims, check supporting evidence, and improve unreliable answers.
 Use everyday examples and include practical exercises. Avoid specialized industry knowledge.
 ```
 
-Keep the prompt, the model, the reference materials and the evaluation rubric the same in both
-runs, so the workflow is the only thing that differs. Step 8 has the details.
+For Claude Code, start with `/new-course Can You Trust an AI Answer?, level: high school, modules: 1`
+and include the full request above. For Codex on `add-codex-agent`, use
+`$course-new Can You Trust an AI Answer?, level: high school, modules: 1` and include the same
+request. The parser's high-school level sets an accessible starting level; the audience remains
+the mixed beginner audience stated above. Approve Gates 0 and 1 yourself
+after reviewing their artifacts; do not let an agent approve them. Keep the tool, model, prompt
+and evaluation rubric the same, and record gate replies, sources, retries and other differences.
+Research and generation can vary even when the instructions are identical; do not assume that
+the workflow is the only difference. Step 8 has the evidence instructions.
 
-Every student uses this same topic. Mentors score each improved deck with the same
-[deck rubric](../06-evaluation-testing-evidence/ai-eval-rubrics/deck-rubric.md) and compare the
-results across submissions, so do not change the prompt.
+Every student uses this same topic. Mentors review the visible student PDF and the supporting
+evidence using the grading table on Page 06. The AI deck rubric is supporting evidence, not the
+final grade. Do not change the prompt.
 
 ### Choose one direction
 
 Depth loss is one symptom. Any of the four directions below serves the objective at the top of
 this brief. Pick **one** and keep it focused: you are not expected to do all four, and you are
 not expected to rewrite the system. The depth-loss fix in the steps below is the default starting
-point, and it fits directions B and C.
+point for direction C. Direction B builds an evaluation and revision loop.
 
 | Direction | What you improve | Scored with | Available today? |
 | --- | --- | --- | --- |
@@ -74,12 +84,16 @@ point, and it fits directions B and C.
 | **C. Fidelity-driven quality improvement** | Detecting and repairing lost reasoning steps, worked examples, transitions and teaching activities during generation | [Fidelity metrics](../06-evaluation-testing-evidence/ai-eval-rubrics/fidelity-metrics.md) | Partly, by hand. In full only with slide IDs and must-keep tags, which you build |
 | **D. Experimental workflow optimization** | Controlled experiments that find and implement changes to workflow quality and efficiency | [Workflow metrics](../06-evaluation-testing-evidence/ai-eval-rubrics/workflow-metrics.md) | Your own time, rework and cost only |
 
-Whichever you pick, the **deck rubric** is the measure every submission finishes with. The other
+Whichever you pick, use the **deck rubric** as supporting evidence. The other
 three files measure a storyboard, storyboard-to-deck fidelity, and the end-to-end process. They
 are proposals for pieces the pipeline does not have yet: use one only if you built what it
 measures. A storyboard stage is one option, not a required change to the architecture.
 
 ## 3. Steps
+
+Steps 1 to 7 are required for B and C and optional for A and D. For A and D, record a baseline
+commit before any workflow change, explain the problem and prediction, and keep the evidence
+needed to review your chosen direction. All directions complete step 8.
 
 1. **Save your baseline first.** Copy `courses/intro-python-lists-hs/qa/qa-report.md` to
    `submission/qa-report-before.md`. Render the deck as it is now, in a terminal:
@@ -131,16 +145,20 @@ measures. A storyboard stage is one option, not a required change to the archite
    each file under
    [`ai-eval-rubrics/`](../06-evaluation-testing-evidence/ai-eval-rubrics/README.md) lists the
    steps. Then score what you built with its rubric, and still finish with the deck rubric: the
-   pass rule is the same. This path takes longer than the 6 to 10 hours above and reruns more of
+   mentor reviews the result under Page 06. This path can take longer and reruns more of
    the pipeline. "Change one thing" still applies: one new piece, not three.
 
-5. **Rerun.** Start a new `claude` session in the repo (agents load when a session starts), then
-   ask:
+5. **Rerun.** Start a new session in the repo so the changed instructions load. In Claude Code,
+   start `claude` and ask:
 
    ```
    Move intro-python-lists-hs back to in-production and rerun deck-writer for module 1
    with its updated instructions. Then render, run the checker, and run QA.
    ```
+
+   On the Codex branch, follow its `AGENTS.md` and `$course-continue` instructions for reopening
+   production. Its stage guard blocks edits to workflow files from inside Codex; make authorized
+   workflow changes outside the guarded session and restart it. Do not bypass the guard.
 
    You are the human at the gates: read the PDFs and reply in plain words when Gate 2 opens.
 
@@ -162,16 +180,23 @@ measures. A storyboard stage is one option, not a required change to the archite
 8. **Scored run on the designated topic.** Run the request from section 2 through the whole
    pipeline twice:
 
-   - **Baseline:** on the workflow before your change (the commit you started from). Render,
-     copy the module deck PDF to `submission/designated/deck-before.pdf`, and commit.
-   - **Improved:** on your final commit, in a new session, with the same prompt and the same
-     model. Copy the deck PDF to `submission/designated/deck-after.pdf`.
+   - **Baseline:** run the unchanged workflow from the starting commit. Preserve the generated
+     course files on a separate branch and record the resulting artifact commit. Copy the student PDF to
+     `submission/designated/deck-before.pdf`. If you run this after making your change, use a
+     separate checkout of the starting commit; do not present later output as an earlier commit.
+   - **Improved:** run the changed workflow in a new session, with the same tool, prompt and
+     model. Preserve the generated files at an artifact commit and copy the student PDF to
+     `submission/designated/deck-after.pdf`.
 
    Score both with the deck rubric, a new chat each time, same prompt, same model, and save the
    two scorecards in `submission/designated/rubric-scores.md`. In `submission/README.md`, record
-   what someone needs to repeat both runs: the tool and model, the two commit IDs, the exact
-   prompt, and the commands. In `report.md`, list everything that differed between the two runs
-   besides your change, such as gate replies, slide count or a retry. Two runs of the same
+   the workflow and artifact commit IDs for both runs, tool and model for each agent, exact prompt, commands,
+   and paths to both generated course folders. Supply the PDF and deck Markdown with speaker
+   notes to the scorer, plus the syllabus, source pack, quiz and lab where needed to assess
+   alignment and accuracy. Mark missing evidence U as the rubric requires. Keep those materials
+   in the committed course folders and push both artifact branches so the mentor can inspect them.
+   In `report.md`, list everything
+   that differed between runs, such as sources, gate replies, slide count or a retry. Two runs of the same
    workflow also differ by chance, so describe what you measured and do not claim your change
    caused the whole difference.
 
@@ -182,25 +207,21 @@ measures. A storyboard stage is one option, not a required change to the archite
    different tool and model from Claude Code: name that as an uncontrolled variable in your
    report. This comparison is optional, so you do not need a Codex subscription to complete 5b.
 
-   This step costs far more tokens than steps 1 to 7. Get your change working on Python lists
-   first.
+   This step costs substantial tokens. Check your change with the cheapest appropriate test first.
 
 ## 4. Done means
 
 The full pass conditions are in [Page 06, section 3](../06-evaluation-testing-evidence/README.md).
 In short:
 
-- `deck-after.pdf` opens and is the deck the pipeline made at your final commit.
-- The baseline, with `deck-before.pdf`, was committed before the change.
-- The slides for your concept score higher, and no slide drops without an explanation.
-- The deck rubric total after is higher than before, the accuracy gate is `PASS`, and no
-  dimension dropped without an explanation.
-- The QA verdict is no worse, with no new blocking finding, and none of the four numbers is worse.
-- Your report explains why, and says what your evidence does not prove.
-- For the designated topic, both decks came from the workflow at the commits you recorded, with
-  the same prompt and model, and both are scored with the unchanged deck rubric.
-- Someone else can repeat your runs from `submission/README.md`, and your report names what was
-  not held steady.
+- The designated before and after PDFs open, match the generated source at the recorded artifact
+  commits, and were generated with the same tool, prompt and model.
+- The improved student PDF shows the teaching, including an explanation, example and exercise for
+  the main topics. Your report identifies visible changes, limitations and what was not held steady.
+- Both AI scorecards and supporting artifacts are available. A small AI score increase or an AI
+  `PASS` alone does not decide the result; the mentor reviews the PDF and evidence under Page 06.
+- B and C also provide the Python lists evidence from steps 1 to 7. A and D provide their own
+  direction-specific evidence and baseline as described on Page 06.
 
 ## 5. Rules and hints
 
@@ -215,8 +236,9 @@ In short:
 **Allowed:**
 
 - Exploring by hand, scoring in a chatbot while you test, and asking an instructor for feedback.
-  The final decks and their AI evaluation must still be reproducible.
-- Changing agents, skills, internal prompts, orchestration logic and QA checks.
+  Record the inputs and steps needed to repeat a run; AI output and scores can vary.
+- Changing `STYLE.md`, agent instructions such as `deck-writer.md`, skills, internal prompts,
+  orchestration logic and QA checks, subject to the chosen tool's permissions.
 - Claude Code, or Codex if you start from the
   [`add-codex-agent`](https://github.com/AzurePartnersOrg/AI-course-factory-reference/tree/add-codex-agent)
   branch of the reference repo. Codex needs your own Codex subscription. Say which tool you used
@@ -248,10 +270,8 @@ Hints:
 
 ## 6. What to hand in
 
-Everything Page 06 lists, in the `submission/` folder of your repo. First the output:
-`deck-after.pdf` and `deck-before.pdf`. Then the evidence: `README.md`, `qa-report-before.md`,
-`qa-report-after.md`, `slide-scores.csv`, `rubric-scores.md`, `report.md` and `ai-usage.md`.
-`video-link.md` is optional.
+Put the files Page 06 requires for your direction in `submission/`. B and C also provide the
+Python lists practice evidence. `video-link.md` is optional.
 
 For the scored run and your direction, also:
 

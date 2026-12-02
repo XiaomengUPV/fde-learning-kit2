@@ -106,7 +106,7 @@ current browser comfortably is enough.
 | GitHub | Access repositories and save work | Required |
 | Git | Version control | Required |
 | VS Code or equivalent | Code editing | Recommended |
-| Claude Code (subscription) | The pipeline runs inside Claude Code; it is also your AI coding assistant for exploring and modifying the project | Required for 5a and 5b |
+| Claude Code (subscription) | The pipeline runs inside Claude Code; it is also your AI coding assistant for exploring and modifying the project | Required for 5a; 5b may instead use Codex on the branch named in the brief |
 | Python 3 | Runs the project scripts: rendering, the checker, approvals | Required |
 | AI API / service | Not needed. The agents run through your Claude Code subscription; there is no separate API key | Not required |
 | Other project dependencies | Running the reference implementation | See Page 04 |
@@ -129,8 +129,8 @@ not.
 
 **What the exercises use.** The reference project's own first run, a one-module course through
 every stage, used about 1.3 million agent tokens, with every agent on Sonnet except the first
-research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Both Page 05
-tasks start from the sample course that ships in the repo. The kit starts a new course in two
+research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Page 05
+uses the sample course for 5a and for the 5b B/C practice path. The kit starts a new course in two
 places: the optional tour in Page 04, Part 2, and the 5b [scored run](../05-hands-on-practice/5b-challenge-brief.md#the-scored-run),
 which runs a full course twice. Page 02, section 3.1, says which agents run on the largest model.
 
@@ -139,8 +139,8 @@ which runs a full course twice. Page 02, section 3.1, says which agents run on t
 | Pages 01 to 03, and the finished example | None | None |
 | Page 04, Part 1: setup and the readiness check | None | None |
 | Task 5a: run the quiz agent on one module, a few rounds | Sonnet | Small per run |
-| Task 5b: rerun the deck writer once, then QA | Sonnet, then Opus for QA | QA is the large step |
-| Task 5b, scored run: a full one-module course, twice | Sonnet, with the largest model on research, syllabus and QA | About twice the Page 04 tour below. Plan it across usage windows |
+| Task 5b B/C practice: rerun the deck writer once, then QA | Sonnet, then Opus for QA | QA is the large step |
+| Task 5b, scored run: a full one-module course, twice | Depends on the chosen tool and model | Not measured. As a rough reference, allow about twice the Page 04 tour below; actual usage varies |
 | Page 04, Part 2: the optional tour, a full one-module course | Sonnet, with the largest model on research, syllabus and QA | The largest single use in the kit, about 1.3 million tokens in the reference run. Start it at the beginning of a fresh window, or skip Part 2 if your allowance is tight |
 
 **Before you use any allowance.** Run the free checks first and read the finding codes. On your

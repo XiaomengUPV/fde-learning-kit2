@@ -1,4 +1,4 @@
-# 5b Challenge brief: find and fix depth loss
+# 5b Challenge brief: improve course quality
 
 **Objective:** improve the instructional quality of automatically generated courseware through
 measurable, reproducible engineering improvements to the existing multi-agent workflow.
@@ -42,7 +42,10 @@ For A and D, those steps are optional: save a baseline before changing the workf
 the evidence listed in Page 06 instead. Everyone completes the designated run in step 8.
 
 **Already submitted?** The two students who submitted 5b under the previous rules keep their
-existing submissions and are assessed under those rules. They do not need to add step 8.
+existing submissions and are assessed under those rules. They do not need to add step 8. The
+[previous 5b brief](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/1796f536735dda2949b01f014a0516a665322c19/ai-course-factory/05-hands-on-practice/5b-challenge-brief.md)
+and [evaluation rules](https://github.com/AzurePartnersOrg/fde-learning-kit/blob/1796f536735dda2949b01f014a0516a665322c19/ai-course-factory/06-evaluation-testing-evidence/README.md)
+remain available at the original commit.
 
 ### The scored run
 
@@ -60,8 +63,12 @@ For Claude Code, start with `/new-course Can You Trust an AI Answer?, level: hig
 and include the full request above. For Codex on `add-codex-agent`, use
 `$course-new Can You Trust an AI Answer?, level: high school, modules: 1` and include the same
 request. The parser's high-school level sets an accessible starting level; the audience remains
-the mixed beginner audience stated above. Approve Gates 0 and 1 yourself
-after reviewing their artifacts; do not let an agent approve them. Keep the tool, model, prompt
+the mixed beginner audience stated above. Codex's request parser extracts only the topic, level,
+module count and optional capstone. Ask the session to pass the full request above as constraints
+to the agents. In either tool, inspect the Gate 0 and Gate 1 artifacts to confirm the audience,
+duration and teaching requirements are preserved. If they are missing, correct the run before approving.
+Approve Gates 0 and 1 yourself after reviewing their artifacts; do not let an agent approve them.
+Keep the tool, model, prompt
 and evaluation rubric the same, and record gate replies, sources, retries and other differences.
 Research and generation can vary even when the instructions are identical; do not assume that
 the workflow is the only difference. Step 8 has the evidence instructions.
@@ -77,7 +84,7 @@ this brief. Pick **one** and keep it focused: you are not expected to do all fou
 not expected to rewrite the system. The depth-loss fix in the steps below is the default starting
 point for direction C. Direction B builds an evaluation and revision loop.
 
-| Direction | What you improve | Scored with | Available today? |
+| Direction | What you improve | Direction-specific evidence | Available today? |
 | --- | --- | --- | --- |
 | **A. Storyboard-driven quality improvement** | Instructional planning, narrative coherence, concept integration and content depth, before the deck is generated | [Storyboard rubric](../06-evaluation-testing-evidence/ai-eval-rubrics/storyboard-rubric.md) | No. The pipeline has no storyboard stage; you build it |
 | **B. Evaluation-driven revision** | Automated rubric-based evaluation, evidence-based diagnosis, and revision driven by that feedback | [Deck rubric](../06-evaluation-testing-evidence/ai-eval-rubrics/deck-rubric.md) | The rubric, yes, in a chatbot. No agent runs it yet; you build that |
@@ -148,8 +155,9 @@ needed to review your chosen direction. All directions complete step 8.
    mentor reviews the result under Page 06. This path can take longer and reruns more of
    the pipeline. "Change one thing" still applies: one new piece, not three.
 
-5. **Rerun.** Start a new session in the repo so the changed instructions load. In Claude Code,
-   start `claude` and ask:
+5. **Rerun.** Start a new session in the repo so the changed instructions load. Rerun the agent
+   you changed and any affected downstream stages, then render, check and run QA. For example,
+   if you changed the deck writer, start `claude` in Claude Code and ask:
 
    ```
    Move intro-python-lists-hs back to in-production and rerun deck-writer for module 1
@@ -195,7 +203,8 @@ needed to review your chosen direction. All directions complete step 8.
    notes to the scorer, plus the syllabus, source pack, quiz and lab where needed to assess
    alignment and accuracy. Mark missing evidence U as the rubric requires. Keep those materials
    in the committed course folders and push both artifact branches so the mentor can inspect them.
-   In `report.md`, list everything
+   The generated `dist/` PDFs are ignored by Git: copy both PDFs into the final submission branch
+   as well as retaining the course Markdown on the artifact branches. In `report.md`, list everything
    that differed between runs, such as sources, gate replies, slide count or a retry. Two runs of the same
    workflow also differ by chance, so describe what you measured and do not claim your change
    caused the whole difference.
@@ -216,8 +225,10 @@ In short:
 
 - The designated before and after PDFs open, match the generated source at the recorded artifact
   commits, and were generated with the same tool, prompt and model.
-- The improved student PDF shows the teaching, including an explanation, example and exercise for
-  the main topics. Your report identifies visible changes, limitations and what was not held steady.
+- The mentor reviews the visible student PDF. For full output marks, each main teaching topic
+  should have an explanation, a worked example and an exercise, and the PDF should show at least
+  one substantive teaching improvement over the baseline. Your report points to the relevant
+  pages, describes limitations and says what was not held steady.
 - Both AI scorecards and supporting artifacts are available. A small AI score increase or an AI
   `PASS` alone does not decide the result; the mentor reviews the PDF and evidence under Page 06.
 - B and C also provide the Python lists evidence from steps 1 to 7. A and D provide their own

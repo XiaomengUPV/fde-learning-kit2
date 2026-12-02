@@ -22,10 +22,10 @@ section 4 of Page 06 is enough. The example helps you understand the evidence; i
 
 ## Pick one task
 
-| | [5a Guided: rebuild the quiz agent](5a-guided-brief.md) | [5b Challenge: find and fix depth loss](5b-challenge-brief.md) |
+| | [5a Guided: rebuild the quiz agent](5a-guided-brief.md) | [5b Challenge: improve course quality](5b-challenge-brief.md) |
 | --- | --- | --- |
 | Level | Easier, step by step | Harder, you choose the approach |
-| Time | 4 to 6 hours | 6 to 10 hours, plus the [scored run](5b-challenge-brief.md#the-scored-run) |
+| Time | 4 to 6 hours | B/C practice: 6 to 10 hours, plus the [scored run](5b-challenge-brief.md#the-scored-run); A/D timing is not estimated |
 | Repo | [`AI-course-factory-starter`](https://github.com/AzurePartnersOrg/AI-course-factory-starter) (one agent removed) | [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference) (the full project) |
 | You build | The assessment designer agent, from a spec | One focused workflow improvement, such as a fix to the agent where depth is lost |
 | You prove it with | Agent tests and the checker: free | The designated PDFs, direction-specific evidence, checks and AI scorecards; a mentor reviews them |
@@ -42,7 +42,9 @@ section 4 of Page 06 is enough. The example helps you understand the evidence; i
 2. Clone your copy, install the four tools from Page 04 Part 1, and run the readiness check. You
    do not need to run `/new-course` for 5a or the 5b sample-course practice. The 5b designated
    run uses it; see the brief for the Codex equivalent.
-3. Follow the brief. Commit often, and commit your "before" evidence before you change anything.
+3. Follow the brief and record the unchanged workflow commit before making changes. For 5a and
+   the 5b B/C practice path, also save and commit the specified before evidence first. The 5b
+   designated baseline may be generated later from a separate checkout of that unchanged commit.
 4. Render the result, copy it into the `submission/` folder with your evidence, and submit as
    Page 06 describes.
 

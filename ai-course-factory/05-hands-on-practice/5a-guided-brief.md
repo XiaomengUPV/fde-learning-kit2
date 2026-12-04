@@ -2,7 +2,7 @@
 
 **Time:** 4 to 6 hours
 **Repo:** [`AI-course-factory-starter`](https://github.com/AzurePartnersOrg/AI-course-factory-starter) (use "Use this template" to make your own private copy). Paths in this brief are relative to your copy.
-**Before you start:** read [Page 06, sections 3 and 4](../06-evaluation-testing-evidence/README.md) for your pass conditions and the files to hand in. The [finished example](../06-evaluation-testing-evidence/sample-submission/README.md) there is a 5b-style submission; for 5a, use it only for the shape of `report.md` and `ai-usage.md`.
+**Before you start:** read [Page 06, sections 3 to 6](../06-evaluation-testing-evidence/README.md) for what you must show, the files to hand in, and what the mentor looks at. The [finished example](../06-evaluation-testing-evidence/sample-submission/README.md) there is a 5b submission. For 5a, use it only for the shape of `report.md`.
 
 ## 1. The task
 
@@ -99,6 +99,8 @@ Put these in the `submission/` folder of your repo. Page 06 explains each one an
   first. Copy it unchanged
 - `README.md`: what you built, and the commit IDs before and after
 - `qa-report-before.md` and `qa-report-after.md`: the test and checker output, before and after
-- `report.md`: one page on what went wrong, what you changed, and your three hand-checked questions
-- `ai-usage.md`: how you used AI, and one place where you did not take its suggestion
-- optional: a link to a 3-minute video of the checker passing and you walking through your agent
+- `report.md`: one page on what went wrong, what you changed, and your three hand-checked
+  questions. End with a "How I used AI" section: what the AI did, what you decided, and one
+  suggestion you turned down and why
+- `video-link.md`: a link to a 3 to 5 minute video that anyone with the link can open. Show the
+  checker passing, your quiz, and one decision in your agent and why you made it

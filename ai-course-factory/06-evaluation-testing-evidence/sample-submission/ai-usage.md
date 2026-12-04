@@ -14,10 +14,6 @@
 
 - Which run counts as before and which as after, and that the example must use real reports, not
   made-up numbers.
-- Dropping a rule first planned for the Challenge: "at least two of the four QA numbers must
-  improve". The Challenge starts from this course's final state, where two numbers are already at
-  their best (0 empty cells, 0 uncited claims), so the rule could not be met. Page 06 now uses the
-  depth scores as the main measure, and the QA numbers as a check that nothing got worse.
 
 ## Human check of the scores
 

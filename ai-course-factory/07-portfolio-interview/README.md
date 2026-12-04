@@ -27,7 +27,7 @@ parts were there before you arrived; the two verbs keep your story and the histo
 | **The system** | What it does, for whom, and how it is structured | Page 02: the pipeline, the gates, the files between stages, the checks |
 | **My part** | What you owned, in one sentence | Your `README.md`: the task and the two commit IDs |
 | **How I did it** | The method, including the constraints you worked under | The brief: no hand edits, one change at a time, a committed baseline, a usage budget |
-| **Evidence** | The output, the numbers before and after, and what you checked by hand | `deck-after.pdf` beside `deck-before.pdf` (or `quiz-after.pdf`), `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv`, the hand-checked items |
+| **Evidence** | The output, the numbers before and after, and what you checked by hand | `deck-after.pdf` beside `deck-before.pdf` (or `quiz-after.pdf`), `qa-report-before.md`, `qa-report-after.md`, `slide-scores.csv` if you made one, the hand-checked items |
 | **Limits** | What the evidence does not prove, and what you would do next | The limits section of `report.md` and your reflection |
 
 **Example, 5a.** Fill the brackets from your own files.
@@ -88,7 +88,7 @@ part" paragraph you do not have.
   the pipeline generated it and you changed the agent that writes it. You did not design the
   slides, and an interviewer will ask how they were made.
 - The final commit, not the branch. Branches move; a commit ID is what you were graded on.
-- The video, if you made one. Unlisted is fine. Anyone with the link must be able to open it
+- The video. Unlisted is fine. Anyone with the link must be able to open it
   without a login.
 
 **What to leave out.**
@@ -133,7 +133,7 @@ a file in `submission/`. Four patterns, each with a weak version and a strong on
 
 - Lead with a verb that says what you did: rebuilt, traced, measured, verified. Not "worked on".
 - Put one number in it, and make sure it is in your files. "11 tests" is in `qa-report-after.md`.
-  "2 to 3 of 4" is in `slide-scores.csv`.
+  "2 to 3 of 4" is in `slide-scores.csv`, if you scored slides.
 - Name the mechanism, not the brand. "Instruction-driven agents with human approval gates" tells
   a reader more than a model name.
 - Do not claim the whole pipeline. "One agent of an eight-agent pipeline" is accurate and still
@@ -195,10 +195,10 @@ interviewer asks after reading your `report.md`.
    their own, or, if you could not afford that, said so and treated small changes as unproven.
    A weak answer: ignored it.
 
-9. **In 5b you scored the slides yourself, before and after, knowing what you had changed. What is
+9. **In 5b you compared the slides yourself, before and after, knowing what you had changed. What is
    wrong with that?**
-   A good answer: it is not blind, and it is one reader. That is why the submission asks where
-   your scores and the QA reviewer disagree, and who you think is right. A strong answer names a
+   A good answer: it is not blind, and it is one reader. That is why a mentor reviews the decks too, and why
+   you check your view against the QA report. A strong answer names a
    slide where you disagreed with QA and explains why.
 
 10. **The checker passed but the QA reviewer failed the package. How can both be right?**
@@ -218,7 +218,7 @@ interviewer asks after reading your `report.md`.
 ### Working with AI tools
 
 13. **Tell me about a suggestion from the AI that you did not take.**
-    A good answer comes straight from `ai-usage.md`: what it proposed, why you rejected it, what
+    A good answer comes straight from the "How I used AI" section of `report.md`: what it proposed, why you rejected it, what
     you did instead, and how you know your version was better. If the answer is "I took all of
     them", the interviewer will conclude you were not checking.
 

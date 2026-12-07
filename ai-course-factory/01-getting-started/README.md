@@ -12,7 +12,7 @@
 
 ### 1.1 What Is This Project?
 
-Course Factory Lite (in the `AI-course-factory-reference` repo) is an agent pipeline that turns one request such as “Intro to SQL, level: high school” into a complete, reviewed course package: a viability brief, a syllabus, lecture decks, quizzes with answer keys, hands-on labs and a QA report, each as markdown plus PDF. It addresses the problem that building a traceable course by hand is slow and inconsistent, while fully automated generation produces unsourced claims and unreviewed material, so the system keeps eight specialised agents inside a fixed order with three human approval gates and a source-pack discipline where every factual claim cites an ID. Its primary users are course producers and instructors who want to commission and sign off a course in plain language, and after publishing, students who ask a grounded TA agent questions that it answers only from approved files. Learners working through the FDE Learning Kit explore the system from an engineering perspective. Those who choose hands-on practice use course requests, gate replies, agent briefs, the checker and QA output to work on the existing pipeline. The guided brief (5a) starts from `AI-course-factory-starter`, a copy of the project with one agent removed; the challenge brief (5b) starts from the full `AI-course-factory-reference`. The the finished example in Page 06 shows what a completed set of outputs and supporting evidence can look like. Students may study this example directly or attempt their own task for deeper practice.
+Course Factory Lite (in the `AI-course-factory-reference` repo) is an agent pipeline that turns one request such as “Intro to SQL, level: high school” into a complete, reviewed course package: a viability brief, a syllabus, lecture decks, quizzes with answer keys, hands-on labs and a QA report, each as markdown plus PDF. It addresses the problem that building a traceable course by hand is slow and inconsistent, while fully automated generation produces unsourced claims and unreviewed material, so the system keeps eight specialised agents inside a fixed order with three human approval gates and a source-pack discipline where every factual claim cites an ID. Its primary users are course producers and instructors who want to commission and sign off a course in plain language, and after publishing, students who ask a grounded TA agent questions that it answers only from approved files. Learners working through the FDE Learning Kit explore the system from an engineering perspective. Those who choose hands-on practice use course requests, gate replies, agent briefs, the checker and QA output to work on the existing pipeline. The guided brief (5a) starts from `AI-course-factory-starter`, a copy of the project with one agent removed; the challenge brief (5b) starts from the full `AI-course-factory-reference`. The finished example in Page 06 shows what a completed set of outputs and supporting evidence can look like. Students may study this example directly or attempt their own task for deeper practice.
 
 ### 1.2 What Will You Do?
 
@@ -28,7 +28,7 @@ If you choose to complete a hands-on task, your outputs may include:
 - A working implementation or modification.
 - Test results and quality evaluation evidence.
 - A short technical report explaining your decisions.
-- An optional short video demonstration of your work.
+- A 3 to 5 minute video of your work, if you hand in a task.
 - A portfolio-ready project explanation.
 
 You can also go directly to the **finished example in Page 06**, which uses the same file structure as a student submission. See **Page 06** for optional submission requirements and **Page 07** for portfolio preparation.
@@ -129,9 +129,10 @@ not.
 
 **What the exercises use.** The reference project's own first run, a one-module course through
 every stage, used about 1.3 million agent tokens, with every agent on Sonnet except the first
-research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Neither Page 05
-task asks you to run a full course; both start from the sample course that ships in the repo.
-The only place the kit starts a new course is the optional tour in Page 04, Part 2. Page 02,
+research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Task 5a starts
+from the sample course that ships in the repo. Task 5b starts with one full run of a one-module
+course on one of three set topics, then reruns of the stage you change. The optional tour in Page 04,
+Part 2, is also a full run. Page 02,
 section 3.1, says which agents run on the largest model.
 
 | Activity | Model work | Allowance used |
@@ -139,7 +140,7 @@ section 3.1, says which agents run on the largest model.
 | Pages 01 to 03, and the finished example | None | None |
 | Page 04, Part 1: setup and the readiness check | None | None |
 | Task 5a: run the quiz agent on one module, a few rounds | Sonnet | Small per run |
-| Task 5b: rerun the deck writer once, then QA | Sonnet, then Opus for QA | QA is the large step |
+| Task 5b: one full run on your topic, then two or three reruns of the stage you change | Sonnet, with the largest model on research, syllabus and QA | About as much as the Page 04 tour, plus the reruns. Start it in a fresh window |
 | Page 04, Part 2: the optional tour, a full one-module course | Sonnet, with the largest model on research, syllabus and QA | The largest single use in the kit, about 1.3 million tokens in the reference run. Start it at the beginning of a fresh window, or skip Part 2 if your allowance is tight |
 
 **Before you use any allowance.** Run the free checks first and read the finding codes. On your
@@ -165,7 +166,7 @@ Follow the seven pages in the recommended sequence.
 | **03** | System Demo & Walkthrough | Complete workflow, example inputs/outputs; short demo + screenshots. |
 | **04** | Environment Setup & Reference Project Walkthrough | Install, run and explore complete reference; code walkthrough + setup docs. |
 | **05** | Hands-On Practice: Guided Task & Challenge Task | Optional guided practice using starter code or challenge practice using the reference project; links to the finished example in Page 06. |
-| **06** | Evaluation, Testing & Evidence | Evaluation guidance, optional submission requirements, a finished example in `sample-submission/`, and rubrics for AI evaluation in `ai-eval-rubrics/`. |
+| **06** | Evaluation, Testing & Evidence | Evaluation guidance, optional submission requirements, a finished example in `sample-submission/`, and an optional AI self-check in `ai-eval-rubrics/`. |
 | **07** | Portfolio & Interview Preparation | Portfolio narrative, resume guidance and interview prompts. |
 
 ### Recommended Learning Path
@@ -211,10 +212,11 @@ Independent hands-on practice is **not required**. We recommend attempting a tas
 
 **Purpose:** Apply your skills to a broader, more independent engineering challenge.
 
-- Begin with the assigned reference project version.
-- Understand the task requirements and expected behavior.
-- Plan and execute the required work.
-- Test your results and explain your engineering decisions.
+- Begin with the full reference project.
+- Pick a course topic and let the pipeline make a deck for it. That is your before.
+- Find something in the deck that does not teach well, and change the agent, template or renderer
+  that caused it.
+- Rerun the pipeline, compare the before and after decks, and explain your decisions.
 
 **Starting point:** `AI-course-factory-reference`
 

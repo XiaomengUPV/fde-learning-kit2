@@ -53,8 +53,9 @@ You should see five `PASS` lines. Fix any `FAIL` before going on.
 
 ## Part 2. Make a course
 
-This part is a tour of the full pipeline. The Page 05 tasks do not need the course you make here:
-both start from the sample course that ships in the repo, `intro-python-lists-hs`. Short on time?
+This part is a tour of the full pipeline. The Page 05 tasks do not need the course you make here.
+Task 5a starts from the sample course that ships in the repo, `intro-python-lists-hs`, and task
+5b makes a new course on one of three set topics. Short on time?
 Do Part 1, then go to Page 05. The tasks need the same tools.
 
 **Step 4. Start Claude in the project folder.** Open a terminal in `AI-course-factory-reference` and type:

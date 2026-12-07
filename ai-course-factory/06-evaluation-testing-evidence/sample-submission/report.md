@@ -17,10 +17,10 @@ verdict that called a hand trace a pass.
 
 The QA reviewer named an owner for each finding, and those agents fixed them:
 
-- **Deck:** a `Spec:` line and a `Source:` line on slides 10, 11 and 12; "loop" defined on slide
-  2; the slide 7 citation corrected; the slide 20 verdict changed to "predicted to match; the lab
-  run confirms"; notes trimmed.
-- **Quiz and TA pack:** Questions 5 and 6 reworded; hints that pointed at the deciding feature
+- **Deck:** a `Spec:` line and a `Source:` line on slides 10, 11 and 12, "loop" defined on slide
+  2, the slide 7 citation corrected, the slide 20 verdict changed to "predicted to match; the lab
+  run confirms", and notes trimmed.
+- **Quiz and TA pack:** Questions 5 and 6 reworded, and hints that pointed at the deciding feature
   softened.
 - **Lab:** four wording fixes: the requirement paragraph, an over-wide claim about school
   devices removed, "exception" changed to "error", and the evidence lines.

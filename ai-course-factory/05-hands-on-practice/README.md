@@ -23,7 +23,7 @@ not to this one.
 | Level | Easier, step by step | Harder, you choose the approach |
 | Time | 4 to 6 hours | 6 to 10 hours, plus one full pipeline run and two or three reruns |
 | Repo | [`AI-course-factory-starter`](https://github.com/AzurePartnersOrg/AI-course-factory-starter) (one agent removed) | [`AI-course-factory-reference`](https://github.com/AzurePartnersOrg/AI-course-factory-reference) (the full project) |
-| Course | The sample course, `intro-python-lists-hs` | A topic you pick |
+| Course | The sample course, `intro-python-lists-hs` | One of three set topics |
 | You build | The assessment designer agent, from a spec | One focused change to the pipeline, such as a fix to the agent where depth is lost |
 | You prove it with | Agent tests, the checker and your own check of three questions | Before and after decks, the checker and a QA run |
 | AI runs needed | A few runs of one agent | One full run on your topic, then two or three reruns after your change |

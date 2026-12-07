@@ -131,7 +131,7 @@ not.
 every stage, used about 1.3 million agent tokens, with every agent on Sonnet except the first
 research pass, which ran on Opus. Page 03, section 10, breaks that down by stage. Task 5a starts
 from the sample course that ships in the repo. Task 5b starts with one full run of a one-module
-course on a topic you pick, then reruns of the stage you change. The optional tour in Page 04,
+course on one of three set topics, then reruns of the stage you change. The optional tour in Page 04,
 Part 2, is also a full run. Page 02,
 section 3.1, says which agents run on the largest model.
 

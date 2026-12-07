@@ -22,12 +22,14 @@ you do not pass.
 
 ## 2. Pick your topic
 
-Choose a topic you know well enough to judge the slides. It must be:
+Pick one of these three topics. Everyone works on the same three, so mentors can compare
+submissions fairly. Copy the command for your topic exactly as it is written here.
 
-- one module
-- for beginners, at the `high school` level (the pipeline knows three levels: `high school`,
-  `undergraduate` and `professional`)
-- something a general audience can follow, with no specialist knowledge
+| Topic | Command for step 1 |
+| --- | --- |
+| A. Can You Trust an AI Answer? Spotting Made-Up Facts and Checking Sources | `/new-course Can You Trust an AI Answer? Spotting Made-Up Facts and Checking Sources, level: high school, modules: 1` |
+| B. How Deep Research Agents Work: Planning, Searching and Synthesizing with Citations | `/new-course How Deep Research Agents Work: Planning, Searching and Synthesizing with Citations, level: undergraduate, modules: 1` |
+| C. How AI Handles Long Conversations: Context Windows, Summarization, and Memory | `/new-course How AI Handles Long Conversations: Context Windows, Summarization, and Memory, level: undergraduate, modules: 1` |
 
 The pipeline decides how many minutes the module takes. Do not worry if it plans more than an hour.
 
@@ -125,11 +127,14 @@ look like. Copying it is not your own change.
 
 ## 4. Steps
 
-1. **Make your before deck.** Start a new `claude` session in your repo and run:
+1. **Make your before deck.** Use the pipeline unchanged for this run. Start a new `claude`
+   session in your repo and run:
 
    ```
-   /new-course <your topic>, level: high school, modules: 1
+   /new-course <your topic>, level: <its level>, modules: 1
    ```
+
+   Use the exact command for your topic from section 2.
 
    The pipeline stops at three gates (0, 1 and 2). At each one, read the PDFs it made and reply
    in plain words. At Gates 0 and 1 it also asks you to decide a few things, such as the scope,
@@ -207,7 +212,7 @@ look like. Copying it is not your own change.
 
 **Practice first, if you like.** The repo comes with a finished sample course,
 `courses/intro-python-lists-hs/`. You can test your change on it first by rerunning only the
-stage you changed, which costs far less than a run on your own topic. It is not graded. A new
+stage you changed, which costs far less than a full run on your topic. It is not graded. A new
 check you add may also flag slides in the sample course. That is expected.
 
 ## 5. Rules
